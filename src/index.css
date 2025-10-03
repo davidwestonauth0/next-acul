@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.btn {
+  border: 2px solid black;
+  background-color: white;
+  color: black;
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 4px;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Blue */
+.info {
+  border-color: #000000;
+  color: #000000;
+}
+
+.info:hover {
+  background: #000000;
+  color: white;
+}
+
+
+.text-xxl {
+
+  font: normal 3.5em/1.2 sans-serif;
+  color: #FFFFFF;
+  height:1.2em;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  padding:0 0 .1em 0;
+
+}
+
+.rotate-text {
+
+  font: normal 3.5em/1.2 sans-serif;
+  color: #A4BB28;
+  height:1.2em;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  padding:0 0 .1em 0;
+  > span {
+    float:left;
+    margin-right:.3em;
+    height:1.2em;
+    &:last-of-type {
+      font-weight:600;
+      display:inline-block;
+      color:#0095ff;
+
+      position: relative;
+      white-space: nowrap;
+      bottom: 0;
+      left: 0;
+
+      animation: ticker 10s;
+      animation-iteration-count: infinite;
+      animation-delay: 2s;
+    }
+  }
+
+}
+
+@keyframes ticker {
+  0%  { bottom: 0; }
+  10% { bottom: 0; }
+  20% { bottom: 1.2em; }
+  30% { bottom: 1.2em; }
+  40% { bottom: 2.4em; }
+  50% { bottom: 2.4em; }
+  60% { bottom: 3.6em; }
+  70% { bottom: 3.6em; }
+}
+
+
+
+body {
+  margin:1em;
+}
