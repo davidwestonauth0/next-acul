@@ -55,6 +55,15 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     }
   };
 
+    const handleChange = async () => {
+      var captcha = "";
+      const username = userNameRef.current?.value ?? "";
+      if (loginIdManager.screen.isCaptchaAvailable) {
+          captcha = (document.getElementById('captcha') as HTMLInputElement).value
+      }
+      loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+    };
+
   return (
     <div className="mb-4">
     <div className="mt-4 space-y-2"></div>
@@ -70,6 +79,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           placeholder={loginIdManager.screen.texts.emailPlaceholder}
           required
           autoFocus
+          onChange={handleChange}
           ref={userNameRef}
         />
       </div>
