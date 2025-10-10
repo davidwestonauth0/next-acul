@@ -22,6 +22,7 @@ export const VerifyEmailView: React.FC<VerifyEmailViewProps> = ({
           <h2 className="text-3xl font-bold mb-6">{verifyEmailManager.screen.texts.title}</h2>
           <p>{verifyEmailManager.screen.texts.emailDescription}</p>
             <ErrorMessage errors={verifyEmailManager.transaction.errors} />
+            <div className="mt-4 space-y-2"></div>
           <VerifyEmailForm
             verifyEmailManager={verifyEmailManager}
           />

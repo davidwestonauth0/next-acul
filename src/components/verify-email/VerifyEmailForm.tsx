@@ -29,7 +29,7 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
     <div className="mb-4">
       <div className="mb-4">
         <label htmlFor="code" className="block text-sm font-medium text-gray-700 mb-2">
-          Code
+          {verifyEmailManager.screen.texts.placeholder}
         </label>
         <input
           type="text"
