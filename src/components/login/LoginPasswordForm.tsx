@@ -24,6 +24,13 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
     loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
   };
 
+
+    const emailChange = async () => {
+        window.location.href=loginPasswordManager.screen.editIdentifierLink
+    };
+
+
+
   return (
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
@@ -41,14 +48,10 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           value={loginPasswordManager.screen.data.username}
           disabled
           required
+          onClick={emailChange}
+          onFocus={emailChange}
           ref={userNameRef}
         />
-        <a
-            href={loginPasswordManager.screen.editIdentifierLink}
-            className="text-nextBlack hover:underline"
-        >
-            {loginPasswordManager.screen.texts.editEmailText}
-        </a>
       </div>
 
         <div className="mb-4">
