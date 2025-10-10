@@ -26,6 +26,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
 
     const emailChange = async () => {
+        console.log("in email change")
         window.location.href=loginPasswordManager.screen.editIdentifierLink
     };
 
@@ -47,7 +48,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           placeholder="Enter your email"
           value={loginPasswordManager.screen.data.username}
           disabled
-          required
           onClick={emailChange}
           onFocus={emailChange}
           ref={userNameRef}
