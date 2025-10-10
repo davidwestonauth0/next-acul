@@ -8,16 +8,10 @@ import { WelcomeSection } from '../WelcomeSection';
 
 type VerifyEmailViewProps = {
   verifyEmailManager: any; // Replace 'any' with proper type from your auth0-acul-js library
-  onContinue: (code: string) => void;
-  onBack: () => void;
-  onResend: () => void;
 };
 
 export const VerifyEmailView: React.FC<VerifyEmailViewProps> = ({
-  verifyEmailManager,
-  onContinue,
-  onResend,
-  onBack
+  verifyEmailManager
 }) => (
   <div className="flex min-h-screen bg-gray-100">
     <WelcomeSection />
@@ -25,19 +19,15 @@ export const VerifyEmailView: React.FC<VerifyEmailViewProps> = ({
     <div className="w-full md:w-1/2 flex flex-col p-8">
       <div className="flex-grow flex items-center justify-center">
         <div className="w-full max-w-md">
-          <h2 className="text-3xl font-bold mb-6">Verify your email</h2>
-
+          <h2 className="text-3xl font-bold mb-6">{verifyEmailManager.screen.texts.title}</h2>
+          <p>{verifyEmailManager.screen.texts.emailDescription}</p>
+            <ErrorMessage errors={verifyEmailManager.transaction.errors} />
           <VerifyEmailForm
-            onContinue={onContinue}
-            onBack={onBack}
-            onResend={onResend}
+            verifyEmailManager={verifyEmailManager}
           />
 
-          <div className="border-t border-gray-300 my-4" />
 
 
-
-          <ErrorMessage errors={verifyEmailManager.transaction.errors} />
         </div>
       </div>
     </div>

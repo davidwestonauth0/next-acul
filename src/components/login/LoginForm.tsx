@@ -22,12 +22,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         console.log(JSON.stringify(response.data, null, 2));
         return response.data;
       } catch (error: any) {
-        console.error(`❌ An error occurred during the API`);
         if (error.response) {
           // The request was made and the server responded with a non-2xx status code
-          console.error('Status:', error.response.status);
-          console.error('Headers:', error.response.headers);
-          console.error('Data:', JSON.stringify(error.response.data, null, 2));
+
         } else if (error.request) {
           // The request was made but no response was received
           console.error('Error: No response received from the server.', error.request);

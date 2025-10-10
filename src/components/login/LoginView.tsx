@@ -25,7 +25,6 @@ export const LoginView: React.FC<LoginViewProps> = ({
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
      if (urlParams.get('email_override')) {
-          console.log("sdfsdf");
         loginIdManager.login({username: urlParams.get('email_override'), captcha: ""})
       }
     }, []);

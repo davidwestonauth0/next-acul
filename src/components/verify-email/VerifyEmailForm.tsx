@@ -1,22 +1,29 @@
 import React, { useRef } from 'react';
 
 type VerifyEmailFormProps = {
-  onContinue: (code: string) => void;
-  onBack: () => void;
-  onResend: () => void;
+  verifyEmailManager: any;
 };
 
 export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
-  onContinue,
-  onResend,
-  onBack
+  verifyEmailManager
 }) => {
   const codeRef = useRef<HTMLInputElement>(null);
 
-  const handleSubmit = () => {
-    const code = codeRef.current?.value ?? "";
-    onContinue(code);
-  };
+
+
+    const handleContinue = () => {
+        const code = codeRef.current?.value ?? "";
+     verifyEmailManager.submitEmailChallenge(code)
+    };
+
+      const handleResend = () => {
+       verifyEmailManager.resendCode()
+      };
+
+      const handleBack = () => {
+       verifyEmailManager.returnToPrevious()
+      };
+
 
   return (
     <div className="mb-4">
@@ -28,21 +35,22 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
           type="text"
           id="code"
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Enter your code"
+          placeholder={verifyEmailManager.screen.texts.placeholder}
           required
           ref={codeRef}
         />
         <p><a
-            onClick={onBack}
+            onClick={handleBack}
             className="text-nextBlack hover:underline"
         >
-            Back
+            {verifyEmailManager.screen.texts.backButtonText}
         </a></p>
+        <div className="mt-4 space-y-2"></div>
         <p><a
-            onClick={onResend}
+            onClick={handleResend}
             className="text-nextBlack hover:underline"
         >
-            Resend
+            {verifyEmailManager.screen.texts.resendActionText}
         </a></p>
       </div>
 
@@ -50,9 +58,9 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
       <button
         type="submit"
         className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-        onClick={handleSubmit}
+        onClick={handleContinue}
       >
-        Continue
+        {verifyEmailManager.screen.texts.buttonText}
       </button>
     </div>
   );
