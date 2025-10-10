@@ -47,7 +47,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Enter your email"
           value={loginPasswordManager.screen.data.username}
-          disabled
           onClick={emailChange}
           onFocus={emailChange}
           ref={userNameRef}
