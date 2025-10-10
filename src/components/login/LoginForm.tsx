@@ -79,7 +79,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           placeholder={loginIdManager.screen.texts.emailPlaceholder}
           required
           autoFocus
-          onChange={handleChange}
+          onBlur={handleChange}
           ref={userNameRef}
         />
       </div>
