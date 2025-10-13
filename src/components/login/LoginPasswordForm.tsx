@@ -54,7 +54,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
   return (
         <div className="mb-4">
-        {!loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && !loginPasswordManager.transaction.hasErrors === false && (
+        {!loginPasswordManager.untrustedData.submittedFormData['ulp-password'] || loginPasswordManager.transaction.hasErrors === true && (
             <div className="mb-4">
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
