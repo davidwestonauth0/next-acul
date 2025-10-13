@@ -20,9 +20,9 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   useEffect(() => {
       if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
           const username = userNameRef.current?.value ?? "";
-          const password = passwordRef.current?.value ?? "";
+          const password = loginPasswordManager.untrustedData.submittedFormData['ulp-password'];
 
-          const rememberDevice = rememberDeviceRef.current?.checked ?? false;
+          const rememberDevice = loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']
           var captcha = "";
           if (loginPasswordManager.screen.isCaptchaAvailable) {
               captcha = (document.getElementById('captcha') as HTMLInputElement).value
