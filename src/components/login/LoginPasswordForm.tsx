@@ -9,7 +9,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   loginPasswordManager,
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
-  const passwordRef = useRef<HTMLInputElement>("test");
+  const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
 
   console.log(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
@@ -68,6 +68,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
             placeholder={loginPasswordManager.screen.texts.passwordPlaceholder}
             required
             ref={passwordRef}
+            defaultValue={loginPasswordManager.untrustedData.submittedFormData['ulp-password']}
           />
         </div>
 
