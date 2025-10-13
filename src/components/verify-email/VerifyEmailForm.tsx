@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import AuthChallenge from "../AuthChallenge";
 
 type VerifyEmailFormProps = {
   verifyEmailManager: any;
@@ -50,9 +51,9 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
         />
       </div>
 
-      {loginIdManager.screen.isCaptchaAvailable && (
+      {verifyEmailManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
-          <AuthChallenge siteKey={loginIdManager.screen.captcha.siteKey} />
+          <AuthChallenge siteKey={verifyEmailManager.screen.captcha.siteKey} />
         </div>
       )}
       <div className="mb-4">
