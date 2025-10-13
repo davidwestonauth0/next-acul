@@ -15,16 +15,22 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   console.log(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
   console.log(loginPasswordManager.untrustedData.submittedFormData['ulp-password']);
 
-  if (loginPasswordManager.untrustedData.submittedFormData['ulp-password']) {
-      const username = userNameRef.current?.value ?? "";
-      const password = passwordRef.current?.value ?? "";
-      const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-      var captcha = "";
-      if (loginPasswordManager.screen.isCaptchaAvailable) {
-          captcha = (document.getElementById('captcha') as HTMLInputElement).value
+
+
+  useEffect(() => {
+      if (loginPasswordManager.untrustedData.submittedFormData['ulp-password' && loginPasswordManager.transaction.hasErrors === false]) {
+          const username = userNameRef.current?.value ?? "";
+          const password = passwordRef.current?.value ?? "";
+
+          const rememberDevice = rememberDeviceRef.current?.checked ?? false;
+          var captcha = "";
+          if (loginPasswordManager.screen.isCaptchaAvailable) {
+              captcha = (document.getElementById('captcha') as HTMLInputElement).value
+          }
+          loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
       }
-      loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
-  }
+  }, []);
+
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
