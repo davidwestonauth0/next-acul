@@ -12,6 +12,9 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   const passwordRef = useRef<HTMLInputElement>(loginPasswordManager.untrustedData.submittedFormData['password']);
   const rememberDeviceRef = useRef<HTMLInputElement>(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
 
+  console.log(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
+  console.log(loginPasswordManager.untrustedData.submittedFormData['password']);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const username = userNameRef.current?.value ?? "";
