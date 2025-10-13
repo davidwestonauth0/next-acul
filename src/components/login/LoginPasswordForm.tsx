@@ -18,7 +18,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
 
   useEffect(() => {
-      if (loginPasswordManager.untrustedData.submittedFormData['ulp-password' && loginPasswordManager.transaction.hasErrors === false]) {
+      if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
           const username = userNameRef.current?.value ?? "";
           const password = passwordRef.current?.value ?? "";
 
