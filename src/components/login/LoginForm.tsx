@@ -142,6 +142,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           id="password"
           disabled={isLoading}
           ref={passwordRef}
+          placeholder={loginIdManager.screen.texts.passwordPlaceholder}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
