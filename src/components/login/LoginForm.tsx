@@ -11,7 +11,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
-  const [accountExists, setAccountExists] = useState<boolean>(false);
+  const [accountExists, setAccountExists] = useState<boolean>(true);
 
   async function findUserByEmail(email: string) {
 
