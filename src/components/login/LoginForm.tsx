@@ -57,18 +57,20 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
     const handleChange = async () => {
         const username = userNameRef.current?.value ?? "";
-        const results = await findUserByEmail(username);
+            if (username !== "") {
+            const results = await findUserByEmail(username);
 
-        if (results.length > 0) {
-            var captcha = "";
-            if (loginIdManager.screen.isCaptchaAvailable) {
-                captcha = (document.getElementById('captcha') as HTMLInputElement).value
+            if (results.length > 0) {
+                var captcha = "";
+                if (loginIdManager.screen.isCaptchaAvailable) {
+                    captcha = (document.getElementById('captcha') as HTMLInputElement).value
+                }
+                loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+
+            } else {
+                window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+
             }
-            loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
-
-        } else {
-            window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-
         }
     };
 
