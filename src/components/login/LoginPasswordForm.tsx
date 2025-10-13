@@ -90,6 +90,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           name="rememberDevice"
           type="checkbox"
           ref={rememberDeviceRef}
+          checked={loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']}
           className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
         />
         {loginPasswordManager.screen.texts['var-rememberDevice']}
