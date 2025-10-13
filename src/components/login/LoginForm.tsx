@@ -11,7 +11,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
+  const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [accountExists, setAccountExists] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   async function findUserByEmail(email: string) {
 
@@ -46,9 +48,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
+    setIsLoading(true);
     const username = userNameRef.current?.value ?? "";
     const password = passwordRef.current?.value ?? "";
+    const rememberDevice = rememberDeviceRef.current?.checked ?? false;
+
     await findUserByEmail(username);
 
     if (accountExists) {
@@ -56,18 +60,21 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         if (loginIdManager.screen.isCaptchaAvailable) {
             captcha = (document.getElementById('captcha') as HTMLInputElement).value
         }
-        loginIdManager.login({username, 'ulp-password': password, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+        loginIdManager.login({username, 'ulp-password': password, 'ulp-remember-me': rememberDevice, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
     } else {
         window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
 
     }
+    setIsLoading(false);
   };
 
     const handleChange = async () => {
         const username = userNameRef.current?.value ?? "";
             if (username !== "") {
+                setIsLoading(true);
             await findUserByEmail(username);
+            setIsLoading(false);
 
 //             if (accountExists) {
 // //                 var captcha = "";
@@ -107,6 +114,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           required
           autoFocus
           onBlur={handleChange}
+          disabled={isLoading}
           ref={userNameRef}
         />
       </div>
@@ -130,10 +138,28 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         <input
           type="password"
           id="password"
+          disabled={isLoading}
           ref={passwordRef}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
+
+            <div className="mb-4">
+              <label
+                htmlFor="rememberDevice"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+              <input
+                id="rememberDevice"
+                name="rememberDevice"
+                type="checkbox"
+                ref={rememberDeviceRef}
+                disabled={isLoading}
+                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              />
+              Stay logged in on this device?
+              </label>
+            </div>
       
       {loginIdManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
@@ -145,6 +171,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
       <button
         type="submit"
+        disabled={isLoading}
         className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
       >
         {loginIdManager.screen.texts.buttonText}
