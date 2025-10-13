@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import axios from 'axios'
 import AuthChallenge from "../AuthChallenge";
 
@@ -10,6 +10,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   loginIdManager,
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const [accountExists, setAccountExists] = useState<boolean>(false);
 
   async function findUserByEmail(email: string) {
 
@@ -20,6 +22,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         // The data from the response is available in the 'data' property.
         console.log('✅ API call successful. Data received:');
         console.log(JSON.stringify(response.data, null, 2));
+        if (response.data.length > 0) {
+            setAccountExists(true)
+            } else {
+                setAccountExists(false)
+                }
         return response.data;
       } catch (error: any) {
         if (error.response) {
@@ -32,7 +39,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           // Something else happened in setting up the request
           console.error('Error:', error.message);
         }
-        return [];
+        setAccountExists(false)
+        return 0;
         }
   }
 
@@ -40,14 +48,15 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     e.preventDefault();
 
     const username = userNameRef.current?.value ?? "";
-    const results = await findUserByEmail(username);
+    const password = passwordRef.current?.value ?? "";
+    await findUserByEmail(username);
 
-    if (results.length > 0) {
+    if (accountExists) {
         var captcha = "";
         if (loginIdManager.screen.isCaptchaAvailable) {
             captcha = (document.getElementById('captcha') as HTMLInputElement).value
         }
-        loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+        loginIdManager.login({username, 'ulp-password': password, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
     } else {
         window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
@@ -58,20 +67,28 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     const handleChange = async () => {
         const username = userNameRef.current?.value ?? "";
             if (username !== "") {
-            const results = await findUserByEmail(username);
+            await findUserByEmail(username);
 
-            if (results.length > 0) {
-                var captcha = "";
-                if (loginIdManager.screen.isCaptchaAvailable) {
-                    captcha = (document.getElementById('captcha') as HTMLInputElement).value
-                }
-                loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
-
-            } else {
-                window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-
-            }
+//             if (accountExists) {
+// //                 var captcha = "";
+// //                 if (loginIdManager.screen.isCaptchaAvailable) {
+// //                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
+// //                 }
+// //                 loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+//
+//             } else {
+//                 document.getElementById("dynamic-register").style="display;block"
+//
+//             }
         }
+    };
+
+    const switchSignup = async () => {
+        const username = userNameRef.current?.value ?? "";
+            if (username !== "") {
+                window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+            }
+
     };
 
   return (
@@ -94,6 +111,17 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         />
       </div>
 
+       {!accountExists && (
+            <div className="mb-4">
+              <p>
+                It looks like you don't have an account.
+                <a onClick={switchSignup} className="text-nextBlack hover:underline">
+                  Signup now
+                </a>
+              </p>
+            </div>
+        )}
+
 
       <div className="mb-4">
         <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
@@ -102,8 +130,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         <input
           type="password"
           id="password"
+          ref={passwordRef}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          disabled
         />
       </div>
       
