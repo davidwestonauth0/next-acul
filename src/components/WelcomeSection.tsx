@@ -1,29 +1,6 @@
 // components/WelcomeSection.tsx
 import React from 'react';
 
-// const recentItems = [
-//   {
-//     id: '1',
-//     name: 'POÄNG Armchair',
-//     price: 199.99,
-//     image: 'http://localhost:3032/images/armchair.jpeg',
-//     category: 'Armchairs'
-//   },
-//   {
-//     id: '2',
-//     name: 'BILLY Bookcase',
-//     price: 49.99,
-//     image: 'http://localhost:3032/images/bookcase.jpeg',
-//     category: 'Storage'
-//   },
-//   {
-//     id: '3',
-//     name: 'MALM Bed frame',
-//     price: 299.99,
-//     image: 'http://localhost:3032/images/bed.jpeg',
-//     category: 'Beds'
-//   }
-// ];
 
 export const WelcomeSection: React.FC = () => (
   <div className="hidden md:flex md:w-1/2 bg-nextBlackBackground text-white flex-col justify-between relative">
