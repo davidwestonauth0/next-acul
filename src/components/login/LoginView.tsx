@@ -4,7 +4,7 @@ import { LoginForm } from "./LoginForm";
 import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
 import TopBanner from "../TopBanner";
-import { AuthLinks } from "../AuthLinks";
+
 import "../../styles/mixins.scss";
 
 type LoginViewProps = {
@@ -38,13 +38,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
       <WelcomeSection />
 
       <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
+        <div className="flex-grow flex justify-center">
           <div className="w-full max-w-md">
-            <h2 className="text-1xl text-center font-bold mb-6">
+            <h2 className="text-2xl text-center font-bold mb-6">
               {loginIdManager.screen.texts.title}
             </h2>
 
-            <h2 className="text-1xl text-center font-bold mb-6">
+            <h2 className="text-1=2xl text-center font-bold mb-6">
               Existing Customers
             </h2>
 
@@ -53,13 +53,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
             <LoginForm
               loginIdManager={loginIdManager}
             />
-            {loginIdManager.screen.links && (
-              <AuthLinks
-                resetPasswordLink={loginIdManager.screen.resetPasswordLink}
-              />
-            )}
 
-            <h2 className="text-1xl text-center font-bold mb-6">
+            <h2 className="text-2xl text-center font-bold mb-6">
               New Customers
             </h2>
 

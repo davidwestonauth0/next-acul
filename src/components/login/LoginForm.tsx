@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import axios from 'axios'
+import { AuthLinks } from "../AuthLinks";
 import AuthChallenge from "../AuthChallenge";
 
 type LoginFormProps = {
@@ -146,6 +147,12 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
+
+                  {loginIdManager.screen.links && (
+                    <AuthLinks
+                      resetPasswordLink={loginIdManager.screen.resetPasswordLink}
+                    />
+                  )}
 
             <div className="mb-4">
               <label
