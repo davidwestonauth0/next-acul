@@ -44,10 +44,10 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   };
 
 
-    const emailChange = async () => {
-        console.log("in email change")
-        window.location.href=loginPasswordManager.screen.editIdentifierLink
-    };
+//     const emailChange = async () => {
+//         console.log("in email change")
+//         window.location.href=loginPasswordManager.screen.editIdentifierLink
+//     };
 
 
 
