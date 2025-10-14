@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
 import { AuthLinks } from "../AuthLinks";
+import Spinner from 'react-bootstrap/Spinner';
 
 type LoginPasswordFormProps = {
   loginPasswordManager: any;
@@ -68,6 +69,9 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
         </button>
         </a>
      </form>
+         <Spinner animation="border" role="status">
+           <span className="visually-hidden">Loading...</span>
+         </Spinner>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
