@@ -44,10 +44,12 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   };
 
 
-//     const emailChange = async () => {
-//         console.log("in email change")
-//         window.location.href=loginPasswordManager.screen.editIdentifierLink
-//     };
+    const emailChange = async () => {
+        setIsLoading(true);
+        console.log("in email change")
+        window.location.href=loginPasswordManager.screen.editIdentifierLink
+        setIsLoading(false);
+    };
 
 
 
@@ -57,10 +59,19 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
         <div className="mb-4">
         <div className="mt-4 space-y-2"></div>
+      <form method='post' id='trigger-email-passwordless' data-form-secondary='true'>
+        <input type='hidden' name='state' value={loginPasswordManager.transaction.state}></input>
+        <input type='hidden' name='connection' value='email'></input>
+        <a className="text-nextBlack hover:underline">
+        <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
+            {loginPasswordManager.screen.texts['var-emailPasswordless']}
+        </button>
+        </a>
+     </form>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              {loginPasswordManager.screen.texts.usernameOrEmailPlaceholder}
+              {loginPasswordManager.screen.texts.usernamePlaceholder}
             </label>
             <input
               type="email"
@@ -69,6 +80,8 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               required
               defaultValue={loginPasswordManager.screen.data.username}
               disabled={isLoading}
+            onClick={emailChange}
+            onFocus={emailChange}
               ref={userNameRef}
             />
           </div>
@@ -130,16 +143,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
         </form>
 
-          <div className="mt-4 space-y-2"></div>
-          <form method='post' id='trigger-email-passwordless' data-form-secondary='true'>
-            <input type='hidden' name='state' value={loginPasswordManager.transaction.state}></input>
-            <input type='hidden' name='connection' value='email'></input>
-            <a className="text-nextBlack hover:underline">
-            <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
-                {loginPasswordManager.screen.texts['var-emailPasswordless']}
-            </button>
-            </a>
-         </form>
+
 
         </div>
 
