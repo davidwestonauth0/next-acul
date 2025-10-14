@@ -1,4 +1,4 @@
-import { FaRegUser, FaShoppingBag } from 'react-icons/fa'; // For bag and user icons (assuming you have react-icons installed)
+import { FaLock, FaShoppingBag } from 'react-icons/fa'; // For bag and user icons (assuming you have react-icons installed)
 import './Header.css'; // We'll create this CSS file
 
 const TopBanner = () => {
@@ -6,8 +6,7 @@ const TopBanner = () => {
     <header className="next-header">
       <div className="header-top">
         <div className="header-icons">
-          <FaRegUser className="icon" />
-          <span className="icon-text">0</span>
+          <FaLock className="icon" />
         </div>
         <div className="header-logo">
           <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9PFq6aypx3yt3Su0_Aeep4qBXi3SRYZIkEg&s" alt="NEXT" className="logo" /> {/* Replace with your logo path */}

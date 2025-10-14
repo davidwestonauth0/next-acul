@@ -38,6 +38,7 @@
 .header-logo .logo {
   height: 20px; /* Adjust logo height as needed */
   width: auto;
+  margin: auto;
 }
 
 .header-right {
