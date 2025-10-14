@@ -40,11 +40,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
       <div className="w-full md:w-1/2 flex flex-col p-8">
         <div className="flex-grow flex items-center justify-center">
           <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">
+            <h2 className="text-1xl text-center font-bold mb-6">
               {loginIdManager.screen.texts.title}
             </h2>
 
-            <p>{loginIdManager.screen.texts.description}</p>
+            <h2 className="text-1xl text-center font-bold mb-6">
+              Existing Customers
+            </h2>
+
             <ErrorMessage errors={loginIdManager.transaction.errors} />
 
             <LoginForm
@@ -56,12 +59,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
               />
             )}
 
-
-            <div className="border-t border-gray-300 my-4" />
+            <h2 className="text-1xl text-center font-bold mb-6">
+              New Customers
+            </h2>
 
             <div className="mt-4 space-y-2">
               <a href={loginIdManager.screen.signupLink}>
-                <button className="btn info">
+                <button className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300">
                   {loginIdManager.screen.texts.signupActionLinkText}
                 </button>
               </a>
