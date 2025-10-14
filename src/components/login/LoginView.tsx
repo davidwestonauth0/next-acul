@@ -40,6 +40,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
       <div className="w-full md:w-1/2 flex flex-col p-8">
         <div className="flex-grow flex justify-center">
           <div className="w-full max-w-md">
+              <div className="absolute top-4 left-4 flex items-center">
+                <a href="https://zero.westondemos.co.uk/" className="text-black hover:text-gray-300 mr-4">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                </a>
+              </div>
             <h2 className="text-1xl text-center font-bold mb-6">
               {loginIdManager.screen.texts.title}
             </h2>
@@ -60,7 +67,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
             <div className="mt-4 space-y-2">
               <a href={loginIdManager.screen.signupLink}>
-                <button className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300">
+                <button className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300">
                   {loginIdManager.screen.texts.signupActionLinkText}
                 </button>
               </a>

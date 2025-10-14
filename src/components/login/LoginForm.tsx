@@ -112,7 +112,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         <input
           type="email"
           id="email"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none"
+          className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
           required
           autoFocus
           onBlur={handleChange}
@@ -134,7 +134,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
 
       <div className="mb-4">
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor="password" className="block text-sm font-medium text-black-700 mb-2">
           {loginIdManager.screen.texts.passwordPlaceholder}
         </label>
         <input
