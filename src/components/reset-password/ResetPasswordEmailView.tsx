@@ -10,7 +10,7 @@ type ResetPasswordEmailViewProps = {
 export const ResetPasswordEmailView: React.FC<ResetPasswordEmailViewProps> = ({
   resetPasswordEmailManager,
 }) => (
-  <div className="flex min-h-screen bg-gray-100">
+  <div className="flex min-h-screen bg-white-100">
     <WelcomeSection />
 
     <div className="w-full md:w-1/2 flex flex-col p-8">
