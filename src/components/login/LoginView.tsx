@@ -40,8 +40,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
       <div className="w-full md:w-1/2 flex flex-col p-8">
         <div className="flex-grow flex justify-center">
           <div className="w-full max-w-md">
-              <div className="absolute top-4 left-4 flex items-center">
-                <a href="https://zero.westondemos.co.uk/" className="text-black hover:text-gray-300 mr-4">
+              <div className="flex items-center">
+                <a href="https://zero.westondemos.co.uk/" className="text-black mr-4">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                   </svg>

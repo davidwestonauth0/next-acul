@@ -142,7 +142,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           id="password"
           disabled={isLoading}
           ref={passwordRef}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none"
+          className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
         />
       </div>
 
@@ -179,7 +179,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           type="checkbox"
           ref={rememberDeviceRef}
           disabled={isLoading}
-          className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+          className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
         />
         Stay logged in on this device?
         </label>
