@@ -31,9 +31,10 @@ export const LoginView: React.FC<LoginViewProps> = ({
     }, []);
 
   return (
-
+    <div>
+    <TopBanner />
     <div className="flex min-h-screen bg-white-100">
-      <TopBanner />
+
       <WelcomeSection />
 
       <div className="w-full md:w-1/2 flex flex-col p-8">
@@ -99,6 +100,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };
