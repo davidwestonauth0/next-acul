@@ -32,10 +32,11 @@
 .header-logo {
   flex-grow: 1; /* Allows the logo to take available space */
   text-align: center;
+  margin: auto;
 }
 
 .header-logo .logo {
-  height: 25px; /* Adjust logo height as needed */
+  height: 20px; /* Adjust logo height as needed */
   width: auto;
 }
 
