@@ -104,12 +104,12 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
   return (
     <>
-    {isLoading ? (
+    {isLoading && (
       <div className="flex-grow flex items-center justify-center">
       <Loader />
       </div>
 
-    ) : (
+    )}
     <div className="mb-4">
     <div className="mt-4 space-y-2"></div>
     <form onSubmit={handleSubmit}>
@@ -196,7 +196,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     </form>
 
     </div>
-        )}
+
     </>
   );
 };
