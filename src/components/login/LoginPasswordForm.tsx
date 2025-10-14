@@ -49,13 +49,12 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
         setIsLoading(true);
         console.log("in email change")
         window.location.href=loginPasswordManager.screen.editIdentifierLink
-        setIsLoading(false);
+        //setIsLoading(false);
     };
 
 
 
   return (
-
           <>
           {isLoading ? (
             <Loader />

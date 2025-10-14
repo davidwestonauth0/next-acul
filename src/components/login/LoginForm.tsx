@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import axios from 'axios'
 import { AuthLinks } from "../AuthLinks";
 import AuthChallenge from "../AuthChallenge";
+import Loader from "../Loader";
 
 type LoginFormProps = {
   loginIdManager: any;
@@ -102,6 +103,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     };
 
   return (
+    <>
+    {isLoading ? (
+      <div className="flex-grow flex items-center justify-center">
+      <Loader />
+      </div>
+
+    ) : (
     <div className="mb-4">
     <div className="mt-4 space-y-2"></div>
     <form onSubmit={handleSubmit}>
@@ -188,5 +196,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     </form>
 
     </div>
+        )}
+    </>
   );
 };
