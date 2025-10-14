@@ -107,13 +107,12 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-          {loginIdManager.screen.texts.emailPlaceholder}
+          {loginIdManager.screen.texts.usernameOrEmailPlaceholder}
         </label>
         <input
           type="email"
           id="email"
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none"
-          placeholder={loginIdManager.screen.texts.emailPlaceholder}
           required
           autoFocus
           onBlur={handleChange}
@@ -143,7 +142,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           id="password"
           disabled={isLoading}
           ref={passwordRef}
-          placeholder={loginIdManager.screen.texts.passwordPlaceholder}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none"
         />
       </div>
@@ -153,7 +151,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           resetPasswordLink={loginIdManager.screen.resetPasswordLink}
         />
       )}
-
+  <div className="mt-4 space-y-2"></div>
       {loginIdManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
           <AuthChallenge
@@ -169,7 +167,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       >
         {loginIdManager.screen.texts.buttonText}
       </button>
-
+        <div className="mt-4 space-y-2"></div>
       <div className="mb-4">
         <label
           htmlFor="rememberDevice"
