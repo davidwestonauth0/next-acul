@@ -77,8 +77,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             setIsLoading(true);
             await findUserByEmail(username);
             setIsLoading(false);
-
-            passwordRef.current?.focus();
+            document.getElementById("password")?.focus();
+            //passwordRef.current?.focus();
 
 //             if (accountExists) {
 // //                 var captcha = "";
