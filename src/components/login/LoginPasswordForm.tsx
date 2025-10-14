@@ -13,7 +13,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   const userNameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
       if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
@@ -26,6 +26,8 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               captcha = (document.getElementById('captcha') as HTMLInputElement).value
           }
           loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
+      } else {
+        setIsLoading(false);
       }
   }, []);
 
