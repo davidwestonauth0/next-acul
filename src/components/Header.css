@@ -4,6 +4,7 @@
   padding: 10px 20px;
   box-sizing: border-box;
   background-color: white;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .header-top {
@@ -36,7 +37,7 @@
 }
 
 .header-logo .logo {
-  height: 20px; /* Adjust logo height as needed */
+  height: 25px; /* Adjust logo height as needed */
   width: auto;
   margin: auto;
 }
