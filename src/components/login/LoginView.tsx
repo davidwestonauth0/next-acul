@@ -40,11 +40,11 @@ export const LoginView: React.FC<LoginViewProps> = ({
       <div className="w-full md:w-1/2 flex flex-col p-8">
         <div className="flex-grow flex justify-center">
           <div className="w-full max-w-md">
-            <h2 className="text-2xl text-center font-bold mb-6">
+            <h2 className="text-1xl text-center font-bold mb-6">
               {loginIdManager.screen.texts.title}
             </h2>
 
-            <h2 className="text-1=2xl text-center font-bold mb-6">
+            <h2 className="text-1=1xl text-center font-bold mb-6">
               Existing Customers
             </h2>
 
@@ -54,7 +54,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
               loginIdManager={loginIdManager}
             />
 
-            <h2 className="text-2xl text-center font-bold mb-6">
+            <h2 className="text-1xl text-center font-bold mb-6">
               New Customers
             </h2>
 
