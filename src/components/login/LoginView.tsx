@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { LoginForm } from "./LoginForm";
 import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
-import { TopBanner } from "../TopBanner";
+import TopBanner from "../TopBanner";
 import { AuthLinks } from "../AuthLinks";
 import "../../styles/mixins.scss";
 
@@ -31,8 +31,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
     }, []);
 
   return (
-    <TopBanner />
+
     <div className="flex min-h-screen bg-white-100">
+      <TopBanner />
       <WelcomeSection />
 
       <div className="w-full md:w-1/2 flex flex-col p-8">

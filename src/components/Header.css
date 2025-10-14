@@ -1,0 +1,56 @@
+.next-header {
+  width: 100%;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px; /* Space between top section and any potential nav below */
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.header-icons .icon {
+  margin-right: 5px;
+}
+
+.icon-text {
+  font-size: 0.8em;
+  vertical-align: super; /* Adjusts the number's position */
+}
+
+.header-logo {
+  flex-grow: 1; /* Allows the logo to take available space */
+  text-align: center;
+}
+
+.header-logo .logo {
+  height: 25px; /* Adjust logo height as needed */
+  width: auto;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.help-text {
+  margin-right: 20px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* For the navigation bar, if you decide to add it as per the image's overall context */
+.header-nav {
+  /* No specific styles needed from the image as it shows a login form below the header */
+}
