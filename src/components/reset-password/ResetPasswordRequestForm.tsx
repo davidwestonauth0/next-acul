@@ -72,7 +72,6 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     </div>
       <button
         className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-        onClick={() => resetPasswordRequestManager?.backToLogin()}
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
       </button>
@@ -97,6 +96,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
         <button
+          onClick={() => resetPasswordRequestManager?.backToLogin({'ulp-send-otp': 'email'})}
           className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
         >
           Send One Time Passcode
