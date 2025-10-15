@@ -79,9 +79,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         console.log("in change");
         const username = userNameRef.current?.value ?? "";
             if (username !== "") {
-            setIsLoading(true);
+            //setIsLoading(true);
             await findUserByEmail(username);
-            setIsLoading(false);
+            //setIsLoading(false);
             console.log(accountExists)
             //document.getElementById("password")?.focus();
             //passwordRef.current?.focus();
