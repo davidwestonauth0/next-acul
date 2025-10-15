@@ -88,7 +88,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
         <input
           type="email"
           id="email"
-          className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+          className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
           placeholder={signupPasswordManager.screen.texts.emailPlaceholder}
           value={signupPasswordManager.screen.data.email}
           disabled
@@ -116,7 +116,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           <input
             type="text"
             id="firstName"
-            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             placeholder="Enter your first name"
             required
             autoFocus
@@ -131,7 +131,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           <input
             type="text"
             id="lastName"
-            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             placeholder="Enter your last name"
             required
             ref={lastNameRef}
@@ -153,7 +153,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             type="password"
             id="password"
             onChange={e => setPassword(e.target.value)}
-            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             placeholder="Enter your password"
             required
             ref={passwordRef}
@@ -168,7 +168,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             type="password"
             id="confirmPassword"
             onChange={e => setPasswordAgain(e.target.value)}
-            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             placeholder="Confirm your password"
             required
             ref={confirmPasswordRef}

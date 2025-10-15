@@ -96,7 +96,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
             <input
               type="email"
               id="email"
-              className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+              className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               placeholder={signupIdManager.screen.texts.emailPlaceholder}
               autoFocus
               required

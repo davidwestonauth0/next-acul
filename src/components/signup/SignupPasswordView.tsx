@@ -15,7 +15,7 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
 }) => (
       <div>
       <TopBanner />
-  <div className="flex min-h-screen bg-gray-100">
+  <div className="flex min-h-screen bg-white-100">
     <WelcomeSection />
     
     <div className="w-full md:w-1/2 flex flex-col p-8">
@@ -31,12 +31,11 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
         <h2 className="text-1xl text-center font-bold mb-6">
           {signupPasswordManager.screen.texts.title}
         </h2>
-          <p>{signupPasswordManager.screen.texts.description}</p>
             <div style={{ textAlign : 'left' }}>
                               <p>
                               If you already have an account
                               <a className="text-nextBlack hover:underline" href={signupPasswordManager.screen.links.login}
-                              > login.</a> Otherwise signup below.
+                              > <b>login.</b></a> Otherwise signup below.
                               <br/><br/>
                               </p>
           </div>
