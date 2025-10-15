@@ -136,16 +136,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         />
       </div>
 
-       {!accountExists && (
-            <div className="mb-4">
-              <p>
-                It looks like you don't have an account.
-                <a onClick={switchSignup} className="text-nextBlack hover:underline">
-                  Signup now
-                </a>
-              </p>
-            </div>
-        )}
+
 
 
 
