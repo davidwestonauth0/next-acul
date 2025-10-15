@@ -44,7 +44,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-      console.log("in suvmit");
     e.preventDefault();
     setIsLoading(true);
     const username = userNameRef.current?.value ?? "";
@@ -62,7 +61,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
     } else {
        //
-
+        window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
     }
     setIsLoading(false);
   };
@@ -71,7 +70,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         console.log("in change");
         const username = userNameRef.current?.value ?? "";
             if (username !== "") {
-            //setIsLoading(true);
+            setIsLoading(true);
             var length = await findUserByEmail(username);
 
             //document.getElementById("password")?.focus();
@@ -89,6 +88,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                 //document.getElementById("dynamic-register").style="display;block"
 
             }
+            setIsLoading(false)
         }
     };
 
