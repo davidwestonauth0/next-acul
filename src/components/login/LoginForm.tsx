@@ -69,7 +69,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
     } else {
-       // window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+       //
 
     }
     setIsLoading(false);
@@ -94,6 +94,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                 loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
             } else {
+                window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
                 //document.getElementById("dynamic-register").style="display;block"
 
             }
