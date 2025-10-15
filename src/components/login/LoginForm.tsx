@@ -27,14 +27,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         console.log('✅ API call successful. Data received:');
         console.log(JSON.stringify(response.data, null, 2));
         console.log(response.data.length);
-        if (response.data.length > 0) {
-            setAccountExists(true)
-            } else {
-                console.log("fdsf")
-                setAccountExists(false)
-                }
-            console.log(accountExists);
-        return response.data;
+
+        return response.data.length;
       } catch (error: any) {
         if (error.response) {
           // The request was made and the server responded with a non-2xx status code
@@ -46,7 +40,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           // Something else happened in setting up the request
           console.error('Error:', error.message);
         }
-        setAccountExists(false)
         return 0;
         }
   }
@@ -80,7 +73,14 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         const username = userNameRef.current?.value ?? "";
             if (username !== "") {
             //setIsLoading(true);
-            await findUserByEmail(username);
+            var length = await findUserByEmail(username);
+                    if (length > 0) {
+                        setAccountExists(true)
+                        } else {
+                            console.log("fdsf")
+                            setAccountExists(false)
+                            }
+                        console.log(accountExists);
             //setIsLoading(false);
             console.log(accountExists)
             //document.getElementById("password")?.focus();
