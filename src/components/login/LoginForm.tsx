@@ -49,6 +49,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+      console.log("in suvmit");
     e.preventDefault();
     setIsLoading(true);
     const username = userNameRef.current?.value ?? "";
@@ -72,12 +73,14 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   };
 
     const handleChange = async () => {
+        console.log("in change");
         const username = userNameRef.current?.value ?? "";
             if (username !== "") {
             setIsLoading(true);
             await findUserByEmail(username);
             setIsLoading(false);
-            document.getElementById("password")?.focus();
+            console.log(accountExists)
+            //document.getElementById("password")?.focus();
             //passwordRef.current?.focus();
 
             if (accountExists) {

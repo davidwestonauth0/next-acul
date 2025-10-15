@@ -80,7 +80,8 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               id="email"
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               required
-              disabled={isLoading}
+              value={loginPasswordManager.screen.data.username}
+              disabled
             onClick={emailChange}
             onFocus={emailChange}
               ref={userNameRef}
@@ -173,7 +174,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                       Send One Time Passcode
                     </button>
                 </form>
-
+        <div className="mt-4 space-y-2"></div>
 
         </div>
 
