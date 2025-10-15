@@ -72,7 +72,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     </div>
       <button
         className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-        onClick={() => resetPasswordRequestManager?.backToLogin({login_hint: "test@example.org", username: "test@example.org", 'ulp-test': 'sfsdf'})}
+        onClick={() => resetPasswordRequestManager?.backToLogin()}
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
       </button>
