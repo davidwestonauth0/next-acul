@@ -76,7 +76,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
            inputStyle="inputStyle"
            inputType="number"
            onChange={setOtp}
-           numInputs={6}
+           numInputs={4}
            renderSeparator={<span></span>}
            renderInput={(props) => <input {...props} />}
          />
