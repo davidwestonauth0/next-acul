@@ -40,9 +40,14 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     )}
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
+    <div className="mb-4">
+            <p>Enter your mobile number or email address and we'll help you get access to your account.</p>
+
+    </div>
       <div className="mb-4">
+
         <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
-         {resetPasswordRequestManager.screen.texts.emailPlaceholder}
+         {resetPasswordRequestManager.screen.texts.phoneOrEmailPlaceholder}
         </label>
         <input
           type="text"
@@ -63,13 +68,41 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
             </div>
           )}
 
-
+    <div className="mb-4">
+        <h2 className="text-2xl uppercase text-left font-bold mb-6">Password Reset</h2>
+        <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
+    </div>
       <button
-        type="submit"
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md transition duration-300"
+        className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
       </button>
+
+      <div className="mt-6">
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-gray-300" />
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="px-2 bg-white text-gray-500">
+             OR
+            </span>
+          </div>
+        </div>
+        </div>
+
+
+      <div className="mb-4">
+          <h2 className="text-2xl uppercase text-left font-bold mb-6">One Time Passcode</h2>
+          <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
+      </div>
+        <button
+          className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+        >
+          Send One Time Passcode
+        </button>
+
+
       </form>
     </div>
     </>
