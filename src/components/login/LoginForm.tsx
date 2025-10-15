@@ -14,7 +14,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   const userNameRef = useRef<HTMLInputElement>(null);
 //   const passwordRef = useRef<HTMLInputElement>(null);
 //   const rememberDeviceRef = useRef<HTMLInputElement>(null);
-  const [accountExists, setAccountExists] = useState<boolean>(true);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   async function findUserByEmail(email: string) {
@@ -52,9 +51,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     //const password = passwordRef.current?.value ?? "";
     //const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
-    await findUserByEmail(username);
+    var length = await findUserByEmail(username);
 
-    if (accountExists) {
+    if (length > 0) {
         var captcha = "";
         if (loginIdManager.screen.isCaptchaAvailable) {
             captcha = (document.getElementById('captcha') as HTMLInputElement).value
@@ -74,19 +73,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             if (username !== "") {
             //setIsLoading(true);
             var length = await findUserByEmail(username);
-                    if (length > 0) {
-                        setAccountExists(true)
-                        } else {
-                            console.log("fdsf")
-                            await setAccountExists(false)
-                            }
-                        console.log(accountExists);
-            //setIsLoading(false);
-            console.log(accountExists)
+
             //document.getElementById("password")?.focus();
             //passwordRef.current?.focus();
 
-            if (accountExists) {
+            if (length > 0) {
                 var captcha = "";
                 if (loginIdManager.screen.isCaptchaAvailable) {
                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
