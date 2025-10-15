@@ -89,6 +89,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
         </div>
         </div>
        <div className="mt-4 space-y-2"></div>
+      </form>
 
       <div className="mb-4">
           <h2 className="text-1xl uppercase text-left font-bold mb-2">One Time Passcode</h2>
@@ -100,11 +101,6 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
         >
           Send One Time Passcode
         </button>
-
-      </form>
-
-
-
 
 
     </div>
