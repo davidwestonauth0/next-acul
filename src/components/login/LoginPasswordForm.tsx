@@ -66,7 +66,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
     )}
         <div className="mb-4">
-        {!loginPasswordManager.untrustedData.submittedFormData['ulp-password'] || loginPasswordManager.transaction.hasErrors === true && (
 
         <div className="mb-4">
         <div className="mt-4 space-y-2"></div>
@@ -155,7 +154,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
         </div>
 
 
-            )}
+
         </div>
     </>
   );
