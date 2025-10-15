@@ -9,7 +9,7 @@ type ResetPasswordRequestFormProps = {
 export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> = ({
   resetPasswordRequestManager
 }) => {
-  const userNameRef = useRef<HTMLInputElement>(resetPasswordRequestManager.untrustedData.submittedFormData['username']);
+  const userNameRef = useRef<HTMLInputElement>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
