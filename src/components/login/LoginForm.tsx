@@ -101,13 +101,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         }
     };
 
-    const switchSignup = async () => {
-        const username = userNameRef.current?.value ?? "";
-            if (username !== "") {
-                window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-            }
-
-    };
+//     const switchSignup = async () => {
+//         const username = userNameRef.current?.value ?? "";
+//             if (username !== "") {
+//                 window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+//             }
+//
+//     };
 
   return (
     <>
