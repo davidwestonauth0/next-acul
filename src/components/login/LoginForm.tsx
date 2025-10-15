@@ -156,7 +156,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
       {loginIdManager.screen.links && (
         <AuthLinks
-          resetPasswordLink={loginIdManager.screen.resetPasswordLink}
+          resetPasswordLink={loginIdManager.screen.resetPasswordLink + "?username=" + userNameRef.current?.value}
         />
       )}
   <div className="mt-4 space-y-2"></div>
