@@ -93,7 +93,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
        <div className="mt-4 space-y-2"></div>
 
       <div className="mb-4">
-          <h3 className="text-1xl uppercase text-left font-bold mb-6">One Time Passcode</h3>
+          <p className="text-1xl uppercase text-left font-bold mb-6">One Time Passcode</p>
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
         <button
@@ -104,6 +104,20 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
 
 
       </form>
+
+
+              <div className="mt-4 space-y-2"></div>
+            <form method='post' id='trigger-email-passwordless' data-form-secondary='true'>
+              <input type='hidden' name='state' value={resetPasswordRequestManager.transaction.state}></input>
+              <input type='hidden' name='connection' value='email'></input>
+              <a className="text-nextBlack hover:underline">
+              <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
+                 test
+              </button>
+              </a>
+           </form>
+
+
     </div>
     </>
   );
