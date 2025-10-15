@@ -34,14 +34,13 @@ export const ResetPasswordRequestView: React.FC<ResetPasswordRequestViewProps> =
           <ResetPasswordRequestForm
             resetPasswordRequestManager={resetPasswordRequestManager}
           />
-<div style={{ textAlign : 'center' }}>
                   <a
                       onClick={() => resetPasswordRequestManager?.backToLogin()}
-                      className="text-nextBlack hover:underline"
+                      className="text-nextBlack text-sm font-bold text-left hover:underline"
                       href="#"
                   >
                      {resetPasswordRequestManager.screen.texts.backToLoginLinkText}
-                  </a></div>
+                  </a>
 
           <div className="mt-4 space-y-2"></div>
 

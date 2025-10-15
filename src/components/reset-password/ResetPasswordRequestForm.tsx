@@ -69,7 +69,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           )}
 
     <div className="mb-4">
-        <h2 className="text-2xl uppercase text-left font-bold mb-6">Password Reset</h2>
+        <h2 className="text-1xl uppercase text-left font-bold mb-6">Password Reset</h2>
         <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
     </div>
       <button
@@ -90,10 +90,10 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           </div>
         </div>
         </div>
-
+       <div className="mt-4 space-y-2"></div>
 
       <div className="mb-4">
-          <h2 className="text-2xl uppercase text-left font-bold mb-6">One Time Passcode</h2>
+          <h3 className="text-1xl uppercase text-left font-bold mb-6">One Time Passcode</h3>
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
         <button
