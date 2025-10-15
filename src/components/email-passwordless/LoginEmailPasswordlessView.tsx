@@ -28,9 +28,11 @@ export const LoginEmailPasswordlessView: React.FC<LoginEmailPasswordlessViewProp
               </svg>
             </a>
           </div>
-          <h2 className="text-3xl font-bold mb-6">Sign In</h2>
+          <h2 className="text-1xl  text-center font-bold mb-6">Sign In</h2>
           <div className="w-full max-w-md bg-gray-100">
-          <p>Thank you</p>
+          <p>THANK YOU</p>
+          <p>We've sent a one time passcode to your mobile and to your email address.</p>
+          <p>Please check your inbox or text messages and <b>enter the code within 30 minutes.</b></p>
           </div>
           <div className="mt-4 space-y-2"></div>
           <ErrorMessage errors={loginPasswordlessEmailManager.transaction.errors} />
@@ -38,15 +40,7 @@ export const LoginEmailPasswordlessView: React.FC<LoginEmailPasswordlessViewProp
           <LoginEmailPasswordlessForm
             loginPasswordlessEmailManager={loginPasswordlessEmailManager}
           />
-                    <form method='post' data-form-secondary='true'>
-                      <input type='hidden' name='state' value={loginPasswordlessEmailManager.transaction.state}></input>
-                      <input type='hidden' name='connection' value='Username-Password-Authentication'></input>
-                      <a className="text-nextBlack hover:underline">
-                      <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
-                          Login with your password
-                      </button>
-                      </a>
-                   </form>
+
 
         </div>
       </div>

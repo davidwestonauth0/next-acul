@@ -51,7 +51,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
               {loginIdManager.screen.texts.title}
             </h2>
 
-            <h2 className="text-1=1xl text-center font-bold mb-6">
+            <h2 className="text-1xl text-center font-bold mb-6">
               Existing Customers
             </h2>
 
