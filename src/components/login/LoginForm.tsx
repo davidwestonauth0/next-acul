@@ -78,7 +78,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                         setAccountExists(true)
                         } else {
                             console.log("fdsf")
-                            setAccountExists(false)
+                            await setAccountExists(false)
                             }
                         console.log(accountExists);
             //setIsLoading(false);
