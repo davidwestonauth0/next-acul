@@ -5,7 +5,8 @@ import { ResetPasswordRequestView } from '../../../components/reset-password/Res
 const Login: React.FC = () => {
   const [resetPasswordRequestManager] = useState(() => new ResetPasswordRequestInstance());
   console.log(resetPasswordRequestManager);
-  console.log(resetPasswordRequestManager.screenLinks());
+
+
   //console.log(resetPasswordRequestManager.screen);
 
 
