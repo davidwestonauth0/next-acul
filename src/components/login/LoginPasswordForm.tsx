@@ -68,16 +68,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
         <div className="mb-4">
 
         <div className="mb-4">
-        <div className="mt-4 space-y-2"></div>
-      <form method='post' id='trigger-email-passwordless' data-form-secondary='true'>
-        <input type='hidden' name='state' value={loginPasswordManager.transaction.state}></input>
-        <input type='hidden' name='connection' value='email'></input>
-        <a className="text-nextBlack hover:underline">
-        <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
-            {loginPasswordManager.screen.texts['var-emailPasswordless']}
-        </button>
-        </a>
-     </form>
+
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
@@ -150,6 +141,39 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           </div>
 
         </form>
+
+
+
+              <div className="mt-6">
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-gray-300" />
+                  </div>
+                  <div className="relative flex justify-center text-sm">
+                    <span className="px-2 bg-white text-gray-500">
+                     OR
+                    </span>
+                  </div>
+                </div>
+                </div>
+               <div className="mt-4 space-y-2"></div>
+
+
+              <div className="mb-4">
+                  <h2 className="text-1xl uppercase text-left font-bold mb-2">One Time Passcode</h2>
+                  <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
+              </div>
+                <form method='post' id='trigger-email-passwordless' data-form-secondary='true'>
+                    <input type='hidden' name='state' value={loginPasswordManager.transaction.state}></input>
+                    <input type='hidden' name='connection' value='email'></input>
+                    <button
+                      type='submit'
+                      className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+                    >
+                      Send One Time Passcode
+                    </button>
+                </form>
+
 
         </div>
 
