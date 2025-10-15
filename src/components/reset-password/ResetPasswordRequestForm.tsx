@@ -9,7 +9,7 @@ type ResetPasswordRequestFormProps = {
 export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> = ({
   resetPasswordRequestManager
 }) => {
-  const userNameRef = useRef<HTMLInputElement>();
+  const userNameRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
@@ -24,6 +24,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     if (resetPasswordRequestManager.screen.isCaptchaAvailable) {
         captcha = (document.getElementById('captcha') as HTMLInputElement).value
     }
+    console.log(username);
     resetPasswordRequestManager.resetPassword({username, captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : ""})
     setIsLoading(false)
   };
