@@ -65,7 +65,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
     } else {
-        window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+       // window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
 
     }
     setIsLoading(false);
@@ -151,7 +151,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         </div>
       )}
 
-
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+      >
+        Continue
+      </button>
 
     </form>
 
@@ -182,13 +188,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 //           resetPasswordLink={loginIdManager.screen.resetPasswordLink + "&ext-username=" + userNameRef.current?.value}
 //         />
 //       )}
-//       <button
-//         type="submit"
-//         disabled={isLoading}
-//         className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-//       >
-//         {loginIdManager.screen.texts.buttonText}
-//       </button>
+
 //         <div className="mt-4 space-y-2"></div>
 //       <div className="mb-4">
 //         <label
