@@ -121,7 +121,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
                   ref={rememberDeviceRef}
                   className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
                 />
-                Stay logged in on this device?
+                &nbsp;Stay logged in on this device?
                 </label>
               </div>
 

@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Select, { SelectInstance } from "react-select";
 import AuthChallenge from "../AuthChallenge";
 import PasswordChecklist from "react-password-checklist"
+import Loader from "../Loader";
 
 type SignupPasswordFormProps = {
   signupPasswordManager: any;
@@ -21,6 +22,23 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
   }
   const prefLanguageRef = useRef<SelectInstance<Option> | null>(null);
 
+    useEffect(() => {
+        setIsLoading(false);
+  //       if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
+  //           const username = userNameRef.current?.value ?? "";
+  //           const password = loginPasswordManager.untrustedData.submittedFormData['ulp-password'];
+  //
+  //           const rememberDevice = loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']
+  //           var captcha = "";
+  //           if (loginPasswordManager.screen.isCaptchaAvailable) {
+  //               captcha = (document.getElementById('captcha') as HTMLInputElement).value
+  //           }
+  //           loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
+  //       } else {
+  //         setIsLoading(false);
+  //       }
+    }, []);
+
   const options: Option[] = [
       { value: 'english', label: 'English' },
     { value: 'spanish', label: 'Spanish' },
@@ -29,6 +47,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsLoading(true);
     const email = emailRef.current?.value ?? "";
     const password = passwordRef.current?.value ?? "";
     const confirmPassword = confirmPasswordRef.current?.value ?? "";
@@ -44,13 +63,22 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     if (isValidPassword) {
         signupPasswordManager.signup({email, 'ulp-first-name': firstName, 'ulp-last-name': lastName, 'ulp-preferred-language': prefLanguage, password, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
     }
+    setIsLoading(false)
   };
 
   const [password, setPassword] = useState("")
   const [passwordAgain, setPasswordAgain] = useState("")
   const [isValidPassword, setIsValidPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   return (
+          <>
+          {isLoading && (
+            <div className="flex-grow flex items-center justify-center">
+            <Loader />
+            </div>
+
+          )}
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
@@ -60,7 +88,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
         <input
           type="email"
           id="email"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
           placeholder={signupPasswordManager.screen.texts.emailPlaceholder}
           value={signupPasswordManager.screen.data.email}
           disabled
@@ -88,7 +116,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           <input
             type="text"
             id="firstName"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
             placeholder="Enter your first name"
             required
             autoFocus
@@ -103,7 +131,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           <input
             type="text"
             id="lastName"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
             placeholder="Enter your last name"
             required
             ref={lastNameRef}
@@ -125,7 +153,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             type="password"
             id="password"
             onChange={e => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
             placeholder="Enter your password"
             required
             ref={passwordRef}
@@ -140,7 +168,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             type="password"
             id="confirmPassword"
             onChange={e => setPasswordAgain(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
             placeholder="Confirm your password"
             required
             ref={confirmPasswordRef}
@@ -148,12 +176,12 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
         </div>
 
         <PasswordChecklist
-        				rules={["minLength","specialChar","number","capital","match"]}
-        				minLength={signupPasswordManager.transaction.passwordPolicy.minLength}
-        				value={password}
-        				onChange={(isValid) => {setIsValidPassword(isValid)}}
-        				valueAgain={passwordAgain}
-        			/>
+                rules={["minLength","specialChar","number","capital","match"]}
+                minLength={signupPasswordManager.transaction.passwordPolicy.minLength}
+                value={password}
+                onChange={(isValid) => {setIsValidPassword(isValid)}}
+                valueAgain={passwordAgain}
+        />
 
       {signupPasswordManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
@@ -165,12 +193,13 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
 
       <button
         type="submit"
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+        className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
       >
         Continue
       </button>
       </form>
     </div>
+    </>
   );
 };
 
