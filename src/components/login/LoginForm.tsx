@@ -31,6 +31,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             } else {
                 setAccountExists(false)
                 }
+            console.log(accountExists);
         return response.data;
       } catch (error: any) {
         if (error.response) {
