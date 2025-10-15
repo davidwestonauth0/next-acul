@@ -9,7 +9,7 @@ type ResetPasswordRequestFormProps = {
 export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> = ({
   resetPasswordRequestManager
 }) => {
-  const userNameRef = useRef<HTMLInputElement>(null);
+  const userNameRef = useRef<HTMLInputElement>(resetPasswordRequestManager.screen.data.username);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
@@ -69,7 +69,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           )}
 
     <div className="mb-4">
-        <h2 className="text-1xl uppercase text-left font-bold mb-6">Password Reset</h2>
+        <h2 className="text-1xl uppercase text-left font-bold mb-2">Password Reset</h2>
         <p>We'll send you a link to reset your password via <b>text message</b> and <b>email.</b></p>
     </div>
       <button
@@ -93,29 +93,20 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
        <div className="mt-4 space-y-2"></div>
 
       <div className="mb-4">
-          <p className="text-1xl uppercase text-left font-bold mb-6">One Time Passcode</p>
+          <h2 className="text-1xl uppercase text-left font-bold mb-2">One Time Passcode</h2>
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
         <button
+          onClick={() => resetPasswordRequestManager?.backToLogin({'ulp-send-otp': 'email'})}
           className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
         >
           Send One Time Passcode
         </button>
 
-
       </form>
 
 
-              <div className="mt-4 space-y-2"></div>
-            <form method='post' id='trigger-email-passwordless' data-form-secondary='true'>
-              <input type='hidden' name='state' value={resetPasswordRequestManager.transaction.state}></input>
-              <input type='hidden' name='connection' value='email'></input>
-              <a className="text-nextBlack hover:underline">
-              <button type='submit' id='switchConnectionButton' data-action-button-secondary='true'>
-                 test
-              </button>
-              </a>
-           </form>
+
 
 
     </div>
