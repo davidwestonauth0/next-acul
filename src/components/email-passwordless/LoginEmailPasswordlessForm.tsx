@@ -57,7 +57,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
           id="email"
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           value={loginPasswordlessEmailManager.screen.data.username}
-          disabled
+          disabled={isLoading}
           onClick={emailChange}
           onFocus={emailChange}
           required
@@ -65,11 +65,11 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
         />
       </div>
 
-                  <h2 className="text-1xl text-left font-bold mb-6">
+                  <h2 className="text-1xl text-left font-bold mb-2">
                     One Time Passcode
                   </h2>
                   <p>Please enter your one time passcode below</p>
-
+<div className="mt-4 space-y-2"></div>
       <div className="mb-4">
          <OtpInput
            value={otp}
@@ -107,7 +107,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
       >
         {loginPasswordlessEmailManager.screen.texts.buttonText}
       </button>
-
+<div className="mt-4 space-y-2"></div>
               <div className="mb-4">
                 <label
                   htmlFor="rememberDevice"
@@ -142,9 +142,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
                      <div className="mt-4 space-y-2"></div>
 
 
-                    <div className="mb-4">
-                        <h2 className="text-1xl uppercase text-left font-bold mb-2">Login with Password</h2>
-                    </div>
+
                       <form method='post' id='trigger-password' data-form-secondary='true'>
                           <input type='hidden' name='state' value={loginPasswordlessEmailManager.transaction.state}></input>
                           <input type='hidden' name='connection' value='Username-Password-Authentication'></input>
