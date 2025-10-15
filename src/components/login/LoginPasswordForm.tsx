@@ -12,7 +12,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
-  const rememberDeviceRef = useRef<HTMLInputElement>(loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']);
+  const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -89,7 +89,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               id="email"
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               required
-              defaultValue={loginPasswordManager.screen.data.username}
               disabled={isLoading}
             onClick={emailChange}
             onFocus={emailChange}
@@ -107,7 +106,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               disabled={isLoading}
               autoFocus
               ref={passwordRef}
-              defaultValue={loginPasswordManager.untrustedData.submittedFormData['ulp-password']}
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             />
           </div>
@@ -144,7 +142,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
               name="rememberDevice"
               type="checkbox"
               ref={rememberDeviceRef}
-              checked={loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']}
               disabled={isLoading}
               className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
             />
