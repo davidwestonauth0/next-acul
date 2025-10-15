@@ -57,11 +57,13 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
 
   return (
-          <>
-          {isLoading ? (
-            <Loader />
+    <>
+    {isLoading && (
+      <div className="flex-grow flex items-center justify-center">
+      <Loader />
+      </div>
 
-          ) : (
+    )}
         <div className="mb-4">
         {!loginPasswordManager.untrustedData.submittedFormData['ulp-password'] || loginPasswordManager.transaction.hasErrors === true && (
 
@@ -157,7 +159,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
             )}
         </div>
-        )}
     </>
   );
 };

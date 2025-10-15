@@ -1,5 +1,6 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
+import Loader from "../Loader";
 
 type ResetPasswordRequestFormProps = {
   resetPasswordRequestManager: any;
@@ -9,9 +10,15 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
   resetPasswordRequestManager
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+    useEffect(() => {
+          setIsLoading(false);
+    }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsLoading(true);
     const username = userNameRef.current?.value ?? "";
     var captcha = "";
     if (resetPasswordRequestManager.screen.isCaptchaAvailable) {
@@ -20,9 +27,17 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     console.log(username);
     resetPasswordRequestManager.resetPassword({username, captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : ""})
     //onContinue(username, captcha);
+    setIsLoading(false)
   };
 
   return (
+    <>
+    {isLoading && (
+      <div className="flex-grow flex items-center justify-center">
+      <Loader />
+      </div>
+
+    )}
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
@@ -33,8 +48,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           type="text"
           id="username"
           autoFocus
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder={resetPasswordRequestManager.screen.texts.emailPlaceholder}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md"
           required
           ref={userNameRef}
         />
@@ -52,11 +66,12 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
 
       <button
         type="submit"
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md transition duration-300"
       >
         {resetPasswordRequestManager.screen.texts.buttonText}
       </button>
       </form>
     </div>
+    </>
   );
 };
