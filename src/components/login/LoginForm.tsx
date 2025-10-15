@@ -26,6 +26,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         // The data from the response is available in the 'data' property.
         console.log('✅ API call successful. Data received:');
         console.log(JSON.stringify(response.data, null, 2));
+        console.log(response.data.length);
         if (response.data.length > 0) {
             setAccountExists(true)
             } else {
