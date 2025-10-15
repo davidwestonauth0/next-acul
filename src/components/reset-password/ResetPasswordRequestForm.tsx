@@ -9,7 +9,7 @@ type ResetPasswordRequestFormProps = {
 export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> = ({
   resetPasswordRequestManager
 }) => {
-  const userNameRef = useRef<HTMLInputElement>(resetPasswordRequestManager.screen.data.username);
+  const userNameRef = useRef<HTMLInputElement>(resetPasswordRequestManager.untrustedData.submittedFormData['username']);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
@@ -24,9 +24,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     if (resetPasswordRequestManager.screen.isCaptchaAvailable) {
         captcha = (document.getElementById('captcha') as HTMLInputElement).value
     }
-    console.log(username);
     resetPasswordRequestManager.resetPassword({username, captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : ""})
-    //onContinue(username, captcha);
     setIsLoading(false)
   };
 
@@ -41,8 +39,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
     <div className="mb-4">
-            <p>Enter your mobile number or email address and we'll help you get access to your account.</p>
-
+        <p>Enter your mobile number or email address and we'll help you get access to your account.</p>
     </div>
       <div className="mb-4">
 
