@@ -95,7 +95,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           <h2 className="text-1xl uppercase text-left font-bold mb-2">One Time Passcode</h2>
           <p>We'll send you a one time passcode via <b>text message</b> and <b>email.</b> that will allow you to sign in.</p>
       </div>
-        <a href={"/u/login/password?state="+resetPasswordRequestManager.transaction.state + "&ext-send-otp=true&ext-identifier="+userNameRef.current?.value}>
+        <a href={"/u/login/password?state="+resetPasswordRequestManager.transaction.state}>
         <button
           className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
         >
