@@ -84,7 +84,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
         <a
             onClick={loginPasswordlessEmailManager.resendCode}
             href="#"
-            className="text-nextBlack underline"
+            className="text-nextBlack underline bold"
         >
            Resend Code
         </a>

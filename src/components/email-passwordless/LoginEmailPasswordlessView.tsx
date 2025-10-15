@@ -29,8 +29,8 @@ export const LoginEmailPasswordlessView: React.FC<LoginEmailPasswordlessViewProp
             </a>
           </div>
           <h2 className="text-1xl  text-center font-bold mb-6">Sign In</h2>
-          <div className="w-full max-w-md bg-gray-100">
-          <p>THANK YOU</p>
+          <div className="w-full p-4 max-w-md bg-gray-100">
+          <p className="bold uppercase mb-2">THANK YOU</p>
           <p>We've sent a one time passcode to your mobile and to your email address.</p>
           <p>Please check your inbox or text messages and <b>enter the code within 30 minutes.</b></p>
           </div>
