@@ -40,7 +40,7 @@ export const SignupView: React.FC<SignupViewProps> = ({
             </a>
           </div>
         <h2 className="text-1xl text-center font-bold mb-6">
-          {signupIdManager.screen.texts.title}
+          Sign In / Register
         </h2>
                 <div className="mt-4 space-y-2"></div>
                 <ErrorMessage errors={signupIdManager.transaction.errors} />
@@ -48,14 +48,6 @@ export const SignupView: React.FC<SignupViewProps> = ({
                 <SignupForm
                   signupIdManager={signupIdManager}
                 />
-
-                <div className="border-t border-gray-300 my-4" />
-
-                <div className="mt-4 space-y-2">
-                  <a href={signupIdManager.screen.loginLink}>
-                    <button className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300">{signupIdManager.screen.texts.loginActionText} {signupIdManager.screen.texts.loginActionLinkText}</button>
-                  </a>
-                </div>
 
                 <div>
 

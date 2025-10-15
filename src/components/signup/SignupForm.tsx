@@ -39,14 +39,13 @@ export const SignupForm: React.FC<SignupFormProps> = ({
         // The data from the response is available in the 'data' property.
         console.log('✅ API call successful. Data received:');
         console.log(JSON.stringify(response.data, null, 2));
-        return response.data;
+        console.log(response.data.length);
+
+        return response.data.length;
       } catch (error: any) {
-        console.error(`❌ An error occurred during the API`);
         if (error.response) {
           // The request was made and the server responded with a non-2xx status code
-          console.error('Status:', error.response.status);
-          console.error('Headers:', error.response.headers);
-          console.error('Data:', JSON.stringify(error.response.data, null, 2));
+
         } else if (error.request) {
           // The request was made but no response was received
           console.error('Error: No response received from the server.', error.request);
@@ -54,9 +53,33 @@ export const SignupForm: React.FC<SignupFormProps> = ({
           // Something else happened in setting up the request
           console.error('Error:', error.message);
         }
-        return [];
+        return 0;
         }
   }
+
+
+      const handleChange = async () => {
+          console.log("in change");
+          const username = emailRef.current?.value ?? "";
+              if (username !== "") {
+              setIsLoading(true);
+              var length = await findUserByEmail(username);
+
+              if (length > 0) {
+                  var captcha = "";
+                  if (signupIdManager.screen.isCaptchaAvailable) {
+                      captcha = (document.getElementById('captcha') as HTMLInputElement).value
+                  }
+                  signupIdManager.login({username, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
+
+              } else {
+                  window.location.href=signupIdManager.screen.signupLink+"&email_override="+username
+                  //document.getElementById("dynamic-register").style="display;block"
+
+              }
+              setIsLoading(false)
+          }
+      };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,7 +87,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
     const email = emailRef.current?.value ?? "";
     const results = await findUserByEmail(email);
 
-    if (results.length == 0) {
+    if (results == 0) {
         var captcha = "";
         if (signupIdManager.screen.isCaptchaAvailable) {
             captcha = (document.getElementById('captcha') as HTMLInputElement).value
@@ -91,19 +114,15 @@ export const SignupForm: React.FC<SignupFormProps> = ({
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              {signupIdManager.screen.texts.emailPlaceholder}
+              Email or Customer Number
             </label>
             <input
               type="email"
               id="email"
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-              placeholder={signupIdManager.screen.texts.emailPlaceholder}
               autoFocus
+              onBlur={handleChange}
               required
-              defaultValue={
-                signupIdManager.screen.data?.email ??
-                signupIdManager.untrustedData.submittedFormData?.email
-              }
               ref={emailRef}
             />
           </div>

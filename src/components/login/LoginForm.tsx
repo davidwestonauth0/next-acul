@@ -73,9 +73,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             setIsLoading(true);
             var length = await findUserByEmail(username);
 
-            //document.getElementById("password")?.focus();
-            //passwordRef.current?.focus();
-
             if (length > 0) {
                 var captcha = "";
                 if (loginIdManager.screen.isCaptchaAvailable) {

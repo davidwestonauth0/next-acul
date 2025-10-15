@@ -51,27 +51,11 @@ export const LoginView: React.FC<LoginViewProps> = ({
               {loginIdManager.screen.texts.title}
             </h2>
 
-            <h2 className="text-1xl text-center font-bold mb-6">
-              Existing Customers
-            </h2>
-
             <ErrorMessage errors={loginIdManager.transaction.errors} />
 
             <LoginForm
               loginIdManager={loginIdManager}
             />
-
-            <h2 className="text-1xl text-center font-bold mb-6">
-              New Customers
-            </h2>
-
-            <div className="mt-4 space-y-2">
-              <a href={loginIdManager.screen.signupLink}>
-                <button className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300">
-                  {loginIdManager.screen.texts.signupActionLinkText}
-                </button>
-              </a>
-            </div>
 
 
             {loginIdManager.transaction.alternateConnections &&
