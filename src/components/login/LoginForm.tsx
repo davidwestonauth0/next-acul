@@ -80,17 +80,17 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             document.getElementById("password")?.focus();
             //passwordRef.current?.focus();
 
-//             if (accountExists) {
-// //                 var captcha = "";
-// //                 if (loginIdManager.screen.isCaptchaAvailable) {
-// //                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
-// //                 }
-// //                 loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
-//
-//             } else {
-//                 document.getElementById("dynamic-register").style="display;block"
-//
-//             }
+            if (accountExists) {
+                var captcha = "";
+                if (loginIdManager.screen.isCaptchaAvailable) {
+                    captcha = (document.getElementById('captcha') as HTMLInputElement).value
+                }
+                loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+
+            } else {
+                //document.getElementById("dynamic-register").style="display;block"
+
+            }
         }
     };
 
