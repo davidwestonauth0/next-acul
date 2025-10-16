@@ -201,13 +201,14 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
                 onChange={(isValid) => {setIsValidPassword(isValid)}}
                 valueAgain={passwordAgain}
         />
-
+<div className="mt-4 space-y-2"></div>
       {signupPasswordManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
           <AuthChallenge
             siteKey={signupPasswordManager.screen.captcha.siteKey}
           />
         </div>
+        <div className="mt-4 space-y-2"></div>
       )}
 
       <button

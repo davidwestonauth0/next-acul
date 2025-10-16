@@ -55,8 +55,6 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
             signupPasswordManager={signupPasswordManager}
           />
 
-          <div className="border-t border-gray-300 my-4" />
-
 
         </div>
       </div>
