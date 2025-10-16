@@ -17,7 +17,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
 
   useEffect(() => {
       if (localStorage.getItem("sendOtp")) {
-                localStorage.deleteItem("sendOtp")
+                localStorage.delete("sendOtp")
                 var form = (document.getElementById("trigger-email-passwordless") as HTMLFormElement)
                 form.submit();
 
