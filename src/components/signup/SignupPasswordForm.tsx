@@ -58,9 +58,8 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     if (signupPasswordManager.screen.isCaptchaAvailable) {
         captcha = (document.getElementById('captcha') as HTMLInputElement).value
     }
-    console.log(isValidPassword);
-    console.log(confirmPassword)
-    if (isValidPassword) {
+
+    if (isValidPassword && (password == confirmPassword)) {
         signupPasswordManager.signup({email, 'ulp-first-name': firstName, 'ulp-last-name': lastName, 'ulp-preferred-language': prefLanguage, password, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
     }
     setIsLoading(false)

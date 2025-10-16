@@ -1,5 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import AuthChallenge from "../AuthChallenge";
+import Loader from "../Loader";
+import PasswordChecklist from "react-password-checklist"
 
 type ResetPasswordFormProps = {
   resetPasswordManager: any;
@@ -8,52 +10,79 @@ type ResetPasswordFormProps = {
 export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   resetPasswordManager
 }) => {
-  const resetPasswordRef = useRef<HTMLInputElement>(null);
-  const reenterPasswordRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const confirmPasswordRef = useRef<HTMLInputElement>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [password, setPassword] = useState("")
+    const [passwordAgain, setPasswordAgain] = useState("")
+    const [isValidPassword, setIsValidPassword] = useState(false)
+
+      useEffect(() => {
+            setIsLoading(false);
+      }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const resetPassword = resetPasswordRef.current?.value ?? "";
-    const reenterPassword = reenterPasswordRef.current?.value ?? "";
+    setIsLoading(true)
+    const resetPassword = passwordRef.current?.value ?? "";
+    const reenterPassword = confirmPasswordRef.current?.value ?? "";
     var captcha = "";
     if (resetPasswordManager.screen.isCaptchaAvailable) {
         captcha = (document.getElementById('captcha') as HTMLInputElement).value
     }
-    resetPasswordManager.resetPassword({'password-reset': resetPassword, 're-enter-password': reenterPassword, captcha: resetPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
+    if (isValidPassword && (resetPassword == reenterPassword)) {
+        resetPasswordManager.resetPassword({'password-reset': resetPassword, 're-enter-password': reenterPassword, captcha: resetPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
+    }
   };
 
   return (
+      <>
+      {isLoading && (
+        <div className="flex-grow flex items-center justify-center">
+        <Loader />
+        </div>
+
+      )}
     <div className="mb-4">
     <form onSubmit={handleSubmit}>
-      <div className="mb-4">
-        <label htmlFor="resetPassword" className="block text-sm font-medium text-gray-700 mb-2">
-          {resetPasswordManager.screen.texts.passwordPlaceholder}
-        </label>
-        <input
-          type="password"
-          id="resetPassword"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder={resetPasswordManager.screen.texts.passwordPlaceholder}
-          required
-          ref={resetPasswordRef}
-        />
-
-      </div>
 
         <div className="mb-4">
-          <label htmlFor="reenterPassword" className="block text-sm font-medium text-gray-700 mb-2">
-            {resetPasswordManager.screen.texts.reEnterpasswordPlaceholder}
+          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+            New Password
           </label>
           <input
             type="password"
-            id="reenterPassword"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder={resetPasswordManager.screen.texts.reEnterpasswordPlaceholder}
+            id="password"
+            onChange={e => setPassword(e.target.value)}
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
+            placeholder="Enter your password"
             required
-            ref={reenterPasswordRef}
+            ref={passwordRef}
           />
-
         </div>
+
+        <div className="mb-4">
+          <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
+            Confirm password
+          </label>
+          <input
+            type="password"
+            id="confirmPassword"
+            onChange={e => setPasswordAgain(e.target.value)}
+            className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
+            placeholder="Confirm your password"
+            required
+            ref={confirmPasswordRef}
+          />
+        </div>
+
+        <PasswordChecklist
+                rules={["minLength","specialChar","number","capital","match"]}
+                minLength={resetPasswordManager.transaction.passwordPolicy.minLength}
+                value={password}
+                onChange={(isValid) => {setIsValidPassword(isValid)}}
+                valueAgain={passwordAgain}
+        />
       
       {resetPasswordManager.screen.isCaptchaAvailable && (
         <div className="mb-4">
@@ -65,11 +94,12 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
 
       <button
         type="submit"
-        className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+        className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
       >
-        {resetPasswordManager.screen.texts.buttonText}
+        Set New Password
       </button>
       </form>
     </div>
+    </>
   );
 };
