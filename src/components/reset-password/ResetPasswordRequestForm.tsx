@@ -112,6 +112,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
       </div>
         <button
           onClick={() => handleSendOtp()}
+          type="button"
           className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
         >
           Send One Time Passcode
