@@ -24,10 +24,12 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
 
     useEffect(() => {
-        const urlParams = new URLSearchParams(window.location.search);
+     const urlParams = new URLSearchParams(window.location.search);
      if (urlParams.get('email_override')) {
         loginIdManager.login({username: urlParams.get('email_override'), captcha: ""})
-      }
+      } else if (localStorage.getItem("sendOtp")) {
+          loginIdManager.login({username: localStorage.getItem("sendOtp"), captcha: ""})
+          }
     }, []);
 
   return (

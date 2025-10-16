@@ -66,6 +66,13 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     setIsLoading(false)
   };
 
+      const emailChange = async () => {
+          setIsLoading(true);
+          console.log("in email change")
+          window.location.href=signupPasswordManager.screen.editIdentifierLink
+          //setIsLoading(false);
+      };
+
   const [password, setPassword] = useState("")
   const [passwordAgain, setPasswordAgain] = useState("")
   const [isValidPassword, setIsValidPassword] = useState(false)
@@ -91,21 +98,12 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
           className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
           placeholder={signupPasswordManager.screen.texts.emailPlaceholder}
           value={signupPasswordManager.screen.data.email}
-          disabled
+            onClick={emailChange}
+            onFocus={emailChange}
           required
           defaultValue={signupPasswordManager.screen.data.email}
           ref={emailRef}
         />
-        {signupPasswordManager.screen.data.inviter==null &&
-            <div>
-            <a
-                href={signupPasswordManager.screen.links.edit_identifier}
-                className="text-nextBlack hover:underline"
-            >
-               {signupPasswordManager.screen.texts.editEmailText}
-            </a>
-            </div>
-        }
       </div>
 
 

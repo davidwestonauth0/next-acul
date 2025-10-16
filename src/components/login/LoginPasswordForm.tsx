@@ -16,6 +16,13 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
+      if (localStorage.getItem("sendOtp")) {
+                localStorage.deleteItem("sendOtp")
+                var form = (document.getElementById("trigger-email-passwordless") as HTMLFormElement)
+                form.submit();
+
+
+                }
       setIsLoading(false);
 //       if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
 //           const username = userNameRef.current?.value ?? "";

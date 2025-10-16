@@ -35,7 +35,7 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
                               <p>
                               If you already have an account
                               <a className="text-nextBlack hover:underline" href={signupPasswordManager.screen.links.login}
-                              > <b>login.</b></a> Otherwise signup below.
+                              > <u><b>login.</b></u></a> Otherwise signup below.
                               <br/><br/>
                               </p>
           </div>
