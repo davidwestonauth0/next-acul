@@ -61,10 +61,10 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
           id="username"
           autoFocus
         defaultValue={
-          signupIdManager.screen.data?.email ??
-          signupIdManager.screen.data?.username ??
-          signupIdManager.untrustedData.submittedFormData?.email ??
-          signupIdManager.untrustedData.submittedFormData?.username
+          resetPasswordRequestManager.screen.data?.email ??
+          resetPasswordRequestManager.screen.data?.username ??
+          resetPasswordRequestManager.untrustedData.submittedFormData?.email ??
+          resetPasswordRequestManager.untrustedData.submittedFormData?.username
         }
           className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
           required
