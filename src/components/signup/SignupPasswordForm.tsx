@@ -95,7 +95,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
         <input
           type="email"
           id="email"
-          className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
+          className="w-full px-3 py-2 bg-gray-100 border border-black-300 rounded-md focus:outline-none"
           placeholder={signupPasswordManager.screen.texts.emailPlaceholder}
           value={signupPasswordManager.screen.data.email}
             onClick={emailChange}
