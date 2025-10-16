@@ -80,6 +80,7 @@ export const LoginEmailPasswordlessForm: React.FC<LoginEmailPasswordlessFormProp
            renderSeparator={<span></span>}
            renderInput={(props) => <input {...props} />}
          />
+         <div className="mt-4 space-y-2"></div>
          <p>Didn't receive anything?&nbsp;
         <a
             onClick={loginPasswordlessEmailManager.resendCode}
