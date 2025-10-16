@@ -65,12 +65,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({
               setIsLoading(true);
               var length = await findUserByEmail(username);
 
-              if (length > 0) {
+              if (length == 0) {
                   var captcha = "";
                   if (signupIdManager.screen.isCaptchaAvailable) {
                       captcha = (document.getElementById('captcha') as HTMLInputElement).value
                   }
-                  signupIdManager.login({username, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
+                  signupIdManager.signup({username, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
               } else {
                   window.location.href=signupIdManager.screen.signupLink+"&email_override="+username
