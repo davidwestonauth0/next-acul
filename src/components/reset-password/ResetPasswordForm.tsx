@@ -105,6 +105,8 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
                 onChange={(isValid) => {setIsValidPassword(isValid)}}
                 valueAgain={passwordAgain}
         />
+
+        <div className="mt-4 space-y-2"></div>
       
       {resetPasswordManager.screen.isCaptchaAvailable && (
         <div className="mb-4">

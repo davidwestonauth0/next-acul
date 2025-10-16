@@ -28,7 +28,7 @@ export const ResetPasswordView: React.FC<ResetPasswordViewProps> = ({
           </a>
         </div>
           <h2 className="text-1xl  text-center font-bold mb-6">Help Signing In</h2>
-            <div className="text-sm text-gray-600 mb-6 border-l-2 border-orange-400 pl-3">
+            <div className="text-gray-600 mb-6 border-l-2 border-orange-400 pl-3">
             <p className="bold mb-2"><b>Please set a new password</b></p>
             <p>You will need to use your new details next time you sign in or place an order.</p>
             </div>
