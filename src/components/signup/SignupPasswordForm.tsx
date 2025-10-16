@@ -208,7 +208,6 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             siteKey={signupPasswordManager.screen.captcha.siteKey}
           />
         </div>
-        <div className="mt-4 space-y-2"></div>
       )}
 
       <button
