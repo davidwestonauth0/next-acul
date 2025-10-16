@@ -54,7 +54,7 @@ export const ResetPasswordRequestForm: React.FC<ResetPasswordRequestFormProps> =
       <div className="mb-4">
 
         <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
-         {resetPasswordRequestManager.screen.texts.phoneOrEmailPlaceholder}
+         {resetPasswordRequestManager.screen.texts.emailPlaceholder}
         </label>
         <input
           type="text"
