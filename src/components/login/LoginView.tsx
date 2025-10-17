@@ -24,6 +24,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
 
     useEffect(() => {
+        loginIdManager.registerPasskeyAutofill('email');
      const urlParams = new URLSearchParams(window.location.search);
      if (urlParams.get('email_override')) {
         loginIdManager.login({username: urlParams.get('email_override'), captcha: ""})
