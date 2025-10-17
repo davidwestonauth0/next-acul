@@ -48,7 +48,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
             </h2>
 
             <ErrorMessage errors={loginPasswordManager.transaction.errors} />
-
+            <div className="mt-4 space-y-2"></div>
             <LoginPasswordForm
               loginPasswordManager={loginPasswordManager}
             />

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import axios from 'axios'
+//import axios from 'axios'
 // import { AuthLinks } from "../AuthLinks";
 import AuthChallenge from "../AuthChallenge";
 import Loader from "../Loader";
@@ -16,32 +16,32 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  async function findUserByEmail(email: string) {
-
-      try {
-        // Use await to wait for the axios GET request to complete.
-        const response = await axios.get('https://customer-api.threedemos.westondemos.co.uk/check-email?email='+email);
-
-        // The data from the response is available in the 'data' property.
-        console.log('✅ API call successful. Data received:');
-        console.log(JSON.stringify(response.data, null, 2));
-        console.log(response.data.length);
-
-        return response.data.length;
-      } catch (error: any) {
-        if (error.response) {
-          // The request was made and the server responded with a non-2xx status code
-
-        } else if (error.request) {
-          // The request was made but no response was received
-          console.error('Error: No response received from the server.', error.request);
-        } else {
-          // Something else happened in setting up the request
-          console.error('Error:', error.message);
-        }
-        return 0;
-        }
-  }
+//   async function findUserByEmail(email: string) {
+//
+//       try {
+//         // Use await to wait for the axios GET request to complete.
+//         const response = await axios.get('https://customer-api.threedemos.westondemos.co.uk/check-email?email='+email);
+//
+//         // The data from the response is available in the 'data' property.
+//         console.log('✅ API call successful. Data received:');
+//         console.log(JSON.stringify(response.data, null, 2));
+//         console.log(response.data.length);
+//
+//         return response.data.length;
+//       } catch (error: any) {
+//         if (error.response) {
+//           // The request was made and the server responded with a non-2xx status code
+//
+//         } else if (error.request) {
+//           // The request was made but no response was received
+//           console.error('Error: No response received from the server.', error.request);
+//         } else {
+//           // Something else happened in setting up the request
+//           console.error('Error:', error.message);
+//         }
+//         return 0;
+//         }
+//   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -50,19 +50,19 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     const password = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
-    var length = await findUserByEmail(username);
+    //var length = await findUserByEmail(username);
 
-    if (length > 0) {
+    //if (length > 0) {
         var captcha = "";
         if (loginIdManager.screen.isCaptchaAvailable) {
             captcha = (document.getElementById('captcha') as HTMLInputElement).value
         }
         loginIdManager.login({username, 'ulp-password': password, 'ulp-remember-me': rememberDevice, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
-    } else {
+    //} else {
        //
-        window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-    }
+    //    window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+    //}
     setIsLoading(false);
   };
 
