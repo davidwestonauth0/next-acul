@@ -18,6 +18,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
     try {
       await loginIdManager.socialLogin({ connection, ["ulp-test"]: "test" });
     } catch (error) {
+        console.log(error);
       console.log("Social login failed. Please try again.");
     }
   };
