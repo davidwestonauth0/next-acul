@@ -12,8 +12,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   loginIdManager,
 }) => {
   const userNameRef = useRef<HTMLInputElement>(null);
-//   const passwordRef = useRef<HTMLInputElement>(null);
-//   const rememberDeviceRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   async function findUserByEmail(email: string) {
@@ -47,8 +47,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     e.preventDefault();
     setIsLoading(true);
     const username = userNameRef.current?.value ?? "";
-    //const password = passwordRef.current?.value ?? "";
-    //const rememberDevice = rememberDeviceRef.current?.checked ?? false;
+    const password = passwordRef.current?.value ?? "";
+    const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
     var length = await findUserByEmail(username);
 
@@ -57,7 +57,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         if (loginIdManager.screen.isCaptchaAvailable) {
             captcha = (document.getElementById('captcha') as HTMLInputElement).value
         }
-        loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+        loginIdManager.login({username, 'ulp-password': password, 'ulp-remember-me': rememberDevice, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
 
     } else {
        //
@@ -124,9 +124,38 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         />
       </div>
 
+      <div className="mb-4">
+        <label htmlFor="password" className="block text-sm font-medium text-black-700 mb-2">
+          {loginIdManager.screen.texts.passwordPlaceholder}
+        </label>
+        <input
+          type="password"
+          id="password"
+          disabled={isLoading}
+          ref={passwordRef}
+          className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
+        />
+      </div>
 
 
 
+        <div className="mt-4 space-y-2"></div>
+      <div className="mb-4">
+        <label
+          htmlFor="rememberDevice"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
+        <input
+          id="rememberDevice"
+          name="rememberDevice"
+          type="checkbox"
+          ref={rememberDeviceRef}
+          disabled={isLoading}
+          className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+        />
+        Stay logged in on this device?
+        </label>
+      </div>
 
   <div className="mt-4 space-y-2"></div>
       {loginIdManager.screen.isCaptchaAvailable && (
@@ -156,39 +185,4 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
 
 
-//       <div className="mb-4">
-//         <label htmlFor="password" className="block text-sm font-medium text-black-700 mb-2">
-//           {loginIdManager.screen.texts.passwordPlaceholder}
-//         </label>
-//         <input
-//           type="password"
-//           id="password"
-//           disabled={isLoading}
-//           ref={passwordRef}
-//           className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-//         />
-//       </div>
-//
-//       {loginIdManager.screen.links && (
-//         <AuthLinks
-//           resetPasswordLink={loginIdManager.screen.resetPasswordLink + "&ext-username=" + userNameRef.current?.value}
-//         />
-//       )}
 
-//         <div className="mt-4 space-y-2"></div>
-//       <div className="mb-4">
-//         <label
-//           htmlFor="rememberDevice"
-//           className="block text-sm font-medium text-gray-700 mb-2"
-//         >
-//         <input
-//           id="rememberDevice"
-//           name="rememberDevice"
-//           type="checkbox"
-//           ref={rememberDeviceRef}
-//           disabled={isLoading}
-//           className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-//         />
-//         Stay logged in on this device?
-//         </label>
-//       </div>
