@@ -15,7 +15,7 @@ export const LoginAndPasswordView: React.FC<LoginAndPasswordViewProps> = ({
 }) => {
   const handleSocialLogin = async (connection: string) => {
     try {
-      await loginManager.socialLogin({ connection, ["ulp-test"]: "test" });
+      await loginManager.federatedLogin({ connection, ["ulp-test"]: "test" });
     } catch (error) {
       console.log("Social login failed. Please try again.");
     }
