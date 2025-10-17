@@ -118,7 +118,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
           required
           autoFocus
-          onBlur={handleChange}
           disabled={isLoading}
           ref={userNameRef}
         />
