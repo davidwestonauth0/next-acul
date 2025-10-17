@@ -124,7 +124,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       </div>
 
       <div className="mb-4">
-        <label htmlFor="password" className="block text-sm font-medium text-black-700 mb-2">
+        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
           {loginIdManager.screen.texts.passwordPlaceholder}
         </label>
         <input
@@ -152,7 +152,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           disabled={isLoading}
           className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
         />
-        Stay logged in on this device?
+        &nbsp;Stay logged in on this device?
         </label>
       </div>
 

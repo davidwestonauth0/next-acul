@@ -96,7 +96,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           </div>
 
           <div className="mb-4">
-            <label htmlFor="password" className="block text-sm font-medium text-black-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
               {loginPasswordManager.screen.texts.passwordPlaceholder}
             </label>
             <input
