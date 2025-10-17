@@ -73,9 +73,9 @@ export const SignupView: React.FC<SignupViewProps> = ({
                               <button
                                 key={connection.name}
                                 onClick={() => handleSocialLogin(connection.name)}
-                                className="w-full bg-white text-blue py-2 px-4 border border-gray-300 rounded-md hover:bg-blue-700 transition duration-300"
+                                className="w-full bg-white text-blue py-2 px-4 border border-gray-300 rounded-md transition duration-300"
                               >
-                                {connection.name}
+                                {connection.options.displayName}
                               </button>
                             )
                           )}
