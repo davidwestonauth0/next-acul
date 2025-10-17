@@ -66,28 +66,28 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     setIsLoading(false);
   };
 
-    const handleChange = async () => {
-        console.log("in change");
-        const username = userNameRef.current?.value ?? "";
-            if (username !== "") {
-            setIsLoading(true);
-            var length = await findUserByEmail(username);
-
-            if (length > 0) {
-                var captcha = "";
-                if (loginIdManager.screen.isCaptchaAvailable) {
-                    captcha = (document.getElementById('captcha') as HTMLInputElement).value
-                }
-                loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
-
-            } else {
-                window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
-                //document.getElementById("dynamic-register").style="display;block"
-
-            }
-            setIsLoading(false)
-        }
-    };
+//     const handleChange = async () => {
+//         console.log("in change");
+//         const username = userNameRef.current?.value ?? "";
+//             if (username !== "") {
+//             setIsLoading(true);
+//             var length = await findUserByEmail(username);
+//
+//             if (length > 0) {
+//                 var captcha = "";
+//                 if (loginIdManager.screen.isCaptchaAvailable) {
+//                     captcha = (document.getElementById('captcha') as HTMLInputElement).value
+//                 }
+//                 loginIdManager.login({username, captcha: loginIdManager.screen.isCaptchaAvailable ? captcha : ""})
+//
+//             } else {
+//                 window.location.href=loginIdManager.screen.signupLink+"&email_override="+username
+//                 //document.getElementById("dynamic-register").style="display;block"
+//
+//             }
+//             setIsLoading(false)
+//         }
+//     };
 
 //     const switchSignup = async () => {
 //         const username = userNameRef.current?.value ?? "";
