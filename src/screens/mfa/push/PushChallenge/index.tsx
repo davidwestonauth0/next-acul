@@ -4,9 +4,7 @@ import { PushChallengeView } from '../../../../components/mfa/push/PushChallenge
 
 const Login: React.FC = () => {
   const [pushChallengeManager] = useState(() => new MfaPushChallengePush());
-    console.log(pushChallengeManager);
-
-
+  console.log(pushChallengeManager);
 
   return (
     <PushChallengeView

@@ -4,17 +4,11 @@ import { RecoveryCodeChallengeView } from '../../../../components/mfa/recovery-c
 
 const Login: React.FC = () => {
   const [recoveryCodeChallengeManager] = useState(() => new MfaRecoveryCodeChallenge());
-    console.log(recoveryCodeChallengeManager);
-  
-
-  const handleContinue = (code: string) => {
-   recoveryCodeChallengeManager.continue({code: code})
-  };
+  console.log(recoveryCodeChallengeManager);
 
   return (
     <RecoveryCodeChallengeView
       recoveryCodeChallengeManager={recoveryCodeChallengeManager}
-      onContinue={handleContinue}
     />
   );
 };

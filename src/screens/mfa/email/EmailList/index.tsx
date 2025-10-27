@@ -4,17 +4,11 @@ import { EmailListView } from '../../../../components/mfa/email/EmailListView';
 
 const Login: React.FC = () => {
   const [emailListManager] = useState(() => new MfaEmailList());
-    console.log(emailListManager);
-  
-
-  const handleContinue = (index: number) => {
-   emailListManager.selectMfaEmail({index})
-  };
+  console.log(emailListManager);
 
   return (
     <EmailListView
       emailListManager={emailListManager}
-      onContinue={handleContinue}
     />
   );
 };

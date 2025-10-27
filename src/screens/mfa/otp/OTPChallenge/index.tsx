@@ -4,17 +4,11 @@ import { OTPChallengeView } from '../../../../components/mfa/otp/OTPChallengeVie
 
 const Login: React.FC = () => {
   const [otpChallengeManager] = useState(() => new MfaOtpChallenge());
-    console.log(otpChallengeManager);
-
-
-  const handleContinue = (code: string, rememberDevice: boolean) => {
-   otpChallengeManager.continue({code, rememberDevice})
-  };
+  console.log(otpChallengeManager);
 
   return (
     <OTPChallengeView
       otpChallengeManager={otpChallengeManager}
-      onContinue={handleContinue}
     />
   );
 };

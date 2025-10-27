@@ -4,18 +4,11 @@ import { RecoveryCodeEnrollmentView } from '../../../../components/mfa/recovery-
 
 const Login: React.FC = () => {
   const [recoveryCodeEnrollmentManager] = useState(() => new MfaRecoveryCodeEnrollment());
-    console.log(recoveryCodeEnrollmentManager);
-  
-
-  const handleContinue = () => {
-   recoveryCodeEnrollmentManager.continue({isCodeCopied: true})
-
-  };
+  console.log(recoveryCodeEnrollmentManager);
 
   return (
     <RecoveryCodeEnrollmentView
       recoveryCodeEnrollmentManager={recoveryCodeEnrollmentManager}
-      onContinue={handleContinue}
     />
   );
 };

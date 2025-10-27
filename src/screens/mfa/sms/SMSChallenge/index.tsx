@@ -4,17 +4,11 @@ import { SMSChallengeView } from '../../../../components/mfa/sms/SMSChallengeVie
 
 const Login: React.FC = () => {
   const [smsChallengeManager] = useState(() => new MfaSmsChallenge());
-    console.log(smsChallengeManager);
-  
-
-  const handleContinue = (code: string, rememberDevice: boolean) => {
-   smsChallengeManager.continueMfaSmsChallenge({code, rememberDevice})
-  };
+  console.log(smsChallengeManager);
 
   return (
     <SMSChallengeView
       smsChallengeManager={smsChallengeManager}
-      onContinue={handleContinue}
     />
   );
 };

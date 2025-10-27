@@ -4,17 +4,11 @@ import { VoiceEnrollView } from '../../../../components/mfa/voice/VoiceEnrollVie
 
 const Login: React.FC = () => {
   const [voiceEnrollManager] = useState(() => new MfaVoiceEnrollment());
-    console.log(voiceEnrollManager);
-  
-
-  const handleContinue = (phone: string) => {
-   voiceEnrollManager.continue({phone})
-  };
+  console.log(voiceEnrollManager);
 
   return (
     <VoiceEnrollView
       voiceEnrollManager={voiceEnrollManager}
-      onContinue={handleContinue}
     />
   );
 };

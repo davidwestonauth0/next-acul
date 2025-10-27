@@ -4,17 +4,11 @@ import { OTPEnrollQRView } from '../../../../components/mfa/otp/OTPEnrollQRView'
 
 const Login: React.FC = () => {
   const [otpEnrollQRManager] = useState(() => new MfaOtpEnrollmentQr());
-    console.log(otpEnrollQRManager);
-
-
-  const handleContinue = (code: string) => {
-   otpEnrollQRManager.continue({code})
-  };
+  console.log(otpEnrollQRManager);
 
   return (
     <OTPEnrollQRView
       otpEnrollQRManager={otpEnrollQRManager}
-      onContinue={handleContinue}
     />
   );
 };

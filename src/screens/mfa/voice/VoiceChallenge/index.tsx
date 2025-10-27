@@ -4,17 +4,11 @@ import { VoiceChallengeView } from '../../../../components/mfa/voice/VoiceChalle
 
 const Login: React.FC = () => {
   const [voiceChallengeManager] = useState(() => new MfaVoiceChallenge());
-    console.log(voiceChallengeManager);
-  
-
-  const handleContinue = (code: string, rememberDevice: boolean) => {
-   voiceChallengeManager.continue({code, rememberDevice})
-  };
+  console.log(voiceChallengeManager);
 
   return (
     <VoiceChallengeView
       voiceChallengeManager={voiceChallengeManager}
-      onContinue={handleContinue}
     />
   );
 };

@@ -4,17 +4,11 @@ import { OTPEnrollCodeView } from '../../../../components/mfa/otp/OTPEnrollCodeV
 
 const Login: React.FC = () => {
   const [otpEnrollCodeManager] = useState(() => new MfaOtpEnrollmentCode());
-    console.log(otpEnrollCodeManager);
-
-
-  const handleContinue = (code: string) => {
-   otpEnrollCodeManager.continue({code})
-  };
+  console.log(otpEnrollCodeManager);
 
   return (
     <OTPEnrollCodeView
       otpEnrollCodeManager={otpEnrollCodeManager}
-      onContinue={handleContinue}
     />
   );
 };

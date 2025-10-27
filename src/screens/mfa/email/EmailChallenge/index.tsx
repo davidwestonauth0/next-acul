@@ -5,16 +5,10 @@ import { EmailChallengeView } from '../../../../components/mfa/email/EmailChalle
 const Login: React.FC = () => {
   const [emailChallengeManager] = useState(() => new MfaEmailChallenge());
     console.log(emailChallengeManager);
-  
-
-  const handleContinue = (code: string, rememberDevice: boolean) => {
-   emailChallengeManager.continue({code, rememberDevice})
-  };
 
   return (
     <EmailChallengeView
       emailChallengeManager={emailChallengeManager}
-      onContinue={handleContinue}
     />
   );
 };

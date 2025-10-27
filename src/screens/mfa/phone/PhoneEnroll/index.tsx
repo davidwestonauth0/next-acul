@@ -5,16 +5,10 @@ import { PhoneEnrollView } from '../../../../components/mfa/phone/PhoneEnrollVie
 const Login: React.FC = () => {
   const [phoneEnrollManager] = useState(() => new MfaPhoneEnrollment());
     console.log(phoneEnrollManager);
-  
-
-  const handleContinue = (phone: string, type: 'sms' | 'voice') => {
-   phoneEnrollManager.continueEnrollment({phone, type})
-  };
 
   return (
     <PhoneEnrollView
       phoneEnrollManager={phoneEnrollManager}
-      onContinue={handleContinue}
     />
   );
 };
