@@ -56,7 +56,7 @@ export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
               <div className="mt-4 space-y-2"></div>
               <button
                 type="submit"
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 onClick={() => handleContinue()}
               >
                 Continue

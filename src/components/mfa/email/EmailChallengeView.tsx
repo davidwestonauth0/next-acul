@@ -100,14 +100,13 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                     htmlFor="code"
                     className="block text-sm font-medium text-gray-700 mb-2"
                   >
-                    One time code
+                   {emailChallengeManager.screen.texts.placeholder}
                   </label>
                   <input
                     type="code"
                     id="code"
                     autoFocus
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter the code"
                     required
                     ref={codeRef}
                   />
@@ -118,23 +117,24 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                       htmlFor="rememberDevice"
                       className="block text-sm font-medium text-gray-700 mb-2"
                     >
-                      Remember this device for 30 days?
+                      <input
+                        id="rememberDevice"
+                        name="rememberDevice"
+                        type="checkbox"
+                        ref={rememberDeviceRef}
+                        disabled={isLoading}
+                        className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                      />
+                      &nbsp;{emailChallengeManager.screen.texts.rememberMeText}
                     </label>
-                    <input
-                      id="rememberDevice"
-                      name="rememberDevice"
-                      type="checkbox"
-                      ref={rememberDeviceRef}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                    />
                   </div>
                 )}
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 >
-                  Continue
+                  {emailChallengeManager.screen.texts.buttonText}
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
@@ -145,7 +145,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Resend code
+                  {emailChallengeManager.screen.texts.resendText}&nbsp; {emailChallengeManager.screen.texts.title.resendActionText}
                 </a>
               </div>
               <div className="mt-4 space-y-2"></div>
@@ -156,7 +156,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {emailChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />

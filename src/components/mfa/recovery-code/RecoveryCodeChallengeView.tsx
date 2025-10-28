@@ -1,8 +1,9 @@
 // components/LoginView.tsx
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
+import Loader from "../../Loader";
 
 type RecoveryCodeChallengeViewProps = {
   recoveryCodeChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -12,14 +13,17 @@ export const RecoveryCodeChallengeView: React.FC<
   RecoveryCodeChallengeViewProps
 > = ({ recoveryCodeChallengeManager }) => {
   const codeRef = useRef<HTMLInputElement>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsLoading(true)
     const code = codeRef.current?.value ?? "";
     recoveryCodeChallengeManager.continue({ code: code });
   };
 
   const handleTryAnotherMethod = async () => {
+    setIsLoading(true);
     await recoveryCodeChallengeManager.tryAnotherMethod();
   };
 
@@ -60,29 +64,35 @@ export const RecoveryCodeChallengeView: React.FC<
               <ErrorMessage
                 errors={recoveryCodeChallengeManager.transaction.errors}
               />
+                {isLoading && (
+                  <div className="flex-grow flex items-center justify-center">
+                    <Loader />
+                  </div>
+                )}
               <form onSubmit={handleSubmit}>
                 <div className="mb-4">
                   <label
                     htmlFor="code"
                     className="block text-sm font-medium text-gray-700 mb-2"
                   >
-                    Recovery Code
+                    {recoveryCodeChallengeManager.screen.texts.placeholder}
                   </label>
                   <input
                     type="code"
                     id="code"
                     autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter the code"
+                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
                     required
+                    disabled={isLoading}
                     ref={codeRef}
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                  disabled={isLoading}
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 >
-                  Continue
+                  {recoveryCodeChallengeManager.screen.texts.description}
                 </button>
               </form>
 
@@ -93,7 +103,7 @@ export const RecoveryCodeChallengeView: React.FC<
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {recoveryCodeChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />

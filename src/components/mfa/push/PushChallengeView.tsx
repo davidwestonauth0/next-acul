@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
+import Loader from "../../Loader";
 
 type PushChallengeViewProps = {
   pushChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -100,7 +101,11 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
             <div className="border-t border-gray-300 my-4" />
 
             <ErrorMessage errors={pushChallengeManager.transaction.errors} />
-
+              {isLoading && (
+                <div className="flex-grow flex items-center justify-center">
+                  <Loader />
+                </div>
+              )}
             <div className="flex items-center justify-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500" />
             </div>
@@ -110,19 +115,19 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
             </p>
 
             {showRememberDevice && (
-              <div className="flex items-center flex-start">
-                <input
-                  id="rememberDevice"
-                  type="checkbox"
-                  checked={rememberDevice}
-                  onChange={(e) => setRememberDevice(e.target.checked)}
-                  className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                />
+              <div className="mb-4">
                 <label
                   htmlFor="rememberDevice"
-                  className="ml-2 block text-sm text-left text-gray-700"
+                  className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Remember this device?
+                  <input
+                    id="rememberDevice"
+                    name="rememberDevice"
+                    type="checkbox"
+                    disabled={isLoading}
+                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                  />
+                  &nbsp;{pushChallengeManager.screen.texts.rememberMeText}
                 </label>
               </div>
             )}
@@ -143,7 +148,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
             <button
               onClick={handleEnterCodeManually}
               disabled={isLoading}
-              className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+              className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
             >
               Enter code instead
             </button>
@@ -156,7 +161,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
                 style={isLoading ? {pointerEvents: 'none'}: {}}
                 href="#"
               >
-                Try another method
+                {pushChallengeManager.screen.texts.pickAuthenticatorText}
               </a>
             </div>
             <div className="border-t border-gray-300 my-4" />

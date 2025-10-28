@@ -77,7 +77,7 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {pushEnrollQRManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />

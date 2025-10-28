@@ -102,23 +102,22 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
                     htmlFor="code"
                     className="block text-sm font-medium text-gray-700 mb-2"
                   >
-                    One time code
+                    {otpEnrollQRManager.screen.texts.placeholder}
                   </label>
                   <input
                     type="code"
                     id="code"
                     autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter the code"
+                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
                     required
                     ref={codeRef}
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 >
-                  Continue
+                  {otpEnrollQRManager.screen.texts.buttonText}
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
@@ -128,7 +127,7 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {otpEnrollQRManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />

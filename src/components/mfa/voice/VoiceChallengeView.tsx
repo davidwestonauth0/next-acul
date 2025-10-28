@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
+import Loader from "../../Loader";
 
 type VoiceChallengeViewProps = {
   voiceChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -115,6 +116,11 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
                 {voiceChallengeManager.screen.texts.title}
               </h2>
               <ErrorMessage errors={voiceChallengeManager.transaction.errors} />
+              {isLoading && (
+                <div className="flex-grow flex items-center justify-center">
+                  <Loader />
+                </div>
+              )}
               <p>{voiceChallengeManager.screen.texts.description}</p>
               <div className="mt-4 space-y-2"></div>
               <p>Enter the OTP quoted on the voice call</p>
@@ -157,24 +163,25 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
                       htmlFor="rememberDevice"
                       className="block text-sm font-medium text-gray-700 mb-2"
                     >
-                      Remember this device for 30 days?
+                      <input
+                        id="rememberDevice"
+                        name="rememberDevice"
+                        type="checkbox"
+                        ref={rememberDeviceRef}
+                        disabled={isLoading}
+                        className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                      />
+                      &nbsp;{voiceChallengeManager.screen.texts.rememberMeText}
                     </label>
-                    <input
-                      id="rememberDevice"
-                      name="rememberDevice"
-                      type="checkbox"
-                      ref={rememberDeviceRef}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                    />
                   </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 >
-                  Continue
+                  {voiceChallengeManager.screen.texts.buttonText}
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
@@ -210,7 +217,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {voiceChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />

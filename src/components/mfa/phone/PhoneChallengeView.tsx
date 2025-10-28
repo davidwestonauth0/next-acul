@@ -4,6 +4,7 @@ import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import { type ContinueOptions } from "@auth0/auth0-acul-js/mfa-phone-challenge";
 import TopBanner from "../../TopBanner";
+import Loader from "../../Loader";
 
 type PhoneChallengeViewProps = {
   phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -82,8 +83,13 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               <h2 className="text-1xl text-center font-bold mb-6">
                 {phoneChallengeManager.screen.texts.title}
               </h2>
+            <p>{phoneChallengeManager.screen.texts.description}</p>
+            {isLoading && (
+              <div className="flex-grow flex items-center justify-center">
+                <Loader />
+              </div>
+            )}
               <ErrorMessage errors={phoneChallengeManager.transaction.errors} />
-              <p>{phoneChallengeManager.screen.texts.description}</p>
               <div className="mt-4 space-y-2"></div>
               {phoneChallengeManager.user.enrolledPhoneNumbers &&
                 phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -112,7 +118,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               <button
                 onClick={() => handleContinue("sms")}
                 disabled={isLoading}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
               >
                 Receive code via a Voice call
               </button>
@@ -126,7 +132,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {phoneChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />

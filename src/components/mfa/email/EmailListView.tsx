@@ -65,7 +65,7 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
                             onClick={() =>
                               emailListManager.selectMfaEmail({ index })
                             }
-                            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                            className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                           >
                             {email}
                           </button>

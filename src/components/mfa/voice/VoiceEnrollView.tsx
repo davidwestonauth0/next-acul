@@ -98,8 +98,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
                     type="phone"
                     id="phone"
                     autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter your phone number"
+                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
                     required
                     ref={phoneRef}
                   />
@@ -107,9 +106,9 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 >
-                  Continue
+                  {voiceEnrollManager.screen.texts.buttonText}
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
@@ -119,7 +118,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {voiceEnrollManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
               <div className="border-t border-gray-300 my-4" />
