@@ -160,7 +160,6 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   />
                 </div>
                 {smsChallengeManager.screen.data.showRememberDevice && (
-                  <div className="mt-4 space-y-2"></div>
                   <div className="mb-4">
                     <label
                       htmlFor="rememberDevice"
