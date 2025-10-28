@@ -174,7 +174,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ loginIdManager }) => {
             disabled={isLoading}
             className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
           >
-            Continue
+            {loginIdManager.screen.texts.buttonText}
           </button>
         </form>
       </div>

@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
+import Loader from "../../Loader";
 
 type SMSChallengeViewProps = {
   smsChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -120,7 +121,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                 {smsChallengeManager.screen.texts.title}
               </h2>
               <ErrorMessage errors={smsChallengeManager.transaction.errors} />
-              <p>{smsChallengeManager.screen.texts.description}</p>
+              <p>{smsChallengeManager.screen.texts.description}&nbsp;<b>{smsChallengeManager.screen.data.phoneNumber}</b></p>
               <div className="mt-4 space-y-2"></div>
               {smsChallengeManager.user.enrolledPhoneNumbers &&
                 smsChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
@@ -131,25 +132,29 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                       className="text-nextBlack hover:underline"
                       href="#"
                     >
-                      Use a different phone number
+                      {smsChallengeManager.screen.texts.editText}
                     </a>
                   </div>
                 )}
               <div className="mt-4 space-y-2"></div>
+                {isLoading && (
+                  <div className="flex-grow flex items-center justify-center">
+                    <Loader />
+                  </div>
+                )}
               <form onSubmit={handleSubmit}>
                 <div className="mb-4">
                   <label
                     htmlFor="code"
                     className="block text-sm font-medium text-gray-700 mb-2"
                   >
-                    One time code
+                    {smsChallengeManager.screen.texts.placeholder}
                   </label>
                   <input
                     type="code"
                     id="code"
                     autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter the code"
+                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                     required
                     ref={codeRef}
                   />
@@ -160,7 +165,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                       htmlFor="rememberDevice"
                       className="block text-sm font-medium text-gray-700 mb-2"
                     >
-                      Remember this device for 30 days?
+                      {smsChallengeManager.screen.texts.title.rememberMeText}
                     </label>
                     <input
                       id="rememberDevice"
@@ -175,9 +180,9 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
                 >
-                  Continue
+                  {smsChallengeManager.screen.texts.buttonText}
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
@@ -188,7 +193,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Resend code
+                  {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.title.resendActionText}
                 </a>
               </div>
               <div className="mt-4 space-y-2"></div>
@@ -200,7 +205,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                     className="text-nextBlack hover:underline"
                     href="#"
                   >
-                    Get a call instead
+                    {smsChallengeManager.screen.texts.resendVoiceActionText}
                   </a>
                 </div>
               )}
@@ -213,10 +218,9 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   className="text-nextBlack hover:underline"
                   href="#"
                 >
-                  Try another method
+                  {smsChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>
