@@ -57,7 +57,6 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
       <TopBanner />
       <div className="flex min-h-screen bg-white-100">
         <WelcomeSection />
-
         <div className="w-full md:w-1/2 flex flex-col p-8">
           <div className="flex-grow flex justify-center">
             <div className="w-full max-w-md">
@@ -85,7 +84,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                 {emailChallengeManager.screen.texts.title}
               </h2>
               <p>
-                {emailChallengeManager.screen.texts.description}
+                {emailChallengeManager.screen.texts.description}&nbsp;<b>{emailChallengeManager.screen.data.email}</b>
               </p>
               <div className="mt-4 space-y-2"></div>
               <ErrorMessage errors={emailChallengeManager.transaction.errors} />
@@ -106,7 +105,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                     type="code"
                     id="code"
                     autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
                     required
                     ref={codeRef}
                   />
@@ -138,22 +137,22 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleResendCode}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {emailChallengeManager.screen.texts.resendText}&nbsp; {emailChallengeManager.screen.texts.title.resendActionText}
                 </a>
               </div>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {emailChallengeManager.screen.texts.pickAuthenticatorText}
