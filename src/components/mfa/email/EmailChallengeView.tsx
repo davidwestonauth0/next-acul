@@ -159,7 +159,6 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
                   {emailChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

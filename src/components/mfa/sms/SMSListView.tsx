@@ -89,7 +89,6 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
                   </a>
                 </div>
               </div>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

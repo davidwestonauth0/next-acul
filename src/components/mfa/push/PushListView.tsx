@@ -89,8 +89,6 @@ export const PushListView: React.FC<PushListViewProps> = ({
                   </a>
                 </div>
               </div>
-
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

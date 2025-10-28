@@ -85,7 +85,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
                 <div className="mb-4">
                   <label
                     htmlFor="code"
-                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
+                    className="block text-sm font-medium text-gray-700 mb-2"
                   >
                     {otpChallengeManager.screen.texts.placeholder}
                   </label>
@@ -93,7 +93,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
                     type="code"
                     id="code"
                     autoFocus
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                     required
                     ref={codeRef}
                   />
@@ -135,7 +135,6 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
                   {otpChallengeManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

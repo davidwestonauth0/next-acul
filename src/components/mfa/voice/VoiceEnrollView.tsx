@@ -121,7 +121,6 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
                   {voiceEnrollManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

@@ -80,7 +80,6 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
                   {pushEnrollQRManager.screen.texts.pickAuthenticatorText}
                 </a>
               </div>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

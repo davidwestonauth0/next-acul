@@ -93,7 +93,6 @@ const SMSCountryCodesView: React.FC = () => {
               >
                 Go Back
               </button>
-              <div className="border-t border-gray-300 my-4" />
             </div>
           </div>
         </div>

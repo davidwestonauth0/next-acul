@@ -164,7 +164,6 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
                 {pushChallengeManager.screen.texts.pickAuthenticatorText}
               </a>
             </div>
-            <div className="border-t border-gray-300 my-4" />
           </div>
         </div>
       </div>
