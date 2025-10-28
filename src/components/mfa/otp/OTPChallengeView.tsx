@@ -125,7 +125,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}

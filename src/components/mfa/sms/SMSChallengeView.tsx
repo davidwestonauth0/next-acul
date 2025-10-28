@@ -187,7 +187,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleResendCode}
                   style={isLoading ? { pointerEvents: "none" } : {}}
@@ -199,7 +199,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
               </div>
               <div className="mt-4 space-y-2"></div>
               {smsChallengeManager.screen.data.showLinkVoice && (
-                <div style={{ textAlign: "center" }}>
+                <div>
                   <a
                     onClick={handleSwitchToVoice}
                     style={isLoading ? { pointerEvents: "none" } : {}}
@@ -212,7 +212,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
               )}
 
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}
