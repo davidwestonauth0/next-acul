@@ -160,20 +160,22 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   />
                 </div>
                 {smsChallengeManager.screen.data.showRememberDevice && (
+                  <div className="mt-4 space-y-2"></div>
                   <div className="mb-4">
                     <label
                       htmlFor="rememberDevice"
                       className="block text-sm font-medium text-gray-700 mb-2"
                     >
-                      {smsChallengeManager.screen.texts.title.rememberMeText}
+                      <input
+                        id="rememberDevice"
+                        name="rememberDevice"
+                        type="checkbox"
+                        ref={rememberDeviceRef}
+                        disabled={isLoading}
+                        className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                      />
+                      &nbsp;{smsChallengeManager.screen.texts.rememberMeText}
                     </label>
-                    <input
-                      id="rememberDevice"
-                      name="rememberDevice"
-                      type="checkbox"
-                      ref={rememberDeviceRef}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                    />
                   </div>
                 )}
 
