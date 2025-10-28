@@ -191,7 +191,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                 <a
                   onClick={handleResendCode}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.title.resendActionText}
@@ -203,7 +203,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   <a
                     onClick={handleSwitchToVoice}
                     style={isLoading ? { pointerEvents: "none" } : {}}
-                    className="text-nextBlack hover:underline"
+                    className="text-nextBlack text-sm font-bold text-left hover:underline"
                     href="#"
                   >
                     {smsChallengeManager.screen.texts.resendVoiceActionText}
@@ -216,7 +216,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {smsChallengeManager.screen.texts.pickAuthenticatorText}

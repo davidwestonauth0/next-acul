@@ -129,7 +129,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {otpChallengeManager.screen.texts.pickAuthenticatorText}
