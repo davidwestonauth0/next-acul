@@ -194,7 +194,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
-                  {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.title.resendActionText}
+                  {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.resendActionText}
                 </a>
               </div>
               <div className="mt-4 space-y-2"></div>
