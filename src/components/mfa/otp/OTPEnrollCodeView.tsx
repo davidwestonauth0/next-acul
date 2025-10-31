@@ -70,7 +70,7 @@ export const OTPEnrollCodeView: React.FC<OTPEnrollCodeViewProps> = ({
                     type="code"
                     id="code"
                     autoFocus
-                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
+                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                     required
                     ref={codeRef}
                   />
@@ -83,10 +83,10 @@ export const OTPEnrollCodeView: React.FC<OTPEnrollCodeViewProps> = ({
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {otpEnrollCodeManager.screen.texts.pickAuthenticatorText}
