@@ -152,26 +152,11 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                       onChange={setOtp}
                       numInputs={4}
                       renderSeparator={<span></span>}
-                      renderInput={(props) => <input {...props} />}
+                      renderInput={(props) => <input autoFocus {...props} />}
                     />
                     <div className="mt-4 space-y-2"></div>
                   </div>
 
-                <div className="mb-4">
-                  <label
-                    htmlFor="code"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    {smsChallengeManager.screen.texts.placeholder}
-                  </label>
-                  <input
-                    type="code"
-                    id="code"
-                    autoFocus
-                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-                    required
-                  />
-                </div>
                 {smsChallengeManager.screen.data.showRememberDevice && (
                   <div className="mb-4">
                     <label
@@ -191,14 +176,6 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                >
-                  {smsChallengeManager.screen.texts.buttonText}
-                </button>
-              </form>
               <div className="mt-4 space-y-2"></div>
               <div>
                 <a
@@ -210,6 +187,16 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.resendActionText}
                 </a>
               </div>
+
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
+                >
+                  {smsChallengeManager.screen.texts.buttonText}
+                </button>
+              </form>
+
               <div className="mt-4 space-y-2"></div>
               {smsChallengeManager.screen.data.showLinkVoice && (
                 <div>
