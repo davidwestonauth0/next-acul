@@ -150,7 +150,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                       inputStyle="inputStyle"
                       inputType="number"
                       onChange={setOtp}
-                      numInputs={4}
+                      numInputs={6}
                       renderSeparator={<span></span>}
                       renderInput={(props) => <input autoFocus {...props} />}
                     />
