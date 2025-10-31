@@ -13,6 +13,7 @@ const SMSCountryCodesView: React.FC = () => {
   const handleCountrySelect = async (
     data: any,
   ) => {
+      console.log(data);
     try {
       await mfaCountryCodes.selectCountryCode({
         country_code: data.countryCode.toUpperCase(),
