@@ -4,6 +4,7 @@ import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
 import Loader from "../../Loader";
+import OtpInput from "react-otp-input";
 
 type SMSChallengeViewProps = {
   smsChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -12,21 +13,20 @@ type SMSChallengeViewProps = {
 export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
   smsChallengeManager,
 }) => {
-  const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [otp, setOtp] = useState("");
 
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
   ): Promise<void> => {
     e.preventDefault();
     setIsLoading(true);
-    const code = codeRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
 
     try {
       await smsChallengeManager.continueMfaSmsChallenge({
-        code,
+        code: otp,
         rememberDevice,
       });
     } catch (err) {
@@ -143,6 +143,20 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   </div>
                 )}
               <form onSubmit={handleSubmit}>
+
+                  <div className="mb-4">
+                    <OtpInput
+                      value={otp}
+                      inputStyle="inputStyle"
+                      inputType="number"
+                      onChange={setOtp}
+                      numInputs={4}
+                      renderSeparator={<span></span>}
+                      renderInput={(props) => <input {...props} />}
+                    />
+                    <div className="mt-4 space-y-2"></div>
+                  </div>
+
                 <div className="mb-4">
                   <label
                     htmlFor="code"
@@ -156,7 +170,6 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                     autoFocus
                     className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                     required
-                    ref={codeRef}
                   />
                 </div>
                 {smsChallengeManager.screen.data.showRememberDevice && (
