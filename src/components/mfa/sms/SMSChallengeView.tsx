@@ -143,7 +143,19 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   </div>
                 )}
               <form onSubmit={handleSubmit}>
-
+                  <p>{smsChallengeManager.screen.texts.placeholder}</p>
+                    <div className="mt-4 space-y-2"></div>
+                    <div>
+                      <a
+                        onClick={handleResendCode}
+                        style={isLoading ? { pointerEvents: "none" } : {}}
+                        className="text-nextBlack text-sm font-bold text-left hover:underline"
+                        href="#"
+                      >
+                        {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.resendActionText}
+                      </a>
+                    </div>
+                    <div className="mt-4 space-y-2"></div>
                   <div className="mb-4">
                     <OtpInput
                       value={otp}
@@ -152,7 +164,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                       onChange={setOtp}
                       numInputs={6}
                       renderSeparator={<span></span>}
-                      renderInput={(props) => <input autoFocus {...props} />}
+                      renderInput={(props) => <input {...props} />}
                     />
                     <div className="mt-4 space-y-2"></div>
                   </div>
@@ -176,18 +188,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
                   </div>
                 )}
 
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleResendCode}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {smsChallengeManager.screen.texts.resendText}&nbsp; {smsChallengeManager.screen.texts.resendActionText}
-                </a>
-              </div>
-
+                <div className="mt-4 space-y-2"></div>
                 <button
                   type="submit"
                   disabled={isLoading}
