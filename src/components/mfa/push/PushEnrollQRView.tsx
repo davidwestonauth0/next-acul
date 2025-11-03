@@ -57,7 +57,7 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
                 >
                   Scan the QR Code
                 </label>
-                {pushEnrollQRManager.screen.data.qr_code ? (
+                {pushEnrollQRManager.screen.data.qrCode ? (
                   <div className="">
                     <img
                       src={pushEnrollQRManager.screen.data.qrCode}
