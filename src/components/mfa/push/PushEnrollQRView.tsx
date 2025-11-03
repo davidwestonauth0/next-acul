@@ -60,7 +60,7 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
                 {pushEnrollQRManager.screen.data.qr_code ? (
                   <div className="">
                     <img
-                      src={pushEnrollQRManager.screen.data.qr_code}
+                      src={pushEnrollQRManager.screen.data.qrCode}
                       alt="QR Code"
                       className="mx-auto"
                     />
