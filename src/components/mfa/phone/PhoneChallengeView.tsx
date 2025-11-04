@@ -122,14 +122,13 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
               >
                 Receive code via a Voice call
               </button>
-              <div className="mt-4 space-y-2"></div>
 
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
                   style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {phoneChallengeManager.screen.texts.pickAuthenticatorText}

@@ -94,13 +94,28 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
               {pushChallengeManager.screen.texts.title}
             </h2>
             <p className="mt-2 text-left text-sm text-gray-600">
-              {pushChallengeManager.screen.texts.description}
+              {pushChallengeManager.screen.texts.description}&nbsp;<b>{deviceName}</b>
             </p>
-            <p>{deviceName}</p>
 
-            <div className="border-t border-gray-300 my-4" />
 
             <ErrorMessage errors={pushChallengeManager.transaction.errors} />
+            <div className="mt-4 space-y-2"></div>
+
+              <p>{pushChallengeManager.screen.texts.placeholder}</p>
+                <div className="mt-4 space-y-2"></div>
+                <div>
+                  <a
+                    onClick={handleResend}
+                    style={isLoading ? { pointerEvents: "none" } : {}}
+                    className="text-nextBlack text-sm font-bold text-left hover:underline"
+                    href="#"
+                  >
+                    {pushChallengeManager.screen.texts.resendText}&nbsp; {pushChallengeManager.screen.texts.resendActionText}
+                  </a>
+                </div>
+                <div className="mt-4 space-y-2"></div>
+
+
               {isLoading && (
                 <div className="flex-grow flex items-center justify-center">
                   <Loader />
@@ -111,8 +126,9 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
             </div>
             <div className="mt-4 space-y-2"></div>
             <p className="text-center text-sm text-gray-500">
-              Approve the request in the Pulse App
+              Approve the request in the App
             </p>
+                <div className="mt-4 space-y-2"></div>
 
             {showRememberDevice && (
               <div className="mb-4">
@@ -132,17 +148,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
               </div>
             )}
 
-            <div className="mt-4 space-y-2"></div>
-            <div style={{ textAlign: "center" }}>
-              <a
-                onClick={handleResend}
-                className="text-nextBlack hover:underline"
-                style={isLoading ? {pointerEvents: 'none'}: {}}
-                href="#"
-              >
-                Resend Notification
-              </a>
-            </div>
+
             <div className="mt-4 space-y-2"></div>
 
             <button
@@ -153,17 +159,17 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
               Enter code instead
             </button>
 
-            <div className="mt-4 space-y-2"></div>
-            <div style={{ textAlign: "center" }}>
-              <a
-                onClick={handleTryAnotherMethod}
-                className="text-nextBlack hover:underline"
-                style={isLoading ? {pointerEvents: 'none'}: {}}
-                href="#"
-              >
-                {pushChallengeManager.screen.texts.pickAuthenticatorText}
-              </a>
-            </div>
+              <div className="mt-4 space-y-2"></div>
+              <div>
+                <a
+                  onClick={handleTryAnotherMethod}
+                  style={isLoading ? { pointerEvents: "none" } : {}}
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
+                  href="#"
+                >
+                  {pushChallengeManager.screen.texts.pickAuthenticatorText}
+                </a>
+              </div>
           </div>
         </div>
       </div>

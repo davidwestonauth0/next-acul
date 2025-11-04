@@ -141,10 +141,10 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
                 </button>
               </form>
               <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
+              <div>
                 <a
                   onClick={handleTryAnotherMethod}
-                  className="text-nextBlack hover:underline"
+                  className="text-nextBlack text-sm font-bold text-left hover:underline"
                   href="#"
                 >
                   {phoneEnrollManager.screen.texts.pickAuthenticatorText}
