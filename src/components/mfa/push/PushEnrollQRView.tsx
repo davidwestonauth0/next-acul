@@ -15,7 +15,9 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
   const pollInterval: React.MutableRefObject<number> = useRef(0);
 
   const startPolling = useCallback(async () => {
-    pushEnrollQRManager.continue();
+        let continueForm: HTMLFormElement = document.getElementById('continueForm') as HTMLFormElement;
+        console.log(continueForm)
+        continueForm.submit();
   }, [pushEnrollQRManager]);
 
   useEffect(() => {
@@ -85,6 +87,10 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
                   <p>Loading QR Code...</p>
                 )}
               </div>
+
+              <form method="POST" action="#continueForm" id="continueForm">
+                  <input type="hidden" name="state" value={pushEnrollQRManager.transaction.state} />
+              </form>
 
               <div className="mt-4 space-y-2"></div>
               <div>
