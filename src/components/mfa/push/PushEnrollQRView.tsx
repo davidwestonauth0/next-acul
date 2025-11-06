@@ -1,5 +1,5 @@
 // components/LoginView.tsx
-import React from "react";
+import React, { useEffect, useRef, useCallback } from "react";
 import { ErrorMessage } from "../../ErrorMessage";
 import { WelcomeSection } from "../../WelcomeSection";
 import TopBanner from "../../TopBanner";
@@ -11,6 +11,22 @@ type PushEnrollQRViewProps = {
 export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
   pushEnrollQRManager,
 }) => {
+
+  const pollInterval: React.MutableRefObject<number> = useRef(0);
+
+  const startPolling = useCallback(async () => {
+    pushEnrollQRManager.continue();
+  }, [pushEnrollQRManager]);
+
+  useEffect(() => {
+    clearInterval(pollInterval.current);
+    pollInterval.current = setInterval(startPolling, 5000);
+
+    return () => {
+      clearInterval(pollInterval.current);
+    };
+  }, [startPolling]);
+
   const handleTryAnotherMethod = async () => {
     await pushEnrollQRManager.pickAuthenticator();
   };
