@@ -11,32 +11,47 @@ type SignupPasswordFormProps = {
 export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
   signupPasswordManager,
 }) => {
-  const emailRef = useRef<HTMLInputElement>(null);
-  const passwordRef = useRef<HTMLInputElement>(null);
-  const confirmPasswordRef = useRef<HTMLInputElement>(null);
-  const firstNameRef = useRef<HTMLInputElement>(null);
-  const lastNameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(
+    signupPasswordManager.screen.data.email
+  );
+  const passwordRef = useRef<HTMLInputElement>(
+    signupPasswordManager.untrustedData.submittedFormData['ulp-password']
+  );
+  const confirmPasswordRef = useRef<HTMLInputElement>(
+    signupPasswordManager.untrustedData.submittedFormData['ulp-password']
+  );
+  const firstNameRef = useRef<HTMLInputElement>(
+    signupPasswordManager.untrustedData.submittedFormData['ulp-first-name']
+  );
+  const lastNameRef = useRef<HTMLInputElement>(
+     signupPasswordManager.untrustedData.submittedFormData['ulp-last-name']
+  );
   interface Option {
     value: string;
     label: string;
   }
-  const prefLanguageRef = useRef<SelectInstance<Option> | null>(null);
+  const prefLanguageRef = useRef<SelectInstance<Option> | null>(
+    signupPasswordManager.untrustedData.submittedFormData['ulp-preferred-language']
+  );
 
     useEffect(() => {
         setIsLoading(false);
-  //       if (loginPasswordManager.untrustedData.submittedFormData['ulp-password'] && loginPasswordManager.transaction.hasErrors === false) {
-  //           const username = userNameRef.current?.value ?? "";
-  //           const password = loginPasswordManager.untrustedData.submittedFormData['ulp-password'];
-  //
-  //           const rememberDevice = loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']
-  //           var captcha = "";
-  //           if (loginPasswordManager.screen.isCaptchaAvailable) {
-  //               captcha = (document.getElementById('captcha') as HTMLInputElement).value
-  //           }
-  //           loginPasswordManager.login({username, password, 'ulp-remember-me': rememberDevice, captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
-  //       } else {
-  //         setIsLoading(false);
-  //       }
+        if (signupPasswordManager.untrustedData.submittedFormData['ulp-password'] && signupPasswordManager.transaction.hasErrors === false) {
+            const email = emailRef.current?.value ?? "";
+            const password = signupPasswordManager.untrustedData.submittedFormData['ulp-password'];
+            const firstName = signupPasswordManager.untrustedData.submittedFormData['ulp-first-name'];
+            const lastName = signupPasswordManager.untrustedData.submittedFormData['ulp-last-name'];
+            const prefLanguage = signupPasswordManager.untrustedData.submittedFormData['ulp-preferred-language'];
+
+            //const rememberDevice = loginPasswordManager.untrustedData.submittedFormData['ulp-remember-me']
+            var captcha = "";
+            if (signupPasswordManager.screen.isCaptchaAvailable) {
+                captcha = (document.getElementById('captcha') as HTMLInputElement).value
+            }
+            signupPasswordManager.signup({email, 'ulp-first-name': firstName, 'ulp-last-name': lastName, 'ulp-preferred-language': prefLanguage, 'ulp-with-password': true, password, captcha: signupPasswordManager.screen.isCaptchaAvailable ? captcha : ""})
+        } else {
+          setIsLoading(false);
+        }
     }, []);
 
   const options: Option[] = [
