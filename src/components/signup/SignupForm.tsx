@@ -245,7 +245,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
 
                   <PasswordChecklist
                           rules={["minLength","specialChar","number","capital","match"]}
-                          minLength={signupIdManager.transaction.passwordPolicy.minLength}
+                          minLength={10}
                           value={password}
                           onChange={(isValid) => {setIsValidPassword(isValid)}}
                           valueAgain={passwordAgain}
