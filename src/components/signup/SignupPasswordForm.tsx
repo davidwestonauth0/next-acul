@@ -134,6 +134,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             placeholder="Enter your first name"
             required
             autoFocus
+            defaultValue={signupPasswordManager.untrustedData.submittedFormData['ulp-first-name'];}
             ref={firstNameRef}
           />
         </div>
@@ -148,6 +149,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             placeholder="Enter your last name"
             required
+            defaultValue={signupPasswordManager.untrustedData.submittedFormData['ulp-last-name'];}
             ref={lastNameRef}
           />
         </div>
