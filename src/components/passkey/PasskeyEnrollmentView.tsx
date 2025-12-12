@@ -1,6 +1,7 @@
 import React from "react";
 import { ErrorMessage } from "../ErrorMessage";
 import { WelcomeSection } from "../WelcomeSection";
+import PasskeyGuide from "./PasskeyGuide";
 
 type PasskeyEnrollmentViewProps = {
   passkeyEnrollmentManager: any; // Replace 'any' with proper type from your auth0-acul-js library
@@ -18,34 +19,48 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <WelcomeSection />
+    <div>
+      <div className="flex flex-col md:flex-row min-h-screen">
+        {/* Left Panel: 40% Width */}
+        <WelcomeSection
+        />
 
-      <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
-          <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">Enroll Passkey</h2>
+        {/* Right Panel: 60% Width */}
+        <div className="w-full md:w-3/5 flex flex-col justify-center bg-white">
+
+          {/* Content Container */}
+          <div className="w-full max-w-[590px] px-8 md:px-0 md:pl-24">
+
+            {/* 1. Instruction Text */}
+            <p className="block font-bold mb-6 text-[0.95rem] text-[#484848]">
+              Create a Passkey to make it even easier to login next time
+            </p>
+
+                    <PasskeyGuide
+
+                    />
+
+            {passkeyEnrollmentManager.transaction.hasErrors && (
+                  <ErrorMessage
+                    errors={passkeyEnrollmentManager.transaction.errors}
+                  />
+                )}
             <div className="mt-4 space-y-2"></div>
 
-            <ErrorMessage
-              errors={passkeyEnrollmentManager.transaction.errors}
-            />
-            <form>
               <button
-                onClick={handleContinue}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
+                            type="submit"
+                            onClick={handleContinue}
+                            className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
               >
-                Continue
+                Enrol Passkey
               </button>
+              <div className="mt-4 space-y-2"></div>
               <button
                 onClick={handleAbort}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
               >
-                Cancel
+                Skip
               </button>
-            </form>
 
-            <div className="border-t border-gray-300 my-4" />
           </div>
         </div>
       </div>
