@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+
+    overflow: -moz-scrollbars-vertical;
+    overflow-y: scroll;
+}
+
 * {
   padding: 0;
   margin: 0;
