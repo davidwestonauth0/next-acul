@@ -144,11 +144,12 @@ export const SignupForm: React.FC<SignupFormProps> = ({
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email or Customer Number
+              Email
             </label>
             <input
               type="email"
               id="email"
+              placeholder="Enter your email address"
               className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
               autoFocus
               required
@@ -167,7 +168,6 @@ export const SignupForm: React.FC<SignupFormProps> = ({
                       className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
                       placeholder="Enter your first name"
                       required
-                      autoFocus
                       ref={firstNameRef}
                     />
                   </div>
