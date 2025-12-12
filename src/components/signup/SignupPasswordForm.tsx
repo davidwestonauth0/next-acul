@@ -102,7 +102,9 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             </div>
 
           )}
+      {signupPasswordManager.transaction.hasErrors === true && (
     <div className="mb-4">
+
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
@@ -134,7 +136,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             placeholder="Enter your first name"
             required
             autoFocus
-            defaultValue={signupPasswordManager.untrustedData.submittedFormData['ulp-first-name'];}
+            defaultValue={signupPasswordManager.untrustedData.submittedFormData['ulp-first-name']}
             ref={firstNameRef}
           />
         </div>
@@ -149,7 +151,7 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
             className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
             placeholder="Enter your last name"
             required
-            defaultValue={signupPasswordManager.untrustedData.submittedFormData['ulp-last-name'];}
+            defaultValue={signupPasswordManager.untrustedData.submittedFormData['ulp-last-name']}
             ref={lastNameRef}
           />
         </div>
@@ -234,7 +236,10 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
         Continue
       </button>
       </form>
+
     </div>
+    )}
+
     </>
   );
 };
