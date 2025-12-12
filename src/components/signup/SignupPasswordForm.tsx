@@ -37,7 +37,9 @@ export const SignupPasswordForm: React.FC<SignupPasswordFormProps> = ({
     useEffect(() => {
         setIsLoading(false);
         if (signupPasswordManager.untrustedData.submittedFormData['ulp-password'] && signupPasswordManager.transaction.hasErrors === false) {
-            const email = emailRef.current?.value ?? "";
+            console.log("here")
+            const email = emailRef.current?.value ?? signupPasswordManager.screen.data.email;
+            console.log(email)
             const password = signupPasswordManager.untrustedData.submittedFormData['ulp-password'];
             const firstName = signupPasswordManager.untrustedData.submittedFormData['ulp-first-name'];
             const lastName = signupPasswordManager.untrustedData.submittedFormData['ulp-last-name'];
