@@ -17,7 +17,6 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
       <TopBanner />
   <div className="flex min-h-screen bg-white-100">
     <WelcomeSection />
-                    {signupPasswordManager.transaction.hasErrors === true && (
 
     <div className="w-full md:w-1/2 flex flex-col p-8">
       <div className="flex-grow flex justify-center">
@@ -29,10 +28,12 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
               </svg>
             </a>
           </div>
+                    {signupPasswordManager.transaction.hasErrors === true && (
 
         <h2 className="text-1xl text-center font-bold mb-6">
           {signupPasswordManager.screen.texts.title}
         </h2>
+        )}
             <div style={{ textAlign : 'left' }}>
                               <p>
                               If you already have an account
@@ -61,7 +62,7 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
         </div>
       </div>
     </div>
-    )}
+
   </div>
   </div>
 );
