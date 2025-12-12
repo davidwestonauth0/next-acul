@@ -34,6 +34,7 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
           {signupPasswordManager.screen.texts.title}
         </h2>
         )}
+{signupPasswordManager.transaction.hasErrors === true && (
             <div style={{ textAlign : 'left' }}>
                               <p>
                               If you already have an account
@@ -42,6 +43,7 @@ export const SignupPasswordView: React.FC<SignupPasswordViewProps> = ({
                               <br/><br/>
                               </p>
           </div>
+          )}
 
             <ErrorMessage errors={signupPasswordManager.transaction.errors} />
             {signupPasswordManager.screen.data.inviter && (
