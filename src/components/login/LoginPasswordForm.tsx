@@ -102,7 +102,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                 required
                 defaultValue={loginPasswordManager.screen.data.username}
                 disabled={isLoading}
-                onFocus={emailChange}
                 ref={userNameRef}
               />
             </div>
