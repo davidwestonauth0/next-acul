@@ -71,12 +71,12 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
     //setIsLoading(false);
   };
 
-  const emailChange = async () => {
-    setIsLoading(true);
-    console.log("in email change");
-    window.location.href = loginPasswordManager.screen.editIdentifierLink;
-    //setIsLoading(false);
-  };
+//   const emailChange = async () => {
+//     setIsLoading(true);
+//     console.log("in email change");
+//     window.location.href = loginPasswordManager.screen.editIdentifierLink;
+//     //setIsLoading(false);
+//   };
 
   return (
     <>
