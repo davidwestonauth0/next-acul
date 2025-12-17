@@ -100,9 +100,8 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
                 id="email"
                 className="w-full px-3 py-2 bg-gray-100 border border-black-300 rounded-md focus:outline-none"
                 required
-                value={loginPasswordManager.screen.data.username}
+                defaultValue={loginPasswordManager.screen.data.username}
                 disabled={isLoading}
-                onClick={emailChange}
                 onFocus={emailChange}
                 ref={userNameRef}
               />
