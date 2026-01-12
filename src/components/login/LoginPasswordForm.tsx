@@ -63,7 +63,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
       captcha = (document.getElementById("captcha") as HTMLInputElement).value;
     }
     loginPasswordManager.login({
-      username,
       password,
       "ulp-remember-me": rememberDevice,
       captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : "",
