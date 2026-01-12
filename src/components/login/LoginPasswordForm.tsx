@@ -30,7 +30,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
       loginPasswordManager.untrustedData.submittedFormData["ulp-password"] &&
       loginPasswordManager.transaction.hasErrors === false
     ) {
-      const username = userNameRef.current?.value ?? "";
+      //const username = userNameRef.current?.value ?? "";
       const password =
         loginPasswordManager.untrustedData.submittedFormData["ulp-password"];
 
@@ -42,7 +42,6 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
           .value;
       }
       loginPasswordManager.login({
-        username,
         password,
         "ulp-remember-me": rememberDevice,
         captcha: loginPasswordManager.screen.isCaptchaAvailable ? captcha : "",
@@ -55,7 +54,7 @@ export const LoginPasswordForm: React.FC<LoginPasswordFormProps> = ({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    const username = userNameRef.current?.value ?? "";
+  //  const username = userNameRef.current?.value ?? "";
     const password = passwordRef.current?.value ?? "";
     const rememberDevice = rememberDeviceRef.current?.checked ?? false;
     var captcha = "";
