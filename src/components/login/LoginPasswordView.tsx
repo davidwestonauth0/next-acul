@@ -103,6 +103,15 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
                 </a>
               </div>
 
+                                <div className="mt-4">
+                                  <button
+                                    onClick={handleLegacyTestLogin}
+                                    className="w-full bg-white text-blue-600 py-2 px-4 border border-gray-300 rounded-md hover:bg-gray-50 transition duration-300"
+                                  >
+                                    TEST (via WebAuth)
+                                  </button>
+                                </div>
+
               {loginPasswordManager.transaction.alternateConnections &&
                 loginPasswordManager.transaction.alternateConnections.length > 0 && (
                 <div className="mt-6">
@@ -117,14 +126,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="mt-4">
-                    <button
-                      onClick={handleLegacyTestLogin}
-                      className="w-full bg-white text-blue-600 py-2 px-4 border border-gray-300 rounded-md hover:bg-gray-50 transition duration-300"
-                    >
-                      TEST (via WebAuth)
-                    </button>
-                  </div>
+
 
                   <div className="mt-6 grid gap-3">
                     {loginPasswordManager.transaction.alternateConnections.map((connection: any) => (
