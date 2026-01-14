@@ -17,10 +17,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
   const webAuthRef = useRef<any>(null);
 
   useEffect(() => {
-      var config = JSON.parse(
-        decodeURIComponent(escape(window.atob('@@config@@')))
-      );
-        console.log(config);
+
     // Initialize WebAuth only once when the component mounts
     // Assuming 'auth0' is available on the window object via a CDN script in your HTML head
     if (auth0) {
