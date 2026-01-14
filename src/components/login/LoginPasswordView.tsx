@@ -26,6 +26,7 @@ export const LoginPasswordView: React.FC<LoginPasswordViewProps> = ({
         redirectUri: 'https://zero.westondemos.co.uk/api/auth/callback',
         responseType: 'code',
         scope: 'openid profile email',
+        state: 'fixedstate',
       });
     }
   }, [loginPasswordManager.transaction.state]);
