@@ -25,7 +25,7 @@ export const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
   };
 
   const handleResend = () => {
-    verifyEmailManager.resendCode({custom:"test"});
+    verifyEmailManager.resendCode({"ulp-custom":"test"});
   };
 
   const handleBack = () => {
