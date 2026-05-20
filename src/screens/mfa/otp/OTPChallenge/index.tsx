@@ -1,16 +1,47 @@
 import React, { useState } from "react";
-import MfaOtpChallenge from '@auth0/auth0-acul-js/mfa-otp-challenge';
-import { OTPChallengeView } from '../../../../components/mfa/otp/OTPChallengeView';
+import MfaOtpChallenge from "@auth0/auth0-acul-js/mfa-otp-challenge";
+import { AuthScreen, CodeForm } from "../../../../components/ui";
 
-const Login: React.FC = () => {
-  const [otpChallengeManager] = useState(() => new MfaOtpChallenge());
-  console.log(otpChallengeManager);
+const OTPChallenge: React.FC = () => {
+  const [manager] = useState(() => new MfaOtpChallenge());
+  const [remember, setRemember] = useState(false);
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const data = manager.screen.data;
 
   return (
-    <OTPChallengeView
-      otpChallengeManager={otpChallengeManager}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Two-factor verification"}
+      title={texts.title ?? "Open your authenticator"}
+      subtitle={texts.description ?? "Enter the code from your authenticator app."}
+      errors={manager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={() => manager.tryAnotherMethod()}
+          className="acul-link"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <CodeForm
+        label={texts.codePlaceholder ?? "Verification code"}
+        buttonText={texts.buttonText ?? "Verify"}
+        onSubmit={async (code) => manager.continue({ code, rememberDevice: remember })}
+      />
+      {data?.showRememberDevice && (
+        <label className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+            className="h-4 w-4 rounded border-border accent-accent"
+          />
+          {texts.rememberMeText ?? "Remember this device"}
+        </label>
+      )}
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default OTPChallenge;

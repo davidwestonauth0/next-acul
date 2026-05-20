@@ -1,0 +1,27 @@
+import React, { useState } from "react";
+import EmailOtpChallengeInstance from "@auth0/auth0-acul-js/email-otp-challenge";
+import { AuthScreen, CodeForm } from "../../components/ui";
+
+const EmailOtpChallenge: React.FC = () => {
+  const [manager] = useState(() => new EmailOtpChallengeInstance());
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+
+  return (
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "One-time code"}
+      title={texts.title ?? "Enter the code we sent"}
+      subtitle={texts.description ?? "Check your email for the one-time code."}
+      errors={manager.transaction.errors}
+    >
+      <CodeForm
+        label={texts.codePlaceholder ?? "Verification code"}
+        buttonText={texts.buttonText ?? "Verify"}
+        onSubmit={async (code) => manager.submitCode({ code })}
+        onResend={async () => manager.resendCode()}
+        resendText={texts.resendText ?? "Resend code"}
+      />
+    </AuthScreen>
+  );
+};
+
+export default EmailOtpChallenge;

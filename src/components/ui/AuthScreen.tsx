@@ -1,0 +1,66 @@
+import React from "react";
+import { BrandPanel } from "./BrandPanel";
+import { ErrorList } from "./ErrorList";
+
+type AuthScreenProps = {
+  title: string;
+  subtitle?: React.ReactNode;
+  eyebrow?: string;
+  errors?: Array<{ message?: string } | string> | null;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+  hideBrand?: boolean;
+  size?: "sm" | "md" | "lg";
+};
+
+const sizeClass = {
+  sm: "max-w-sm",
+  md: "max-w-md",
+  lg: "max-w-xl",
+};
+
+export const AuthScreen: React.FC<AuthScreenProps> = ({
+  title,
+  subtitle,
+  eyebrow,
+  errors,
+  footer,
+  children,
+  hideBrand,
+  size = "md",
+}) => (
+  <div className="min-h-screen bg-background text-foreground flex">
+    {!hideBrand && <BrandPanel />}
+    <main className="flex-1 flex flex-col">
+      <header className="lg:hidden px-6 pt-8 pb-4 flex items-center justify-between border-b border-border/60">
+        <span className="font-serif text-2xl tracking-[0.3em] uppercase font-medium">
+          Maison
+        </span>
+      </header>
+      <div className="flex-1 flex items-center justify-center px-6 py-10 lg:py-14">
+        <div className={`w-full ${sizeClass[size]}`}>
+          {eyebrow && (
+            <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground mb-3">
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="font-serif text-3xl lg:text-4xl leading-tight text-foreground mb-3">
+            {title}
+          </h1>
+          {subtitle && (
+            <div className="text-sm text-muted-foreground leading-relaxed mb-6">
+              {subtitle}
+            </div>
+          )}
+          <ErrorList errors={errors ?? undefined} />
+          {children}
+          {footer && (
+            <div className="mt-8 pt-6 border-t border-border/70 text-sm text-muted-foreground">
+              {footer}
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
+  </div>
+);

@@ -1,15 +1,102 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import LoginInstance from "@auth0/auth0-acul-js/login";
-import { LoginAndPasswordView } from '../../components/login/LoginAndPasswordView';
+import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
 
 const Login: React.FC = () => {
-  const [loginManager] = useState(() => new LoginInstance());
-   console.log(loginManager);
+  const [manager] = useState(() => new LoginInstance());
+  const [submitting, setSubmitting] = useState(false);
+  const usernameRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const captchaRef = useRef<HTMLInputElement>(null);
+
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const prefilledUsername = manager.screen.data?.username ?? "";
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const username = usernameRef.current?.value ?? prefilledUsername;
+      const password = passwordRef.current?.value ?? "";
+      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
+      await manager.login({ username, password, captcha });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSocial = async (connection: string) => {
+    setSubmitting(true);
+    try {
+      await manager.federatedLogin({ connection });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <LoginAndPasswordView
-      loginManager={loginManager}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Member sign in"}
+      title={texts.title ?? "Welcome back"}
+      subtitle={texts.description}
+      errors={manager.transaction.errors}
+      footer={
+        <div className="flex items-center justify-between text-sm">
+          {manager.transaction.isSignupEnabled && manager.screen.signupLink && (
+            <a href={manager.screen.signupLink} className="acul-link">
+              {texts.footerLinkText ?? texts.signupActionLinkText ?? "Create account"}
+            </a>
+          )}
+          {manager.transaction.isForgotPasswordEnabled && manager.screen.resetPasswordLink && (
+            <a href={manager.screen.resetPasswordLink} className="acul-link">
+              {texts.forgotPasswordText ?? "Forgot password?"}
+            </a>
+          )}
+        </div>
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        <Input
+          ref={usernameRef}
+          name="username"
+          type="email"
+          label={texts.usernameOrEmailPlaceholder ?? texts.emailPlaceholder ?? "Email"}
+          autoComplete="email"
+          autoFocus
+          required
+          defaultValue={prefilledUsername}
+          disabled={submitting}
+        />
+        <Input
+          ref={passwordRef}
+          name="password"
+          type="password"
+          label={texts.passwordPlaceholder ?? "Password"}
+          autoComplete="current-password"
+          required
+          disabled={submitting}
+        />
+        {manager.screen.isCaptchaAvailable && (
+          <Input
+            ref={captchaRef}
+            name="captcha"
+            label={texts.captchaCodePlaceholder ?? "Captcha"}
+            required
+            disabled={submitting}
+          />
+        )}
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Sign in"}
+        </Button>
+      </form>
+
+      <SocialButtons
+        connections={manager.transaction.alternateConnections}
+        separatorText={texts.separatorText ?? "Or continue with"}
+        disabled={submitting}
+        onClick={handleSocial}
+      />
+    </AuthScreen>
   );
 };
 

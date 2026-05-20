@@ -1,16 +1,65 @@
 import React, { useState } from "react";
-import MfaSmsChallenge from '@auth0/auth0-acul-js/mfa-sms-challenge';
-import { SMSChallengeView } from '../../../../components/mfa/sms/SMSChallengeView';
+import MfaSmsChallenge from "@auth0/auth0-acul-js/mfa-sms-challenge";
+import { AuthScreen, CodeForm } from "../../../../components/ui";
 
-const Login: React.FC = () => {
-  const [smsChallengeManager] = useState(() => new MfaSmsChallenge());
-  console.log(smsChallengeManager);
+const SMSChallenge: React.FC = () => {
+  const [manager] = useState(() => new MfaSmsChallenge());
+  const [remember, setRemember] = useState(false);
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const data = manager.screen.data;
 
   return (
-    <SMSChallengeView
-      smsChallengeManager={smsChallengeManager}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Two-factor verification"}
+      title={texts.title ?? "Verify by text message"}
+      subtitle={
+        texts.description ??
+        (data?.phoneNumber
+          ? `We sent a code to ${data.phoneNumber}.`
+          : "We sent a verification code to your phone.")
+      }
+      errors={manager.transaction.errors}
+      footer={
+        <div className="flex flex-col gap-2">
+          {data?.showLinkVoice && (
+            <button
+              type="button"
+              onClick={() => manager.getACall()}
+              className="acul-link text-left"
+            >
+              {texts.callNumberText ?? "Receive a phone call instead"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => manager.tryAnotherMethod()}
+            className="acul-link text-left"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        </div>
+      }
+    >
+      <CodeForm
+        label={texts.codePlaceholder ?? "Verification code"}
+        buttonText={texts.buttonText ?? "Verify"}
+        onSubmit={async (code) => manager.continueMfaSmsChallenge({ code, rememberDevice: remember })}
+        onResend={async () => manager.resendCode()}
+        resendText={texts.resendText ?? "Resend code"}
+      />
+      {data?.showRememberDevice && (
+        <label className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+            className="h-4 w-4 rounded border-border accent-accent"
+          />
+          {texts.rememberMeText ?? "Remember this device"}
+        </label>
+      )}
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default SMSChallenge;

@@ -1,26 +1,65 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import ResetPasswordRequestInstance from "@auth0/auth0-acul-js/reset-password-request";
-import { ResetPasswordRequestView } from '../../../components/reset-password/ResetPasswordRequestView';
+import { AuthScreen, Button, Input } from "../../../components/ui";
 
-const Login: React.FC = () => {
-  const [resetPasswordRequestManager] = useState(() => new ResetPasswordRequestInstance());
-  console.log(resetPasswordRequestManager);
+const ResetPasswordRequest: React.FC = () => {
+  const [manager] = useState(() => new ResetPasswordRequestInstance());
+  const [submitting, setSubmitting] = useState(false);
+  const usernameRef = useRef<HTMLInputElement>(null);
+  const captchaRef = useRef<HTMLInputElement>(null);
 
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 
-  //console.log(resetPasswordRequestManager.screen);
-
-
-//   const handleContinue = (username: string, captcha: string) => {
-//    resetPasswordRequestManager.resetPassword({username, captcha: resetPasswordRequestManager.screen.isCaptchaAvailable ? captcha : ""})
-//   };
-
-
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const username = usernameRef.current?.value ?? "";
+      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
+      await manager.resetPassword({ username, captcha });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <ResetPasswordRequestView
-      resetPasswordRequestManager={resetPasswordRequestManager}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Account recovery"}
+      title={texts.title ?? "Reset your password"}
+      subtitle={texts.description ?? "Enter the email associated with your account and we'll send a link to reset your password."}
+      errors={manager.transaction.errors}
+      footer={
+        <button onClick={() => manager.backToLogin()} className="acul-link" type="button">
+          {texts.backToLoginLinkText ?? "Back to sign in"}
+        </button>
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        <Input
+          ref={usernameRef}
+          name="username"
+          type="email"
+          label={texts.usernameOrEmailPlaceholder ?? texts.emailPlaceholder ?? "Email"}
+          autoComplete="email"
+          autoFocus
+          required
+          disabled={submitting}
+        />
+        {manager.screen.isCaptchaAvailable && (
+          <Input
+            ref={captchaRef}
+            name="captcha"
+            label={texts.captchaCodePlaceholder ?? "Captcha"}
+            required
+            disabled={submitting}
+          />
+        )}
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Send reset link"}
+        </Button>
+      </form>
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default ResetPasswordRequest;

@@ -1,16 +1,54 @@
 import React, { useState } from "react";
-import MfaEmailChallenge from '@auth0/auth0-acul-js/mfa-email-challenge';
-import { EmailChallengeView } from '../../../../components/mfa/email/EmailChallengeView';
+import MfaEmailChallenge from "@auth0/auth0-acul-js/mfa-email-challenge";
+import { AuthScreen, CodeForm } from "../../../../components/ui";
 
-const Login: React.FC = () => {
-  const [emailChallengeManager] = useState(() => new MfaEmailChallenge());
-    console.log(emailChallengeManager);
+const EmailChallenge: React.FC = () => {
+  const [manager] = useState(() => new MfaEmailChallenge());
+  const [remember, setRemember] = useState(false);
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const data = manager.screen.data;
 
   return (
-    <EmailChallengeView
-      emailChallengeManager={emailChallengeManager}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Two-factor verification"}
+      title={texts.title ?? "Verify by email"}
+      subtitle={
+        texts.description ??
+        (data?.email
+          ? `We sent a verification code to ${data.email}.`
+          : "We sent a verification code to your email.")
+      }
+      errors={manager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={() => manager.tryAnotherMethod()}
+          className="acul-link"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <CodeForm
+        label={texts.codePlaceholder ?? "Verification code"}
+        buttonText={texts.buttonText ?? "Verify"}
+        onSubmit={async (code) => manager.continue({ code, rememberDevice: remember })}
+        onResend={async () => manager.resendCode()}
+        resendText={texts.resendText ?? "Resend code"}
+      />
+      {data?.showRememberDevice && (
+        <label className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+            className="h-4 w-4 rounded border-border accent-accent"
+          />
+          {texts.rememberMeText ?? "Remember this device"}
+        </label>
+      )}
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default EmailChallenge;

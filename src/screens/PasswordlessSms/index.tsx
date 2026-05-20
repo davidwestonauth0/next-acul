@@ -1,28 +1,44 @@
 import React, { useState } from "react";
 import LoginPasswordlessSmsInstance from "@auth0/auth0-acul-js/login-passwordless-sms-otp";
-import { LoginSmsPasswordlessView } from '../../components/sms-passwordless/LoginSmsPasswordlessView';
+import { AuthScreen, CodeForm } from "../../components/ui";
 
-const Login: React.FC = () => {
-  const [loginPasswordlessSmsManager] = useState(() => new LoginPasswordlessSmsInstance());
-  console.log(loginPasswordlessSmsManager);
-
-
-  const handleContinue = (username: string, otp: string, captcha: string) => {
-   loginPasswordlessSmsManager.submitOTP({username, code: otp, captcha: loginPasswordlessSmsManager.screen.isCaptchaAvailable ? captcha : ""})
-  };
-
-    const handleResend = () => {
-     loginPasswordlessSmsManager.resendOTP()
-    };
-
+const PasswordlessSms: React.FC = () => {
+  const [manager] = useState(() => new LoginPasswordlessSmsInstance());
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const data = manager.screen.data ?? { username: "", phone_number: "" };
 
   return (
-    <LoginSmsPasswordlessView
-      loginPasswordlessSmsManager={loginPasswordlessSmsManager}
-      onContinue={handleContinue}
-      onResend={handleResend}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "One-time code"}
+      title={texts.title ?? "Enter the code we sent"}
+      subtitle={
+        texts.description ??
+        (data.phone_number
+          ? `Code sent to ${data.phone_number}.`
+          : "Check your messages for a one-time code.")
+      }
+      errors={manager.transaction.errors}
+      footer={
+        manager.screen.backLink && (
+          <a href={manager.screen.backLink} className="acul-link">
+            {texts.editEmailText ?? texts.editIdentifierText ?? "Use a different number"}
+          </a>
+        )
+      }
+    >
+      <CodeForm
+        label={texts.codePlaceholder ?? "Verification code"}
+        buttonText={texts.buttonText ?? "Continue"}
+        onSubmit={async (code) =>
+          manager.submitOTP({ username: data.username, code })
+        }
+        onResend={async () => manager.resendOTP()}
+        resendText={texts.resendText ?? "Resend code"}
+        showCaptcha={manager.screen.isCaptchaAvailable === true}
+        captchaLabel={texts.captchaCodePlaceholder ?? "Captcha"}
+      />
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default PasswordlessSms;

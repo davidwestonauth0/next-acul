@@ -1,32 +1,119 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
-import { SignupView } from '../../components/signup/SignupView';
+import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
 
-const Login: React.FC = () => {
-  const [signupIdManager] = useState(() => new SignupIdInstance());
-    console.log(signupIdManager);
-  
+const SignupId: React.FC = () => {
+  const [manager] = useState(() => new SignupIdInstance());
+  const [submitting, setSubmitting] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const usernameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const captchaRef = useRef<HTMLInputElement>(null);
 
-//   const handleContinue = (email: string, username: string, captcha: string) => {
-//    signupIdManager.signup({email, username, captcha: signupIdManager.screen.isCaptchaAvailable ? captcha : ""})
-//   };
-//
-//   const handleSocialConnectionLogin = (connectionName: string) => {
-//     signupIdManager.socialSignup({ connection: connectionName });
-//   };
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const required = manager.transaction.requiredIdentifiers ?? [];
+  const optional = manager.transaction.optionalIdentifiers ?? [];
+  const has = (id: string) => required.includes(id as never) || optional.includes(id as never);
+  const showEmail = has("email");
+  const showUsername = has("username");
+  const showPhone = has("phone");
 
-//   const handlePasskeyLogin = () => {
-//     signupIdManager.passkeyLogin()
-//   };
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const payload: Record<string, string> = {};
+      if (showEmail && emailRef.current?.value) payload.email = emailRef.current.value;
+      if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
+      if (showPhone && phoneRef.current?.value) payload.phone = phoneRef.current.value;
+      if (manager.screen.isCaptchaAvailable) payload.captcha = captchaRef.current?.value ?? "";
+      await manager.signup(payload);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSocial = async (connection: string) => {
+    setSubmitting(true);
+    try {
+      await manager.federatedSignup({ connection });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <SignupView
-      signupIdManager={signupIdManager}
-//       onContinue={handleContinue}
-//       onSocialSignup={handleSocialConnectionLogin}
-// //       onPasskeyLogin={handlePasskeyLogin}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Create your account"}
+      title={texts.title ?? "Join Maison"}
+      subtitle={texts.description ?? "Save your favourite pieces and personalise your wardrobe."}
+      errors={manager.transaction.errors}
+      footer={
+        manager.screen.loginLink && (
+          <span>
+            {texts.footerText ?? "Already a member?"}{" "}
+            <a href={manager.screen.loginLink} className="acul-link">
+              {texts.footerLinkText ?? texts.loginActionLinkText ?? "Sign in"}
+            </a>
+          </span>
+        )
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        {showEmail && (
+          <Input
+            ref={emailRef}
+            name="email"
+            type="email"
+            label={texts.emailPlaceholder ?? "Email"}
+            autoComplete="email"
+            required={required.includes("email" as never)}
+            disabled={submitting}
+          />
+        )}
+        {showUsername && (
+          <Input
+            ref={usernameRef}
+            name="username"
+            label={texts.usernamePlaceholder ?? "Username"}
+            autoComplete="username"
+            required={required.includes("username" as never)}
+            disabled={submitting}
+          />
+        )}
+        {showPhone && (
+          <Input
+            ref={phoneRef}
+            name="phone"
+            type="tel"
+            label={texts.phonePlaceholder ?? "Phone"}
+            autoComplete="tel"
+            required={required.includes("phone" as never)}
+            disabled={submitting}
+          />
+        )}
+        {manager.screen.isCaptchaAvailable && (
+          <Input
+            ref={captchaRef}
+            name="captcha"
+            label={texts.captchaCodePlaceholder ?? "Captcha"}
+            required
+            disabled={submitting}
+          />
+        )}
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Continue"}
+        </Button>
+      </form>
+
+      <SocialButtons
+        connections={manager.transaction.alternateConnections}
+        separatorText={texts.separatorText ?? "Or continue with"}
+        disabled={submitting}
+        onClick={handleSocial}
+      />
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default SignupId;

@@ -1,15 +1,11 @@
-import { RotatingLines } from "react-loader-spinner";
+import React from "react";
 
-function Loader() {
-  return (
-    <RotatingLines
-      strokeColor="grey"
-      strokeWidth="5"
-      animationDuration="0.75"
-      width="96"
-      visible={true}
-    />
-  )
-}
+const Loader: React.FC = () => (
+  <span
+    role="status"
+    aria-label="Loading"
+    className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"
+  />
+);
 
 export default Loader;

@@ -2,107 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
+:root {
+  color-scheme: light;
+}
 
-    overflow: -moz-scrollbars-vertical;
-    overflow-y: scroll;
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #fdfbfa;
+  color: #0f0a09;
+  font-family: "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
-  padding: 0;
-  margin: 0;
-  font-family: 'DM Sans', sans-serif;
   box-sizing: border-box;
 }
 
-.btn {
-  border: 2px solid black;
-  background-color: white;
-  color: black;
-  padding: 14px 28px;
-  font-size: 16px;
-  border-radius: 4px;
-  width: 100%;
-  cursor: pointer;
+#root {
+  min-height: 100%;
 }
 
-.inputStyle {
-  width: 3rem !important;
-  height: 3rem;
-  margin: 0 1rem;
-  font-size: 1rem;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.3);
-}
-
-/* Blue */
-.info {
-  border-color: #000000;
-  color: #000000;
-}
-
-.info:hover {
-  background: #000000;
-  color: white;
-}
-
-
-.text-xxl {
-
-  font: normal 3.5em/1.2 sans-serif;
-  color: #FFFFFF;
-  height:1.2em;
-  width:100%;
-  position:relative;
-  overflow:hidden;
-  padding:0 0 .1em 0;
-
-}
-
-.rotate-text {
-
-  font: normal 3.5em/1.2 sans-serif;
-  color: #A4BB28;
-  height:1.2em;
-  width:100%;
-  position:relative;
-  overflow:hidden;
-  padding:0 0 .1em 0;
-  > span {
-    float:left;
-    margin-right:.3em;
-    height:1.2em;
-    &:last-of-type {
-      font-weight:600;
-      display:inline-block;
-      color:#0095ff;
-
-      position: relative;
-      white-space: nowrap;
-      bottom: 0;
-      left: 0;
-
-      animation: ticker 10s;
-      animation-iteration-count: infinite;
-      animation-delay: 2s;
-    }
+@layer components {
+  .acul-input {
+    @apply w-full bg-card text-foreground border border-input rounded px-3 py-2.5 text-sm transition;
+    @apply placeholder:text-muted-foreground;
+    @apply focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/30;
+    @apply disabled:opacity-60 disabled:cursor-not-allowed;
   }
 
+  .acul-label {
+    @apply block text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground mb-1.5;
+  }
+
+  .acul-btn {
+    @apply inline-flex items-center justify-center gap-2 w-full rounded text-sm font-medium tracking-[0.04em] uppercase px-4 py-2.5 transition;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .acul-btn-primary {
+    @apply acul-btn bg-primary text-primary-foreground hover:bg-foreground;
+  }
+
+  .acul-btn-secondary {
+    @apply acul-btn bg-card text-foreground border border-border hover:bg-secondary;
+  }
+
+  .acul-btn-accent {
+    @apply acul-btn bg-accent text-accent-foreground hover:opacity-90;
+  }
+
+  .acul-btn-ghost {
+    @apply acul-btn bg-transparent text-foreground hover:bg-secondary;
+  }
+
+  .acul-card {
+    @apply bg-card border border-border rounded-md shadow-card p-8;
+  }
+
+  .acul-link {
+    @apply text-accent hover:underline underline-offset-4 transition;
+  }
+
+  .acul-divider {
+    @apply flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-muted-foreground my-6;
+  }
+
+  .acul-divider::before,
+  .acul-divider::after {
+    content: "";
+    @apply flex-1 h-px bg-border;
+  }
 }
 
-@keyframes ticker {
-  0%  { bottom: 0; }
-  10% { bottom: 0; }
-  20% { bottom: 1.2em; }
-  30% { bottom: 1.2em; }
-  40% { bottom: 2.4em; }
-  50% { bottom: 2.4em; }
-  60% { bottom: 3.6em; }
-  70% { bottom: 3.6em; }
+/* OTP input shared styling */
+.otp-input {
+  width: 3rem !important;
+  height: 3.25rem;
+  margin: 0 0.4rem;
+  font-size: 1.125rem;
+  border-radius: 0.375rem;
+  border: 1px solid #eae3de;
+  background-color: #ffffff;
+  color: #0f0a09;
+  text-align: center;
+  font-family: inherit;
 }
 
-
-
-body {
-  margin:1em;
+.otp-input:focus {
+  outline: none;
+  border-color: #ac543f;
+  box-shadow: 0 0 0 2px rgba(172, 84, 63, 0.25);
 }

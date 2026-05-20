@@ -1,21 +1,33 @@
 import React, { useState } from "react";
 import RedeemTicket from "@auth0/auth0-acul-js/redeem-ticket";
-import { RedeemTicketView } from '../../components/redeem-ticket/RedeemTicketView';
+import { AuthScreen, Button } from "../../components/ui";
 
-const Login: React.FC = () => {
-  const [redeemTicketManager] = useState(() => new RedeemTicket());
-    console.log(redeemTicketManager);
-  
+const RedeemTicketScreen: React.FC = () => {
+  const [manager] = useState(() => new RedeemTicket());
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 
-  const handleContinue = () => {
-   redeemTicketManager.continue()
+  const handleContinue = async () => {
+    setSubmitting(true);
+    try {
+      await manager.continue();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <RedeemTicketView
-      onContinue={handleContinue}
-    />
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Invitation"}
+      title={texts.title ?? "Welcome aboard"}
+      subtitle={texts.description ?? "Continue to complete your invitation."}
+      errors={manager.transaction.errors}
+    >
+      <Button onClick={handleContinue} loading={submitting}>
+        {texts.buttonText ?? "Continue"}
+      </Button>
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default RedeemTicketScreen;

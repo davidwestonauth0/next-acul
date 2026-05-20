@@ -1,26 +1,81 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
-import { SignupPasswordView } from '../../components/signup/SignupPasswordView';
+import { AuthScreen, Button, Input } from "../../components/ui";
 
-const Login: React.FC = () => {
-  const [signupPasswordManager] = useState(() => new SignupPasswordInstance());
-  console.log(signupPasswordManager);
+const SignupPassword: React.FC = () => {
+  const [manager] = useState(() => new SignupPasswordInstance());
+  const [submitting, setSubmitting] = useState(false);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const captchaRef = useRef<HTMLInputElement>(null);
 
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const data = manager.screen.data ?? {};
+  const identifier = data.email ?? data.username ?? data.phoneNumber ?? "";
+  const policy = manager.transaction.passwordPolicy;
 
-//   const handleContinue = (email: string, username: string, firstName: string, lastName: string, prefLanguage: string, password: string, captcha: string) => {
-//    console.log(prefLanguage);
-//   };
-
-
-//   const handlePasskeyLogin = () => {
-//     loginPasswordManager.passkeyLogin()
-//   };
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const password = passwordRef.current?.value ?? "";
+      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
+      await manager.signup({
+        email: data.email,
+        username: data.username,
+        phoneNumber: data.phoneNumber,
+        password,
+        captcha,
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <SignupPasswordView
-      signupPasswordManager={signupPasswordManager}
-    />
+    <AuthScreen
+      eyebrow={identifier || (texts.logoAltText ?? "Create your account")}
+      title={texts.title ?? "Choose a password"}
+      subtitle={texts.description}
+      errors={manager.transaction.errors}
+      footer={
+        manager.screen.editLink && (
+          <a href={manager.screen.editLink} className="acul-link">
+            {texts.editEmailText ?? "Use a different email"}
+          </a>
+        )
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        {identifier && (
+          <Input value={identifier} label={texts.emailPlaceholder ?? "Email"} disabled readOnly />
+        )}
+        <Input
+          ref={passwordRef}
+          name="password"
+          type="password"
+          label={texts.passwordPlaceholder ?? "Password"}
+          autoComplete="new-password"
+          autoFocus
+          required
+          minLength={policy?.minLength}
+          disabled={submitting}
+          hint={policy?.minLength ? `Minimum ${policy.minLength} characters` : undefined}
+        />
+        {manager.screen.isCaptchaAvailable && (
+          <Input
+            ref={captchaRef}
+            name="captcha"
+            label={texts.captchaCodePlaceholder ?? "Captcha"}
+            required
+            disabled={submitting}
+          />
+        )}
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Create account"}
+        </Button>
+      </form>
+    </AuthScreen>
   );
 };
 
-export default Login;
+export default SignupPassword;
