@@ -1,10 +1,9 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import MfaBeginEnrollOptions, {
   type MfaEnrollFactorType,
 } from "@auth0/auth0-acul-js/mfa-begin-enroll-options";
-import { WelcomeSection } from "../../../components/WelcomeSection";
+import { AuthScreen, Button } from "../../../components/ui";
 
-/** Enum for Factor Types */
 enum FactorTypeEnum {
   PUSH_NOTIFICATION = "push-notification",
   OTP = "otp",
@@ -18,67 +17,61 @@ enum FactorTypeEnum {
   DUO = "duo",
 }
 
+const factorDisplayNames: Record<FactorTypeEnum, string> = {
+  [FactorTypeEnum.PUSH_NOTIFICATION]: "Push notification (Pulse)",
+  [FactorTypeEnum.OTP]: "Authenticator app",
+  [FactorTypeEnum.SMS]: "SMS",
+  [FactorTypeEnum.EMAIL]: "Email",
+  [FactorTypeEnum.PHONE]: "Phone call or SMS",
+  [FactorTypeEnum.VOICE]: "Voice call",
+  [FactorTypeEnum.RECOVERY_CODE]: "Recovery code",
+  [FactorTypeEnum.DUO]: "Duo",
+  [FactorTypeEnum.WEBAUTHN_ROAMING]: "Security key",
+  [FactorTypeEnum.WEBAUTHN_PLATFORM]: "This device",
+};
+
 const MfaBeginEnrollOptionsScreen: React.FC = () => {
-  const mfaBeginEnrollOptions = new MfaBeginEnrollOptions();
-  console.log(mfaBeginEnrollOptions);
-  const {
-    tenant,
-  } = mfaBeginEnrollOptions;
+  const [manager] = useState(() => new MfaBeginEnrollOptions());
+  const [submitting, setSubmitting] = useState<FactorTypeEnum | null>(null);
+  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const enabledFactors = manager.tenant.enabledFactors ?? [];
 
-  /** Dynamically map factor IDs to display names */
-  const factorDisplayNames: Record<FactorTypeEnum, string> = {
-    [FactorTypeEnum.PUSH_NOTIFICATION]: "Push Notification (Pulse)",
-    [FactorTypeEnum.OTP]: "One-Time Password (Google Authenticator)",
-    [FactorTypeEnum.SMS]:  "SMS",
-    [FactorTypeEnum.EMAIL]:  "Email",
-    [FactorTypeEnum.PHONE]: "Phone Call or SMS",
-    [FactorTypeEnum.VOICE]:  "Voice Call",
-    [FactorTypeEnum.RECOVERY_CODE]:"Recovery Code",
-    [FactorTypeEnum.DUO]:  "Duo",
-    [FactorTypeEnum.WEBAUTHN_ROAMING]: "Security Key",
-    [FactorTypeEnum.WEBAUTHN_PLATFORM]: "Device",
-  };
-
-  /** Handles user selection of an MFA factor */
-  const handleFactorSelection = useCallback(async (factor: FactorTypeEnum) => {
-    try {
-      await mfaBeginEnrollOptions.enroll({
-        action: factor as MfaEnrollFactorType,
-      });
-    } catch (error) {
-      console.error(`Error enrolling factor [${factor}]:`, error);
-    }
-  }, []);
+  const handleFactorSelection = useCallback(
+    async (factor: FactorTypeEnum) => {
+      setSubmitting(factor);
+      try {
+        await manager.enroll({ action: factor as MfaEnrollFactorType });
+      } finally {
+        setSubmitting(null);
+      }
+    },
+    [manager]
+  );
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <WelcomeSection />
-
-      <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
-          <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">Enroll 2FA Factor</h2>
-            <p>Select the factor type to enroll for 2FA</p>
-            <div className="mt-4 space-y-2"></div>
-            <div className="space-y-4">
-              {tenant.enabledFactors?.map((factor) => {
-                const factorEnum = factor as FactorTypeEnum;
-                return (
-                  <button
-                    key={factor}
-                    onClick={() => handleFactorSelection(factorEnum)}
-                    className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                  >
-                    {factorDisplayNames[factorEnum]}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="border-t border-gray-300 my-4" />
-          </div>
-        </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Two-step verification"}
+      title={texts.title ?? "Add a second factor"}
+      subtitle={texts.description ?? "Choose how you'd like to verify it's you when signing in."}
+      errors={manager.transaction.errors}
+    >
+      <div className="space-y-3">
+        {enabledFactors.map((factor) => {
+          const factorEnum = factor as FactorTypeEnum;
+          return (
+            <Button
+              key={factor}
+              variant="secondary"
+              onClick={() => handleFactorSelection(factorEnum)}
+              loading={submitting === factorEnum}
+              disabled={submitting !== null}
+            >
+              {factorDisplayNames[factorEnum] ?? factor}
+            </Button>
+          );
+        })}
       </div>
-    </div>
+    </AuthScreen>
   );
 };
 

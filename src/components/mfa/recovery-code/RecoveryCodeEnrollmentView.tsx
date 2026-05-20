@@ -1,74 +1,41 @@
-// components/LoginView.tsx
-import React from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import React, { useState } from "react";
+import { AuthScreen, Button } from "../../ui";
 
 type RecoveryCodeEnrollmentViewProps = {
-  recoveryCodeEnrollmentManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  recoveryCodeEnrollmentManager: any;
 };
 
-export const RecoveryCodeEnrollmentView: React.FC<
-  RecoveryCodeEnrollmentViewProps
-> = ({ recoveryCodeEnrollmentManager }) => {
+export const RecoveryCodeEnrollmentView: React.FC<RecoveryCodeEnrollmentViewProps> = ({
+  recoveryCodeEnrollmentManager,
+}) => {
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (recoveryCodeEnrollmentManager.screen.texts ?? {}) as Record<string, string>;
+  const textCode = recoveryCodeEnrollmentManager.screen?.data?.textCode ?? "******-******";
+
+  const handleContinue = async () => {
+    setSubmitting(true);
+    try {
+      await recoveryCodeEnrollmentManager.continue({ isCodeCopied: true });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://zero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {recoveryCodeEnrollmentManager.screen.texts.title}
-              </h2>
-
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessage
-                errors={recoveryCodeEnrollmentManager.transaction.errors}
-              />
-              <div className="mb-4">
-                <p>{recoveryCodeEnrollmentManager.screen.texts.description}</p>
-                <div className="mt-4 space-y-2"></div>
-                <p className="mb-6 text-center font-mono text-lg bg-gray-100 p-3 rounded">
-                  {recoveryCodeEnrollmentManager.screen?.data?.textCode ??
-                    "******-******"}
-                </p>
-
-                <div className="mt-4 space-y-2"></div>
-
-                <button
-                  onClick={recoveryCodeEnrollmentManager.continue({isCodeCopied: true})}
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                >
-                  I have saved the code
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Recovery code"}
+      title={texts.title ?? "Save your recovery code"}
+      subtitle={
+        texts.description ?? "Store this code somewhere safe — you'll need it to sign in if you lose your device."
+      }
+      errors={recoveryCodeEnrollmentManager.transaction.errors}
+    >
+      <div className="acul-card text-center mb-6">
+        <p className="font-mono text-lg tracking-[0.18em] text-foreground">{textCode}</p>
       </div>
-    </div>
+      <Button onClick={handleContinue} loading={submitting}>
+        {texts.buttonText ?? "I've saved the code"}
+      </Button>
+    </AuthScreen>
   );
 };

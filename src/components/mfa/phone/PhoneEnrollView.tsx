@@ -1,39 +1,30 @@
-// components/LoginView.tsx
-import React, { useRef } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
+import React, { useRef, useState } from "react";
 import PhoneInput from "react-country-phone-input";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import { AuthScreen, Button, Input } from "../../ui";
 import "react-country-phone-input/lib/style.css";
 
 type PhoneEnrollViewProps = {
-  phoneEnrollManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  phoneEnrollManager: any;
 };
 
 export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
   phoneEnrollManager,
 }) => {
   const phoneRef = useRef<HTMLInputElement>(null);
-  const smsCheckRef = useRef<HTMLInputElement>(null);
-  const voiceCheckRef = useRef<HTMLInputElement>(null);
-  var code = phoneEnrollManager.transaction.countryCode || "us";
-  var prefix = phoneEnrollManager.transaction.countryPrefix || "1";
-  code = code.toLowerCase();
-  console.log(code);
-
-  const onContinue = (phone: string, type: "sms" | "voice") => {
-    phoneEnrollManager.continueEnrollment({ phone, type });
-  };
+  const [type, setType] = useState<"sms" | "voice">("sms");
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (phoneEnrollManager.screen.texts ?? {}) as Record<string, string>;
+  const country = (phoneEnrollManager.transaction.countryCode || "us").toLowerCase();
+  const prefix = phoneEnrollManager.transaction.countryPrefix || "1";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const phone = phoneRef.current?.value ?? "";
-    const smsCheck = smsCheckRef.current?.checked ?? false;
-    const voiceCheck = voiceCheckRef.current?.checked ?? false;
-    if (voiceCheck) {
-      onContinue(phone, "voice");
-    } else if (smsCheck) {
-      onContinue(phone, "sms");
+    setSubmitting(true);
+    try {
+      const phone = phoneRef.current?.value ?? "";
+      await phoneEnrollManager.continueEnrollment({ phone, type });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -42,118 +33,83 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
   };
 
   const handleTryAnotherMethod = async () => {
-    await phoneEnrollManager.tryAnotherMethod();
+    setSubmitting(true);
+    try {
+      await phoneEnrollManager.tryAnotherMethod();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://zero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {phoneEnrollManager.screen.texts.title}
-              </h2>
-              <p>{phoneEnrollManager.screen.texts.description}</p>
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessage errors={phoneEnrollManager.transaction.errors} />
-              <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                  <label
-                    htmlFor="countryCode"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Country Code
-                  </label>
-                  <PhoneInput
-                    country={code}
-                    enableSearch={true}
-                    countryCodeEditable={false}
-                    value={prefix}
-                    inputClass="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    disableCountryCode={true}
-                    onClick={handlePickCountryCode}
-                  />
-                </div>
-
-                <div className="mb-4">
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Phone Number
-                  </label>
-                  <input
-                    type="phone"
-                    id="phone"
-                    autoFocus
-                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-                    placeholder="Enter your phone number"
-                    required
-                    ref={phoneRef}
-                  />
-                </div>
-
-                <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    How do you want to receive the code?
-                  </label>
-                  <div className="flex gap-4">
-                    <label className="flex items-center gap-1">
-                      <input type="radio" value="sms" ref={smsCheckRef} />
-                      Text message
-                    </label>
-                    <label className="flex items-center gap-1">
-                      <input type="radio" value="voice" ref={voiceCheckRef} />
-                      Voice call
-                    </label>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                >
-                  Continue
-                </button>
-              </form>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {phoneEnrollManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Phone enrollment"}
+      title={texts.title ?? "Enroll your phone"}
+      subtitle={texts.description}
+      errors={phoneEnrollManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="mb-4">
+          <label className="acul-label">Country code</label>
+          <PhoneInput
+            country={country}
+            enableSearch
+            countryCodeEditable={false}
+            value={prefix}
+            disableCountryCode
+            onClick={handlePickCountryCode}
+          />
         </div>
-      </div>
-    </div>
+        <Input
+          ref={phoneRef}
+          name="phone"
+          type="tel"
+          label={texts.placeholder ?? "Phone number"}
+          autoFocus
+          required
+          disabled={submitting}
+        />
+        <fieldset className="mb-4">
+          <legend className="acul-label">How do you want to receive the code?</legend>
+          <div className="flex gap-4">
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input
+                type="radio"
+                value="sms"
+                checked={type === "sms"}
+                onChange={() => setType("sms")}
+                disabled={submitting}
+                className="h-4 w-4 border-input text-accent focus:ring-2 focus:ring-ring/30"
+              />
+              Text message
+            </label>
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input
+                type="radio"
+                value="voice"
+                checked={type === "voice"}
+                onChange={() => setType("voice")}
+                disabled={submitting}
+                className="h-4 w-4 border-input text-accent focus:ring-2 focus:ring-ring/30"
+              />
+              Voice call
+            </label>
+          </div>
+        </fieldset>
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Continue"}
+        </Button>
+      </form>
+    </AuthScreen>
   );
 };

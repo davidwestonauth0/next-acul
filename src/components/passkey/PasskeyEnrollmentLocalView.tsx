@@ -1,73 +1,59 @@
-import React, { useRef } from "react";
-import { ErrorMessage } from "../ErrorMessage";
-import { WelcomeSection } from "../WelcomeSection";
+import React, { useRef, useState } from "react";
+import { AuthScreen, Button } from "../ui";
 
 type PasskeyEnrollmentLocalViewProps = {
-  passkeyEnrollmentLocalManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  passkeyEnrollmentLocalManager: any;
 };
 
 export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProps> = ({
   passkeyEnrollmentLocalManager,
 }) => {
-
   const doNotShowAgainRef = useRef<HTMLInputElement>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (passkeyEnrollmentLocalManager.screen.texts ?? {}) as Record<string, string>;
 
-  const handleContinue = () => {
-    passkeyEnrollmentLocalManager.continuePasskeyEnrollment();
+  const handleContinue = async () => {
+    setSubmitting(true);
+    try {
+      await passkeyEnrollmentLocalManager.continuePasskeyEnrollment();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleAbort = () => {
+  const handleAbort = async () => {
+    setSubmitting(true);
+    try {
       const doNotShowAgain = doNotShowAgainRef.current?.checked ?? false;
-      passkeyEnrollmentLocalManager.abortPasskeyEnrollment({doNotShowAgain: doNotShowAgain})
+      await passkeyEnrollmentLocalManager.abortPasskeyEnrollment({ doNotShowAgain });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <WelcomeSection />
-
-      <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
-          <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">Enroll Passkey</h2>
-            <div className="mt-4 space-y-2"></div>
-
-            <ErrorMessage
-              errors={passkeyEnrollmentLocalManager.transaction.errors}
-            />
-            <form>
-              <button
-                onClick={handleContinue}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-              >
-                Continue
-              </button>
-              <div className="mb-4">
-                <label
-                  htmlFor="doNotShowAgain"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Do not prompt for for this device
-                </label>
-                <input
-                  id="doNotShowAgain"
-                  name="doNotShowAgain"
-                  type="checkbox"
-                  ref={doNotShowAgainRef}
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                />
-              </div>
-              <button
-                onClick={handleAbort}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-              >
-                Cancel
-              </button>
-            </form>
-
-            <div className="border-t border-gray-300 my-4" />
-          </div>
-        </div>
-      </div>
-    </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Passkey enrollment"}
+      title={texts.title ?? "Enroll a passkey on this device"}
+      subtitle={texts.description ?? "Use your device's screen lock to sign in next time."}
+      errors={passkeyEnrollmentLocalManager.transaction.errors}
+    >
+      <Button onClick={handleContinue} loading={submitting}>
+        {texts.buttonText ?? "Continue"}
+      </Button>
+      <label className="flex items-center gap-2 mt-4 mb-4 text-sm text-muted-foreground">
+        <input
+          id="doNotShowAgain"
+          name="doNotShowAgain"
+          type="checkbox"
+          ref={doNotShowAgainRef}
+          className="h-4 w-4 rounded border-input text-accent focus:ring-2 focus:ring-ring/30"
+        />
+        {texts.doNotShowAgainText ?? "Don't prompt for this device again"}
+      </label>
+      <Button variant="ghost" onClick={handleAbort} disabled={submitting}>
+        {texts.cancelButtonText ?? "Cancel"}
+      </Button>
+    </AuthScreen>
   );
 };

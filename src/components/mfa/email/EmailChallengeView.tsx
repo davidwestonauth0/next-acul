@@ -1,12 +1,8 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
-import Loader from "../../Loader";
+import { AuthScreen, Button, Input } from "../../ui";
 
 type EmailChallengeViewProps = {
-  emailChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  emailChallengeManager: any;
 };
 
 export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
@@ -14,154 +10,98 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
 }) => {
   const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (emailChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const email = emailChallengeManager.screen.data?.email;
 
-  const handleTryAnotherMethod = async (): Promise<void> => {
-    setIsLoading(true);
-    try {
-      await emailChallengeManager.tryAnotherMethod();
-    } catch (err) {
-      setIsLoading(false);
-    }
-  };
-
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>
-  ): Promise<void> => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
-    const code = codeRef.current?.value ?? "";
-    const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-
+    setSubmitting(true);
     try {
+      const code = codeRef.current?.value ?? "";
+      const rememberDevice = rememberDeviceRef.current?.checked ?? false;
       await emailChallengeManager.continue({ code, rememberDevice });
-    } catch (err) {
     } finally {
-      setIsLoading(false);
+      setSubmitting(false);
     }
   };
 
-  const handleResendCode = async (): Promise<void> => {
-    setIsLoading(true);
+  const handleResendCode = async () => {
+    setSubmitting(true);
     try {
       await emailChallengeManager.resendCode();
-      // Could set a success message here if needed
-    } catch (err) {
     } finally {
-      setIsLoading(false);
+      setSubmitting(false);
+    }
+  };
+
+  const handleTryAnotherMethod = async () => {
+    setSubmitting(true);
+    try {
+      await emailChallengeManager.tryAnotherMethod();
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://zero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {emailChallengeManager.screen.texts.title}
-              </h2>
-              <p>
-                {emailChallengeManager.screen.texts.description}&nbsp;<b>{emailChallengeManager.screen.data.email}</b>
-              </p>
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessage errors={emailChallengeManager.transaction.errors} />
-                {isLoading && (
-                  <div className="flex-grow flex items-center justify-center">
-                    <Loader />
-                  </div>
-                )}
-              <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                  <label
-                    htmlFor="code"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                   {emailChallengeManager.screen.texts.placeholder}
-                  </label>
-                  <input
-                    type="code"
-                    id="code"
-                    autoFocus
-                    className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-                    required
-                    ref={codeRef}
-                  />
-                </div>
-                {emailChallengeManager.screen.data.showRememberDevice && (
-                  <div className="mb-4">
-                    <label
-                      htmlFor="rememberDevice"
-                      className="block text-sm font-medium text-gray-700 mb-2"
-                    >
-                      <input
-                        id="rememberDevice"
-                        name="rememberDevice"
-                        type="checkbox"
-                        ref={rememberDeviceRef}
-                        disabled={isLoading}
-                        className="h-4 w-4 text-black-600 focus:ring-black-500 border-gray-300 rounded"
-                      />
-                      &nbsp;{emailChallengeManager.screen.texts.rememberMeText}
-                    </label>
-                  </div>
-                )}
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                >
-                  {emailChallengeManager.screen.texts.buttonText}
-                </button>
-              </form>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleResendCode}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {emailChallengeManager.screen.texts.resendText}&nbsp; {emailChallengeManager.screen.texts.title.resendActionText}
-                </a>
-              </div>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  style={isLoading ? { pointerEvents: "none" } : {}}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {emailChallengeManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Two-step verification"}
+      title={texts.title ?? "Enter the code we emailed"}
+      subtitle={
+        <>
+          {texts.description ?? "We sent a code to"}{" "}
+          {email && <strong className="text-foreground">{email}</strong>}
+        </>
+      }
+      errors={emailChallengeManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        <Input
+          ref={codeRef}
+          name="code"
+          label={texts.placeholder ?? "Verification code"}
+          autoComplete="one-time-code"
+          inputMode="numeric"
+          autoFocus
+          required
+          disabled={submitting}
+        />
+        {emailChallengeManager.screen.data?.showRememberDevice && (
+          <label className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
+            <input
+              ref={rememberDeviceRef}
+              type="checkbox"
+              disabled={submitting}
+              className="h-4 w-4 rounded border-input text-accent focus:ring-2 focus:ring-ring/30"
+            />
+            {texts.rememberMeText ?? "Remember this device for 30 days"}
+          </label>
+        )}
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Continue"}
+        </Button>
+      </form>
+      <div className="mt-4 text-sm">
+        <button
+          type="button"
+          onClick={handleResendCode}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.resendActionText ?? texts.resendText ?? "Resend code"}
+        </button>
       </div>
-    </div>
+    </AuthScreen>
   );
 };

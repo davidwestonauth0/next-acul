@@ -1,10 +1,8 @@
-// components/LoginView.tsx
 import React, { useRef, useState } from "react";
-import { ErrorMessage } from "../../../ErrorMessage";
-import { WelcomeSection } from "../../../WelcomeSection";
+import { AuthScreen, Button, Input } from "../../../ui";
 
 type OTPChallengeViewProps = {
-  otpChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  otpChallengeManager: any;
   onContinue: (code: string, rememberDevice: boolean) => void;
 };
 
@@ -14,102 +12,73 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
 }) => {
   const codeRef = useRef<HTMLInputElement>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (otpChallengeManager.screen.texts ?? {}) as Record<string, string>;
 
-  const handleTryAnotherMethod = async (): Promise<void> => {
-    setIsLoading(true);
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
     try {
-      await otpChallengeManager.tryAnotherMethod();
-    } catch (err) {
-      setIsLoading(false);
+      const code = codeRef.current?.value ?? "";
+      const rememberDevice = rememberDeviceRef.current?.checked ?? false;
+      await onContinue(code, rememberDevice);
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>
-  ): Promise<void> => {
-    e.preventDefault();
-    setIsLoading(true);
-    const code = codeRef.current?.value ?? "";
-    const rememberDevice = rememberDeviceRef.current?.checked ?? false;
-
+  const handleTryAnotherMethod = async () => {
+    setSubmitting(true);
     try {
-      await onContinue(code, rememberDevice);
-    } catch (err) {
+      await otpChallengeManager.tryAnotherMethod();
     } finally {
-      setIsLoading(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <WelcomeSection />
-
-      <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
-          <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
-            <p>Enter the OTP from your authenticator app</p>
-            <div className="mt-4 space-y-2"></div>
-            <ErrorMessage errors={otpChallengeManager.transaction.errors} />
-            <form onSubmit={handleSubmit}>
-              <div className="mb-4">
-                <label
-                  htmlFor="code"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  One time code
-                </label>
-                <input
-                  type="code"
-                  id="code"
-                  autoFocus
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="Enter the code"
-                  required
-                  ref={codeRef}
-                />
-              </div>
-              {otpChallengeManager.screen.data.showRememberDevice && (
-                <div className="mb-4">
-                  <label
-                    htmlFor="rememberDevice"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Remember this device for 30 days?
-                  </label>
-                  <input
-                    id="rememberDevice"
-                    name="rememberDevice"
-                    type="checkbox"
-                    ref={rememberDeviceRef}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                  />
-                </div>
-              )}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-              >
-                Continue
-              </button>
-            </form>
-            <div className="mt-4 space-y-2"></div>
-            <div style={{ textAlign: "center" }}>
-              <a
-                onClick={handleTryAnotherMethod}
-                style={isLoading ? { pointerEvents: "none" } : {}}
-                className="text-nextBlack hover:underline"
-                href="#"
-              >
-                Try another method
-              </a>
-            </div>
-            <div className="border-t border-gray-300 my-4" />
-          </div>
-        </div>
-      </div>
-    </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Reset password"}
+      title={texts.title ?? "Verify your identity"}
+      subtitle={texts.description ?? "Enter the code from your authenticator app."}
+      errors={otpChallengeManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        <Input
+          ref={codeRef}
+          name="code"
+          label={texts.placeholder ?? "One-time code"}
+          autoComplete="one-time-code"
+          inputMode="numeric"
+          autoFocus
+          required
+          disabled={submitting}
+        />
+        {otpChallengeManager.screen.data?.showRememberDevice && (
+          <label className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
+            <input
+              ref={rememberDeviceRef}
+              type="checkbox"
+              disabled={submitting}
+              className="h-4 w-4 rounded border-input text-accent focus:ring-2 focus:ring-ring/30"
+            />
+            {texts.rememberMeText ?? "Remember this device for 30 days"}
+          </label>
+        )}
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Continue"}
+        </Button>
+      </form>
+    </AuthScreen>
   );
 };

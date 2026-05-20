@@ -1,69 +1,54 @@
-import React from "react";
-import { ErrorMessage } from "../ErrorMessage";
-import { WelcomeSection } from "../WelcomeSection";
+import React, { useState } from "react";
+import { AuthScreen, Button } from "../ui";
 import PasskeyGuide from "./PasskeyGuide";
 
 type PasskeyEnrollmentViewProps = {
-  passkeyEnrollmentManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  passkeyEnrollmentManager: any;
 };
 
 export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
   passkeyEnrollmentManager,
 }) => {
-  const handleContinue = () => {
-    passkeyEnrollmentManager.continuePasskeyEnrollment();
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (passkeyEnrollmentManager.screen.texts ?? {}) as Record<string, string>;
+
+  const handleContinue = async () => {
+    setSubmitting(true);
+    try {
+      await passkeyEnrollmentManager.continuePasskeyEnrollment();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleAbort = () => {
-    passkeyEnrollmentManager.abortPasskeyEnrollment();
+  const handleAbort = async () => {
+    setSubmitting(true);
+    try {
+      await passkeyEnrollmentManager.abortPasskeyEnrollment();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div>
-      <div className="flex flex-col md:flex-row min-h-screen">
-        {/* Left Panel: 40% Width */}
-        <WelcomeSection
-        />
-
-        {/* Right Panel: 60% Width */}
-        <div className="w-full md:w-3/5 flex flex-col justify-center bg-white">
-
-          {/* Content Container */}
-          <div className="w-full max-w-[590px] px-8 md:px-0 md:pl-24">
-
-            {/* 1. Instruction Text */}
-            <p className="block font-bold mb-6 text-[0.95rem] text-[#484848]">
-              Create a Passkey to make it even easier to login next time
-            </p>
-
-                    <PasskeyGuide
-
-                    />
-
-            {passkeyEnrollmentManager.transaction.hasErrors && (
-                  <ErrorMessage
-                    errors={passkeyEnrollmentManager.transaction.errors}
-                  />
-                )}
-            <div className="mt-4 space-y-2"></div>
-
-              <button
-                            type="submit"
-                            onClick={handleContinue}
-                            className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-              >
-                Enrol Passkey
-              </button>
-              <div className="mt-4 space-y-2"></div>
-              <button
-                onClick={handleAbort}
-              >
-                Skip
-              </button>
-
-          </div>
-        </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Passkey enrollment"}
+      title={texts.title ?? "Add a passkey to sign in faster"}
+      subtitle={texts.description ?? "Create a passkey to make it even easier to log in next time."}
+      errors={passkeyEnrollmentManager.transaction.errors}
+      size="lg"
+    >
+      <div className="mb-8">
+        <PasskeyGuide />
       </div>
-    </div>
+      <Button onClick={handleContinue} loading={submitting}>
+        {texts.buttonText ?? "Enrol passkey"}
+      </Button>
+      <div className="mt-3">
+        <Button variant="ghost" onClick={handleAbort} disabled={submitting}>
+          {texts.skipButtonText ?? "Skip for now"}
+        </Button>
+      </div>
+    </AuthScreen>
   );
 };

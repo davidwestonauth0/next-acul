@@ -1,128 +1,97 @@
-// components/LoginView.tsx
 import React, { useState } from "react";
-import { ErrorMessage } from "../../../ErrorMessage";
-import { WelcomeSection } from "../../../WelcomeSection";
-import { type ContinueOptions } from '@auth0/auth0-acul-js/mfa-phone-challenge';
-
+import { type ContinueOptions } from "@auth0/auth0-acul-js/mfa-phone-challenge";
+import { AuthScreen, Button } from "../../../ui";
 
 type PhoneChallengeViewProps = {
-  phoneChallengeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  phoneChallengeManager: any;
 };
 
 export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   phoneChallengeManager,
 }) => {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<ContinueOptions["type"] | "other" | null>(null);
+  const texts = (phoneChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const phoneNumber = phoneChallengeManager.screen.data?.phoneNumber;
+  const enrolledPhoneNumbers = phoneChallengeManager.user?.enrolledPhoneNumbers ?? [];
 
-
-
-  /**
-   * Handles navigating to pick a different phone number
-   */
-  const handleContinue = async (type: ContinueOptions['type']) => {
-    setIsLoading(true);
+  const handleContinue = async (type: ContinueOptions["type"]) => {
+    setSubmitting(type);
     try {
       await phoneChallengeManager.continue({ type });
-    } catch (err) {
-      setIsLoading(false);
+    } finally {
+      setSubmitting(null);
     }
   };
 
-
-
-
-
-  /**
-   * Handles navigating to pick a different phone number
-   */
-  const handlePickPhone = async (): Promise<void> => {
-    setIsLoading(true);
+  const handlePickPhone = async () => {
+    setSubmitting("other");
     try {
       await phoneChallengeManager.pickPhone();
-    } catch (err) {
-      setIsLoading(false);
+    } finally {
+      setSubmitting(null);
     }
   };
 
-  /**
-   * Handles navigating to try another MFA method
-   */
-  const handleTryAnotherMethod = async (): Promise<void> => {
-    setIsLoading(true);
+  const handleTryAnotherMethod = async () => {
+    setSubmitting("other");
     try {
       await phoneChallengeManager.tryAnotherMethod();
-    } catch (err) {
-      setIsLoading(false);
+    } finally {
+      setSubmitting(null);
     }
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <WelcomeSection />
-
-      <div className="w-full md:w-1/2 flex flex-col p-8">
-        <div className="flex-grow flex items-center justify-center">
-          <div className="w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6">Verify your identity</h2>
-            <ErrorMessage errors={phoneChallengeManager.transaction.errors} />
-            <p>
-               You will receive a voice call or sms the number{" "}
-              <b>{phoneChallengeManager.screen.data.phoneNumber}</b>
-            </p>
-            <div className="mt-4 space-y-2"></div>
-            <p>Enter the OTP quoted on the voice call</p>
-            <div className="mt-4 space-y-2"></div>
-            {phoneChallengeManager.user.enrolledPhoneNumbers &&
-              phoneChallengeManager.user.enrolledPhoneNumbers.length > 1 && (
-                <div style={{ textAlign: "left" }}>
-                  <a
-                    onClick={handlePickPhone}
-                    style={isLoading ? {pointerEvents: 'none'}: {}}
-                    className="text-nextBlack hover:underline"
-                    href="#"
-                  >
-                    Use a different phone number
-                  </a>
-                </div>
-              )}
-            <div className="mt-4 space-y-2"></div>
-
-
-              <button
-                onClick={() => handleContinue('voice')}
-                disabled={isLoading}
-                className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-              >
-                Receive code via a Voice call
-              </button>
-              <div className="mt-4 space-y-2"></div>
-
-            <button
-              onClick={() => handleContinue('sms')}
-              disabled={isLoading}
-              className="w-full bg-nextBlack text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300"
-            >
-              Receive code via a Voice call
-            </button>
-            <div className="mt-4 space-y-2"></div>
-
-
-
-            <div className="mt-4 space-y-2"></div>
-            <div style={{ textAlign: "center" }}>
-              <a
-                onClick={handleTryAnotherMethod}
-                style={isLoading ? {pointerEvents: 'none'}: {}}
-                className="text-nextBlack hover:underline"
-                href="#"
-              >
-                Try another method
-              </a>
-            </div>
-            <div className="border-t border-gray-300 my-4" />
-          </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Reset password"}
+      title={texts.title ?? "Choose how to receive your code"}
+      subtitle={
+        <>
+          {texts.description ?? "We'll send a code to"}{" "}
+          {phoneNumber && <strong className="text-foreground">{phoneNumber}</strong>}
+        </>
+      }
+      errors={phoneChallengeManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting !== null}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      {enrolledPhoneNumbers.length > 1 && (
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={handlePickPhone}
+            disabled={submitting !== null}
+            className="acul-link text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.editText ?? "Use a different phone number"}
+          </button>
         </div>
+      )}
+      <div className="space-y-3">
+        <Button
+          onClick={() => handleContinue("voice")}
+          loading={submitting === "voice"}
+          disabled={submitting !== null && submitting !== "voice"}
+        >
+          {texts.voiceButtonText ?? "Receive a voice call"}
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() => handleContinue("sms")}
+          loading={submitting === "sms"}
+          disabled={submitting !== null && submitting !== "sms"}
+        >
+          {texts.smsButtonText ?? "Receive a text message"}
+        </Button>
       </div>
-    </div>
+    </AuthScreen>
   );
 };

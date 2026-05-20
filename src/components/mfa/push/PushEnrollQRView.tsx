@@ -1,111 +1,65 @@
-// components/LoginView.tsx
-import React, { useEffect, useRef, useCallback } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import React, { useEffect, useRef, useCallback, useState } from "react";
+import { AuthScreen } from "../../ui";
 
 type PushEnrollQRViewProps = {
-  pushEnrollQRManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  pushEnrollQRManager: any;
 };
 
 export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
   pushEnrollQRManager,
 }) => {
+  const pollInterval = useRef<number>(0);
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (pushEnrollQRManager.screen.texts ?? {}) as Record<string, string>;
+  const qrCode = pushEnrollQRManager.screen.data?.qrCode;
 
-  const pollInterval: React.MutableRefObject<number> = useRef(0);
-
-  const startPolling = useCallback(async () => {
-        let continueForm: HTMLFormElement = document.getElementById('continueForm') as HTMLFormElement;
-        console.log(continueForm)
-        continueForm.submit();
-  }, [pushEnrollQRManager]);
+  const startPolling = useCallback(() => {
+    const continueForm = document.getElementById("continueForm") as HTMLFormElement | null;
+    continueForm?.submit();
+  }, []);
 
   useEffect(() => {
     clearInterval(pollInterval.current);
-    pollInterval.current = setInterval(startPolling, 5000);
-
-    return () => {
-      clearInterval(pollInterval.current);
-    };
+    pollInterval.current = window.setInterval(startPolling, 5000);
+    return () => clearInterval(pollInterval.current);
   }, [startPolling]);
 
   const handleTryAnotherMethod = async () => {
-    await pushEnrollQRManager.pickAuthenticator();
+    setSubmitting(true);
+    try {
+      await pushEnrollQRManager.pickAuthenticator();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://zero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {pushEnrollQRManager.screen.texts.title}
-              </h2>
-              <p>{pushEnrollQRManager.screen.texts.description}</p>
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessage errors={pushEnrollQRManager.transaction.errors} />
-              <div className="mb-4">
-                <label
-                  htmlFor="qr"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Scan the QR Code
-                </label>
-                {pushEnrollQRManager.screen.data.qrCode ? (
-                  <div className="">
-                    <img
-                      src={pushEnrollQRManager.screen.data.qrCode}
-                      alt="QR Code"
-                      className="mx-auto"
-                    />
-                  </div>
-                ) : (
-                  <p>Loading QR Code...</p>
-                )}
-              </div>
-
-              <form method="POST" action="#continueForm" id="continueForm">
-                  <input type="hidden" name="state" value={pushEnrollQRManager.transaction.state} />
-              </form>
-
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {pushEnrollQRManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Push notifications"}
+      title={texts.title ?? "Scan to connect your app"}
+      subtitle={texts.description ?? "Open the authenticator app on your phone and scan the QR code."}
+      errors={pushEnrollQRManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <div className="acul-card flex flex-col items-center justify-center mb-4">
+        {qrCode ? (
+          <img src={qrCode} alt="QR code" className="w-48 h-48" />
+        ) : (
+          <p className="text-sm text-muted-foreground">Loading QR code…</p>
+        )}
       </div>
-    </div>
+      <form method="POST" action="#continueForm" id="continueForm">
+        <input type="hidden" name="state" value={pushEnrollQRManager.transaction.state} />
+      </form>
+    </AuthScreen>
   );
 };

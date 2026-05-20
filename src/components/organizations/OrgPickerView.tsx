@@ -1,32 +1,26 @@
-// components/LoginView.tsx
-import React from 'react';
-import { WelcomeSection } from '../WelcomeSection';
+import React from "react";
+import { AuthScreen } from "../ui";
 
 type OrgPickerViewProps = {
-  orgPickerManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  orgPickerManager: any;
   onContinue: (organization: string) => void;
 };
 
 export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
   orgPickerManager,
-  onContinue
+  onContinue,
 }) => {
-
-  onContinue(orgPickerManager.user.organizations[0].organizationId ?? '')
+  const firstOrgId = orgPickerManager.user?.organizations?.[0]?.organizationId ?? "";
+  onContinue(firstOrgId);
 
   return (
-  <div className="flex min-h-screen bg-gray-100">
-    <WelcomeSection />
-    
-    <div className="w-full md:w-1/2 flex flex-col p-8">
-      <div className="flex-grow flex items-center justify-center">
-        <div className="w-full max-w-md">
-
-        </div>
+    <AuthScreen
+      title="Selecting your organization"
+      subtitle="One moment while we redirect you."
+    >
+      <div className="flex items-center justify-center py-6">
+        <span className="inline-block w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin text-muted-foreground" />
       </div>
-    </div>
-  </div>
-
-
-);
+    </AuthScreen>
+  );
 };

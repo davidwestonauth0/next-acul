@@ -1,81 +1,54 @@
-// components/LoginView.tsx
-import React from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import React, { useState } from "react";
+import { AuthScreen, Button } from "../../ui";
 
 type PushWelcomeViewProps = {
-  pushWelcomeManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  pushWelcomeManager: any;
 };
 
 export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
   pushWelcomeManager,
 }) => {
-  const handleTryAnotherMethod = async () => {
-    await pushWelcomeManager.pickAuthenticator();
-  };
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (pushWelcomeManager.screen.texts ?? {}) as Record<string, string>;
 
   const handleContinue = async () => {
-    await pushWelcomeManager.enroll();
+    setSubmitting(true);
+    try {
+      await pushWelcomeManager.enroll();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleTryAnotherMethod = async () => {
+    setSubmitting(true);
+    try {
+      await pushWelcomeManager.pickAuthenticator();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://zero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {pushWelcomeManager.screen.texts.title}
-              </h2>
-              <p>{pushWelcomeManager.screen.texts.description}</p>
-              <ErrorMessage errors={pushWelcomeManager.transaction.errors} />
-              <div className="mt-4 space-y-2"></div>
-              <button
-                type="submit"
-                className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                onClick={() => handleContinue()}
-              >
-                Continue
-              </button>
-
-              <div className="mt-4 space-y-2"></div>
-              <div style={{ textAlign: "center" }}>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  className="text-nextBlack hover:underline"
-                  href="#"
-                >
-                  Try another method
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Push notifications"}
+      title={texts.title ?? "Set up push notifications"}
+      subtitle={texts.description ?? "Approve sign-ins from your phone instead of typing a code."}
+      errors={pushWelcomeManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <Button onClick={handleContinue} loading={submitting}>
+        {texts.buttonText ?? "Continue"}
+      </Button>
+    </AuthScreen>
   );
 };

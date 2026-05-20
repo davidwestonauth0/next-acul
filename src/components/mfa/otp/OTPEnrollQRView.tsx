@@ -1,139 +1,96 @@
-// components/LoginView.tsx
-import React, { useRef } from "react";
-import { ErrorMessage } from "../../ErrorMessage";
-import { WelcomeSection } from "../../WelcomeSection";
-import TopBanner from "../../TopBanner";
+import React, { useRef, useState } from "react";
+import { AuthScreen, Button, Input } from "../../ui";
 
 type OTPEnrollQRViewProps = {
-  otpEnrollQRManager: any; // Replace 'any' with proper type from your auth0-acul-js library
+  otpEnrollQRManager: any;
 };
 
 export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
   otpEnrollQRManager,
 }) => {
   const codeRef = useRef<HTMLInputElement>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const texts = (otpEnrollQRManager.screen.texts ?? {}) as Record<string, string>;
+  const qrCode = otpEnrollQRManager.screen.data?.qr_code;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const code = codeRef.current?.value ?? "";
-    otpEnrollQRManager.continue({ code });
+    setSubmitting(true);
+    try {
+      const code = codeRef.current?.value ?? "";
+      await otpEnrollQRManager.continue({ code });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleToggleView = async () => {
+    setSubmitting(true);
     try {
       await otpEnrollQRManager.toggleView();
-    } catch (error) {
-      console.error("Failed to toggle view:", error);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const handleTryAnotherMethod = async () => {
-    await otpEnrollQRManager.tryAnotherMethod();
+    setSubmitting(true);
+    try {
+      await otpEnrollQRManager.tryAnotherMethod();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div>
-      <TopBanner />
-      <div className="flex min-h-screen bg-white-100">
-        <WelcomeSection />
-
-        <div className="w-full md:w-1/2 flex flex-col p-8">
-          <div className="flex-grow flex justify-center">
-            <div className="w-full max-w-md">
-              <div className="flex items-center">
-                <a
-                  href="https://zero.westondemos.co.uk/"
-                  className="text-black mr-4"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <h2 className="text-1xl text-center font-bold mb-6">
-                {otpEnrollQRManager.screen.texts.title}
-              </h2>
-              <p>{otpEnrollQRManager.screen.texts.description}</p>
-              <div className="mt-4 space-y-2"></div>
-              <ErrorMessage errors={otpEnrollQRManager.transaction.errors} />
-              <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                  <label
-                    htmlFor="qr"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Scan the QR Code
-                  </label>
-                  {otpEnrollQRManager.screen.data.qr_code ? (
-                    <div className="">
-                      <img
-                        src={otpEnrollQRManager.screen.data.qr_code}
-                        alt="QR Code"
-                        className="mx-auto"
-                      />
-                    </div>
-                  ) : (
-                    <p>Loading QR Code...</p>
-                  )}
-
-                  <div className="border-t border-gray-300 my-4" />
-                  <div style={{ textAlign: "center" }}>
-                    <a
-                      onClick={handleToggleView}
-                      className="text-nextBlack hover:underline"
-                      href="#"
-                    >
-                      Trouble Scanning
-                    </a>
-                  </div>
-                </div>
-                <div className="mb-4">
-                  <label
-                    htmlFor="code"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    {otpEnrollQRManager.screen.texts.placeholder}
-                  </label>
-                  <input
-                    type="code"
-                    id="code"
-                    autoFocus
-                    className="w-full px-3 py-2 border border-black-300 rounded-md focus:outline-none"
-                    required
-                    ref={codeRef}
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-nextBlack uppercase text-white py-2 px-4 rounded-md transition duration-300"
-                >
-                  {otpEnrollQRManager.screen.texts.buttonText}
-                </button>
-              </form>
-              <div className="mt-4 space-y-2"></div>
-              <div>
-                <a
-                  onClick={handleTryAnotherMethod}
-                  className="text-nextBlack text-sm font-bold text-left hover:underline"
-                  href="#"
-                >
-                  {otpEnrollQRManager.screen.texts.pickAuthenticatorText}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+    <AuthScreen
+      eyebrow={texts.logoAltText ?? "Authenticator setup"}
+      title={texts.title ?? "Scan the QR code"}
+      subtitle={texts.description ?? "Open your authenticator app and scan the code below."}
+      errors={otpEnrollQRManager.transaction.errors}
+      footer={
+        <button
+          type="button"
+          onClick={handleTryAnotherMethod}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.pickAuthenticatorText ?? "Try another method"}
+        </button>
+      }
+    >
+      <div className="acul-card mb-6 flex flex-col items-center justify-center">
+        {qrCode ? (
+          <img src={qrCode} alt="QR code" className="w-48 h-48" />
+        ) : (
+          <p className="text-sm text-muted-foreground">Loading QR code…</p>
+        )}
       </div>
-    </div>
+      <div className="text-center mb-6">
+        <button
+          type="button"
+          onClick={handleToggleView}
+          disabled={submitting}
+          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {texts.troubleScanningText ?? "Trouble scanning?"}
+        </button>
+      </div>
+      <form onSubmit={handleSubmit} noValidate>
+        <Input
+          ref={codeRef}
+          name="code"
+          label={texts.placeholder ?? "Verification code"}
+          autoComplete="one-time-code"
+          inputMode="numeric"
+          autoFocus
+          required
+          disabled={submitting}
+        />
+        <Button type="submit" loading={submitting}>
+          {texts.buttonText ?? "Continue"}
+        </Button>
+      </form>
+    </AuthScreen>
   );
 };
