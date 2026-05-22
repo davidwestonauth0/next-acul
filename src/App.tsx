@@ -1,5 +1,6 @@
 import React, { useEffect, Suspense } from "react";
 import { getCurrentScreen } from "@auth0/auth0-acul-js";
+import { BrandProvider } from "./branding/BrandProvider";
 import "./index.css";
 
 const lazyDefault = <T,>(loader: () => Promise<{ default: React.ComponentType<T> }>) =>
@@ -131,9 +132,11 @@ const App: React.FC = () => {
   const Screen = (screens as Record<string, React.LazyExoticComponent<React.ComponentType>>)[screen] ?? screens["login-id"];
 
   return (
-    <Suspense fallback={<Fallback />}>
-      <Screen />
-    </Suspense>
+    <BrandProvider>
+      <Suspense fallback={<Fallback />}>
+        <Screen />
+      </Suspense>
+    </BrandProvider>
   );
 };
 

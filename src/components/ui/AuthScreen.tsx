@@ -1,6 +1,7 @@
 import React from "react";
 import { BrandPanel } from "./BrandPanel";
 import { ErrorList } from "./ErrorList";
+import { useBrand } from "../../branding/BrandProvider";
 
 type AuthScreenProps = {
   title: string;
@@ -28,13 +29,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   children,
   hideBrand,
   size = "md",
-}) => (
+}) => {
+  const brand = useBrand();
+  return (
   <div className="min-h-screen bg-background text-foreground flex">
     {!hideBrand && <BrandPanel />}
     <main className="flex-1 flex flex-col">
       <header className="lg:hidden px-6 pt-8 pb-4 flex items-center justify-between border-b border-border/60">
-        <span className="font-serif text-2xl tracking-[0.3em] uppercase font-medium">
-          Maison
+        <span
+          className="font-serif text-2xl uppercase font-medium"
+          style={{ letterSpacing: brand.mobileHeaderTracking }}
+        >
+          {brand.wordmark}
         </span>
       </header>
       <div className="flex-1 flex items-center justify-center px-6 py-10 lg:py-14">
@@ -63,4 +69,5 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       </div>
     </main>
   </div>
-);
+  );
+};
