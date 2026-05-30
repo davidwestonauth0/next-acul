@@ -6,7 +6,11 @@ const Consent: React.FC = () => {
   const [manager] = useState(() => new ConsentInstance());
   const [submitting, setSubmitting] = useState<"accept" | "deny" | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const scopes = manager.screen.scopes ?? [];
+  const pickText = (...vals: Array<string | undefined | null>): string | undefined =>
+    vals.find((v): v is string => !!v && v.trim().length > 0);
+  const scopes = (manager.screen.scopes ?? [])
+    .map((s) => ({ ...s, label: pickText(s.description, s.value) }))
+    .filter((s) => !!s.label);
   const hideScopes = manager.screen.hideScopes;
   const clientName = (manager.client as { name?: string }).name ?? "this application";
 
@@ -30,12 +34,10 @@ const Consent: React.FC = () => {
     >
       {!hideScopes && scopes.length > 0 && (
         <ul className="rounded border border-border bg-card mb-6 divide-y divide-border">
-          {scopes.map((scope) => (
-            <li key={scope.value} className="px-4 py-3 text-sm">
-              <div className="font-medium text-foreground">
-                {scope.description ?? scope.value}
-              </div>
-              {scope.description && scope.value !== scope.description && (
+          {scopes.map((scope, i) => (
+            <li key={scope.value || i} className="px-4 py-3 text-sm">
+              <div className="font-medium text-foreground">{scope.label}</div>
+              {scope.value && scope.value !== scope.label && (
                 <div className="text-xs text-muted-foreground mt-1 font-mono">
                   {scope.value}
                 </div>

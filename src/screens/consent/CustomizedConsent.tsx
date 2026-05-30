@@ -7,9 +7,11 @@ const CustomizedConsent: React.FC = () => {
   const [manager] = useState(() => new CustomizedConsentInstance());
   const [submitting, setSubmitting] = useState<"accept" | "deny" | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const scopes = (manager.screen.scopes ?? []).filter(
-    (s) => (s.description?.trim() || s.value?.trim()),
-  );
+  const pickText = (...vals: Array<string | undefined | null>): string | undefined =>
+    vals.find((v): v is string => !!v && v.trim().length > 0);
+  const scopes = (manager.screen.scopes ?? [])
+    .map((s) => ({ ...s, label: pickText(s.description, s.value) }))
+    .filter((s) => !!s.label);
   const details = (manager.screen.authorizationDetails ?? []).filter(
     (d) => d && Object.keys(d).length > 0,
   );
@@ -37,9 +39,9 @@ const CustomizedConsent: React.FC = () => {
         <>
           <p className="acul-label">{texts.scopesText ?? "Permissions"}</p>
           <ul className="rounded border border-border bg-card mb-5 divide-y divide-border">
-            {scopes.map((scope) => (
-              <li key={scope.value} className="px-4 py-3 text-sm">
-                {scope.description ?? scope.value}
+            {scopes.map((scope, i) => (
+              <li key={scope.value || i} className="px-4 py-3 text-sm">
+                {scope.label}
               </li>
             ))}
           </ul>
