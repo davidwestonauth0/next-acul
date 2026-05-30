@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import CustomizedConsentInstance from "@auth0/auth0-acul-js/customized-consent";
 import { AuthScreen, Button } from "../../components/ui";
+import { AuthorizationDetailCard } from "./AuthorizationDetail";
 
 const CustomizedConsent: React.FC = () => {
   const [manager] = useState(() => new CustomizedConsentInstance());
@@ -43,15 +44,14 @@ const CustomizedConsent: React.FC = () => {
       {details.length > 0 && (
         <>
           <p className="acul-label">{texts.authorizationDetailsText ?? "Authorisation details"}</p>
-          <ul className="rounded border border-border bg-card mb-5 divide-y divide-border">
+          <div className="mb-2">
             {details.map((detail, i) => (
-              <li key={i} className="px-4 py-3 text-sm">
-                <pre className="font-mono text-xs text-muted-foreground whitespace-pre-wrap break-words">
-                  {JSON.stringify(detail, null, 2)}
-                </pre>
-              </li>
+              <AuthorizationDetailCard
+                key={i}
+                detail={detail as unknown as Record<string, unknown>}
+              />
             ))}
-          </ul>
+          </div>
         </>
       )}
       <div className="space-y-2.5">
