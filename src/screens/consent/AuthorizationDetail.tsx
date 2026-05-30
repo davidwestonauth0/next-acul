@@ -79,12 +79,14 @@ const PurchaseSummary: React.FC<{ detail: PurchaseDetail }> = ({ detail }) => {
   const breakdown = detail.breakdown ?? {};
   const currency = amount.currency ?? breakdown.currency;
   const items = detail.items ?? [];
-  const breakdownRows: Array<[string, string | number | undefined]> = [
-    ["Subtotal", breakdown.subtotal],
-    ["Shipping", breakdown.shipping],
-    ["Tax", breakdown.tax],
-    ["Discount", breakdown.discount],
-  ].filter(([, v]) => v !== undefined && v !== "");
+  const breakdownRows = (
+    [
+      ["Subtotal", breakdown.subtotal],
+      ["Shipping", breakdown.shipping],
+      ["Tax", breakdown.tax],
+      ["Discount", breakdown.discount],
+    ] as Array<[string, string | number | undefined]>
+  ).filter(([, v]) => v !== undefined && v !== "");
 
   return (
     <div className="rounded border border-border bg-card mb-5 overflow-hidden">
