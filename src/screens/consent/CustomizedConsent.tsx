@@ -7,8 +7,12 @@ const CustomizedConsent: React.FC = () => {
   const [manager] = useState(() => new CustomizedConsentInstance());
   const [submitting, setSubmitting] = useState<"accept" | "deny" | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const scopes = manager.screen.scopes ?? [];
-  const details = manager.screen.authorizationDetails ?? [];
+  const scopes = (manager.screen.scopes ?? []).filter(
+    (s) => (s.description?.trim() || s.value?.trim()),
+  );
+  const details = (manager.screen.authorizationDetails ?? []).filter(
+    (d) => d && Object.keys(d).length > 0,
+  );
   const clientName = (manager.client as { name?: string }).name ?? "this application";
 
   const submit = async (action: "accept" | "deny") => {
