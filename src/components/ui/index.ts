@@ -4,6 +4,7 @@ export { Input } from "./Input";
 export { Checkbox } from "./Checkbox";
 export { Divider } from "./Divider";
 export { ErrorList } from "./ErrorList";
+export { PasswordRequirements } from "./PasswordRequirements";
 export { BrandPanel } from "./BrandPanel";
 export { SocialButtons } from "./SocialButtons";
 export { CodeForm } from "./CodeForm";

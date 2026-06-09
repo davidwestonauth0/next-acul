@@ -1,17 +1,20 @@
 import React, { useRef, useState } from "react";
 import ResetPasswordInstance from "@auth0/auth0-acul-js/reset-password";
-import { AuthScreen, Button, Input } from "../../../components/ui";
+import { AuthScreen, Button, Input, PasswordRequirements } from "../../../components/ui";
 
 const ResetPassword: React.FC = () => {
   const [manager] = useState(() => new ResetPasswordInstance());
   const [submitting, setSubmitting] = useState(false);
   const [mismatch, setMismatch] = useState<string | null>(null);
+  const [password, setPassword] = useState("");
+  const [pwTouched, setPwTouched] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const username = manager.screen.data?.username ?? "";
   const policy = manager.transaction.passwordPolicy;
+  const passwordRules = manager.validatePassword(password).results;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,8 +51,12 @@ const ResetPassword: React.FC = () => {
           required
           minLength={policy?.minLength}
           disabled={submitting}
-          hint={policy?.minLength ? `Minimum ${policy.minLength} characters` : undefined}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          onFocus={() => setPwTouched(true)}
+          containerClassName={passwordRules.length ? "mb-3" : undefined}
         />
+        <PasswordRequirements rules={passwordRules} show={pwTouched || password.length > 0} />
         <Input
           ref={confirmRef}
           name="confirm-password"

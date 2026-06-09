@@ -1,10 +1,12 @@
 import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
-import { AuthScreen, Button, Input } from "../../components/ui";
+import { AuthScreen, Button, Input, PasswordRequirements } from "../../components/ui";
 
 const SignupPassword: React.FC = () => {
   const [manager] = useState(() => new SignupPasswordInstance());
   const [submitting, setSubmitting] = useState(false);
+  const [password, setPassword] = useState("");
+  const [pwTouched, setPwTouched] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
 
@@ -12,6 +14,7 @@ const SignupPassword: React.FC = () => {
   const data = manager.screen.data ?? {};
   const identifier = data.email ?? data.username ?? data.phoneNumber ?? "";
   const policy = manager.transaction.passwordPolicy;
+  const passwordRules = manager.validatePassword(password).results;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -59,8 +62,12 @@ const SignupPassword: React.FC = () => {
           required
           minLength={policy?.minLength}
           disabled={submitting}
-          hint={policy?.minLength ? `Minimum ${policy.minLength} characters` : undefined}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          onFocus={() => setPwTouched(true)}
+          containerClassName={passwordRules.length ? "mb-3" : undefined}
         />
+        <PasswordRequirements rules={passwordRules} show={pwTouched || password.length > 0} />
         {manager.screen.isCaptchaAvailable && (
           <Input
             ref={captchaRef}
