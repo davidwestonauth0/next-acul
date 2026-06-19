@@ -4,7 +4,7 @@ import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
 
 const SignupId: React.FC = () => {
   const [manager] = useState(() => new SignupIdInstance());
-  const ulp = "ulp-test";
+  const ulp = "ulp-test=test";
   const [submitting, setSubmitting] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
