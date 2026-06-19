@@ -4,7 +4,6 @@ import { AuthScreen, Button, Input } from "../../components/ui";
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
-  const ulp = "ulp-test=test";
   const [submitting, setSubmitting] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
@@ -18,7 +17,7 @@ const LoginPassword: React.FC = () => {
     try {
       const password = passwordRef.current?.value ?? "";
       const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
-      await manager.login({ username, password, captcha, ulp });
+      await manager.login({ username, password, captcha, "ulp-test": "test" });
     } finally {
       setSubmitting(false);
     }
