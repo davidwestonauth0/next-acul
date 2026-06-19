@@ -23,7 +23,6 @@ const SignupId: React.FC = () => {
     setSubmitting(true);
     try {
       const payload: Record<string, string> = {};
-      payload.ulp-test = 'test';
       if (showEmail && emailRef.current?.value) payload.email = emailRef.current.value;
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (showPhone && phoneRef.current?.value) payload.phone = phoneRef.current.value;
