@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
 
 const SignupId: React.FC = () => {
   const [manager] = useState(() => new SignupIdInstance());
+  const ulp = "ulp-test";
   const [submitting, setSubmitting] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
@@ -27,7 +28,7 @@ const SignupId: React.FC = () => {
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (showPhone && phoneRef.current?.value) payload.phone = phoneRef.current.value;
       if (manager.screen.isCaptchaAvailable) payload.captcha = captchaRef.current?.value ?? "";
-      await manager.signup(payload);
+      await manager.signup({ ...payload, ulp });
     } finally {
       setSubmitting(false);
     }

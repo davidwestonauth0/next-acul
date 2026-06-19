@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input, PasswordRequirements } from "../../component
 
 const SignupPassword: React.FC = () => {
   const [manager] = useState(() => new SignupPasswordInstance());
+  const ulp = "ulp-test";
   const [submitting, setSubmitting] = useState(false);
   const [password, setPassword] = useState("");
   const [pwTouched, setPwTouched] = useState(false);
@@ -28,6 +29,7 @@ const SignupPassword: React.FC = () => {
         phoneNumber: data.phoneNumber,
         password,
         captcha,
+        ulp,
       });
     } finally {
       setSubmitting(false);
