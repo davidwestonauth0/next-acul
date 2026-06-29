@@ -1,0 +1,78 @@
+{
+  "displayName": "Maison",
+  "borders": {
+    "button_border_radius": 6,
+    "button_border_weight": 1,
+    "buttons_style": "rounded",
+    "input_border_radius": 6,
+    "input_border_weight": 1,
+    "inputs_style": "rounded",
+    "show_widget_shadow": true,
+    "widget_border_weight": 1,
+    "widget_corner_radius": 6
+  },
+  "colors": {
+    "base_focus_color": "#AC543F",
+    "base_hover_color": "#0F0A09",
+    "body_text": "#0F0A09",
+    "button_text": "#F9F8F7",
+    "captcha_widget_theme": "auto",
+    "error": "#82181A",
+    "header": "#0F0A09",
+    "icons": "#6E5F5D",
+    "input_background": "#FFFFFF",
+    "input_border": "#EAE3DE",
+    "input_filled_text": "#0F0A09",
+    "input_labels_placeholders": "#6E5F5D",
+    "links": "#AC543F",
+    "links_focused_components": "#AC543F",
+    "primary_button": "#2B1E1C",
+    "primary_button_label": "#F9F8F7",
+    "secondary_button_border": "#E3DDD8",
+    "secondary_button_label": "#0F0A09",
+    "success": "#2B6C4F",
+    "widget_background": "#FFFFFF",
+    "widget_border": "#E3DDD8"
+  },
+  "fonts": {
+    "body_text": {
+      "bold": false,
+      "size": 87.5
+    },
+    "buttons_text": {
+      "bold": false,
+      "size": 87.5
+    },
+    "font_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist:wght@300;400;500;600;700&display=swap",
+    "input_labels": {
+      "bold": false,
+      "size": 75
+    },
+    "links": {
+      "bold": false,
+      "size": 87.5
+    },
+    "links_style": "normal",
+    "reference_text_size": 16,
+    "subtitle": {
+      "bold": false,
+      "size": 87.5
+    },
+    "title": {
+      "bold": false,
+      "size": 150
+    }
+  },
+  "page_background": {
+    "background_color": "#FDFBFA",
+    "background_image_url": "",
+    "page_layout": "center"
+  },
+  "widget": {
+    "header_text_alignment": "left",
+    "logo_height": 52,
+    "logo_position": "center",
+    "logo_url": "",
+    "social_buttons_layout": "bottom"
+  }
+}

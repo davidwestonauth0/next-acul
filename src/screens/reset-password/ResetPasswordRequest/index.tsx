@@ -9,6 +9,7 @@ const ResetPasswordRequest: React.FC = () => {
   const captchaRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const prefill = manager.screen.data?.email ?? manager.screen.data?.username ?? manager.screen.data?.phone ?? "";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,6 +42,7 @@ const ResetPasswordRequest: React.FC = () => {
           type="email"
           label={texts.usernameOrEmailPlaceholder ?? texts.emailPlaceholder ?? "Email"}
           autoComplete="email"
+          defaultValue={prefill}
           autoFocus
           required
           disabled={submitting}
