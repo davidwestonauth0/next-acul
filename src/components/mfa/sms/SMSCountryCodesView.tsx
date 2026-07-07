@@ -36,6 +36,7 @@ const SMSCountryCodesView: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Country code"}
       title={texts.title ?? "Choose your country"}
       subtitle={texts.description ?? "Search for and select your country code."}

@@ -27,6 +27,7 @@ export const OrgSelectView: React.FC<OrgSelectViewProps> = ({
 
   return (
     <AuthScreen
+      manager={orgSelectManager}
       eyebrow={texts.logoAltText ?? "Organization"}
       title={texts.title ?? "Choose your organization"}
       subtitle={texts.description ?? "Enter the name of the organization you want to sign in to."}

@@ -11,6 +11,7 @@ export const EnrollResultView: React.FC<EnrollResultViewProps> = ({
   const texts = (enrollResultManager.screen.texts ?? {}) as Record<string, string>;
   return (
     <AuthScreen
+      manager={enrollResultManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Enrollment complete"}
       subtitle={texts.description}

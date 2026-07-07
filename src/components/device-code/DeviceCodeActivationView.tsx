@@ -25,6 +25,7 @@ export const DeviceCodeActivationView: React.FC<DeviceCodeActivationViewProps> =
 
   return (
     <AuthScreen
+      manager={deviceCodeActivationManager}
       eyebrow={texts.logoAltText ?? "Device activation"}
       title={texts.title ?? "Activate your device"}
       subtitle={texts.description ?? "Enter the code shown on your device to continue."}

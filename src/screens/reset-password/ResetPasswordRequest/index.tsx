@@ -25,6 +25,7 @@ const ResetPasswordRequest: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Account recovery"}
       title={texts.title ?? "Reset your password"}
       subtitle={texts.description ?? "Enter the email associated with your account and we'll send a link to reset your password."}

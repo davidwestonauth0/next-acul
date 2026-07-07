@@ -19,6 +19,7 @@ const PhoneIdentifierEnrollment: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Verify your number"}
       title={texts.title ?? "How would you like to receive your code?"}
       subtitle={

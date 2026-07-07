@@ -42,6 +42,7 @@ export const VoiceEnrollView: React.FC<VoiceEnrollViewProps> = ({
 
   return (
     <AuthScreen
+      manager={voiceEnrollManager}
       eyebrow={texts.logoAltText ?? "Voice enrollment"}
       title={texts.title ?? "Enroll your phone for voice"}
       subtitle={texts.description}

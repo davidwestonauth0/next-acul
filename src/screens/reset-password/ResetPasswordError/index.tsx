@@ -9,6 +9,7 @@ const ResetPasswordErrorScreen: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Something went wrong"}
       title={texts.title ?? "We couldn't reset your password"}
       subtitle={texts.description ?? "Please try requesting a new password reset link."}

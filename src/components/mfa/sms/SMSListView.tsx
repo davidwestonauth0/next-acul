@@ -30,6 +30,7 @@ export const SMSListView: React.FC<SMSListViewProps> = ({ smsListManager }) => {
 
   return (
     <AuthScreen
+      manager={smsListManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Choose a phone number"}
       subtitle={texts.description}

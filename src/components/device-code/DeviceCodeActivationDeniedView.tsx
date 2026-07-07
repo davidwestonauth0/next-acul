@@ -12,6 +12,7 @@ export const DeviceCodeActivationDeniedView: React.FC<DeviceCodeActivationDenied
 
   return (
     <AuthScreen
+      manager={deviceCodeActivationDeniedManager}
       eyebrow={texts.logoAltText ?? "Device activation"}
       title={texts.title ?? "Activation denied"}
       subtitle={texts.description ?? "We couldn't activate your device. Please try again from the device."}

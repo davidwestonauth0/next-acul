@@ -18,6 +18,7 @@ const WebAuthnNotAvailable: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Authentication unavailable"}
       title={texts.title ?? "Security keys unavailable"}
       subtitle={

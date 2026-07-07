@@ -34,6 +34,7 @@ export const WebAuthnPlatformChallengeView: React.FC<WebAuthnPlatformChallengeVi
 
   return (
     <AuthScreen
+      manager={webauthnPlatformChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Verify with this device"}
       subtitle={

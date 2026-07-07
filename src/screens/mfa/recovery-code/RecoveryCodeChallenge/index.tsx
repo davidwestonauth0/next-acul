@@ -20,6 +20,7 @@ const RecoveryCodeChallenge: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Recovery"}
       title={texts.title ?? "Enter your recovery code"}
       subtitle={texts.description ?? "Use one of your saved recovery codes to continue."}

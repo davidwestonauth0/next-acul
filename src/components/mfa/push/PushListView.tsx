@@ -32,6 +32,7 @@ export const PushListView: React.FC<PushListViewProps> = ({
 
   return (
     <AuthScreen
+      manager={pushListManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Choose a device"}
       subtitle={texts.description}

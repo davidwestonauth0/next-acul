@@ -9,6 +9,7 @@ const VerifyEmail: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Verify your email"}
       title={texts.title ?? "Check your email"}
       subtitle={
@@ -41,6 +42,14 @@ const VerifyEmail: React.FC = () => {
         }
         resendText={texts.resendText ?? "Resend code"}
         resendDisabled={data.resendLimitReached === true}
+        helperLink={
+          data.showSwitchToPasswordButton
+            ? {
+                label: texts.switchToPasswordButtonText ?? "Use your password instead",
+                onClick: () => manager.switchToPassword(),
+              }
+            : undefined
+        }
       />
     </AuthScreen>
   );

@@ -42,6 +42,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={phoneChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Choose how to receive your code"}
       subtitle={texts.description}

@@ -31,6 +31,7 @@ export const PushWelcomeView: React.FC<PushWelcomeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={pushWelcomeManager}
       eyebrow={texts.logoAltText ?? "Push notifications"}
       title={texts.title ?? "Set up push notifications"}
       subtitle={texts.description ?? "Approve sign-ins from your phone instead of typing a code."}

@@ -32,6 +32,7 @@ export const PasskeyEnrollmentView: React.FC<PasskeyEnrollmentViewProps> = ({
 
   return (
     <AuthScreen
+      manager={passkeyEnrollmentManager}
       eyebrow={texts.logoAltText ?? "Passkey enrollment"}
       title={texts.title ?? "Add a passkey to sign in faster"}
       subtitle={texts.description ?? "Create a passkey to make it even easier to log in next time."}

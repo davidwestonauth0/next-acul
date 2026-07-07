@@ -35,6 +35,7 @@ export const PushEnrollQRView: React.FC<PushEnrollQRViewProps> = ({
 
   return (
     <AuthScreen
+      manager={pushEnrollQRManager}
       eyebrow={texts.logoAltText ?? "Push notifications"}
       title={texts.title ?? "Scan to connect your app"}
       subtitle={texts.description ?? "Open the authenticator app on your phone and scan the QR code."}

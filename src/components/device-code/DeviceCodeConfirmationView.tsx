@@ -32,6 +32,7 @@ export const DeviceCodeConfirmationView: React.FC<DeviceCodeConfirmationViewProp
 
   return (
     <AuthScreen
+      manager={deviceCodeConfirmationManager}
       eyebrow={texts.logoAltText ?? "Device activation"}
       title={texts.title ?? "Confirm the code"}
       subtitle={texts.description ?? "Confirm this is the code shown on your device."}

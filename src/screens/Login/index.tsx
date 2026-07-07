@@ -38,6 +38,7 @@ const Login: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Member sign in"}
       title={texts.title ?? "Welcome back"}
       subtitle={texts.description}

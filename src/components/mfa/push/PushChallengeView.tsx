@@ -60,6 +60,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={pushChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Approve from your phone"}
       subtitle={

@@ -9,6 +9,7 @@ const UnblockFailure: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Unable to unblock"}
       title={texts.title ?? "We couldn't unblock your account"}
       subtitle={

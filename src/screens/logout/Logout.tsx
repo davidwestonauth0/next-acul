@@ -18,6 +18,7 @@ const Logout: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Sign out"}
       title={texts.title ?? "Sign out of your account?"}
       subtitle={texts.description ?? "You'll need to sign in again to access your account."}

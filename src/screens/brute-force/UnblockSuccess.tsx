@@ -9,6 +9,7 @@ const UnblockSuccess: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Account unlocked"}
       title={texts.title ?? "Your account has been unblocked"}
       subtitle={texts.description ?? "You can sign in normally now."}

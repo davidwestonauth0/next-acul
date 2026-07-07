@@ -9,6 +9,10 @@ const LoginId: React.FC = () => {
   const captchaRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const prefilledUsername =
+    (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
+    manager.untrustedData?.authorizationParams?.login_hint ??
+    "";
 
   useEffect(() => {
     manager.registerPasskeyAutofill?.("email");
@@ -18,7 +22,7 @@ const LoginId: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const username = usernameRef.current?.value ?? "";
+      const username = usernameRef.current?.value ?? prefilledUsername;
       const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
       await manager.login({ username, captcha, "ulp-test": "test" });
     } finally {
@@ -37,6 +41,7 @@ const LoginId: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Member sign in"}
       title={texts.title ?? "Welcome back"}
       subtitle={texts.description}
@@ -61,6 +66,7 @@ const LoginId: React.FC = () => {
           autoComplete="email webauthn"
           autoFocus
           required
+          defaultValue={prefilledUsername}
           disabled={submitting}
         />
         {manager.screen.isCaptchaAvailable && (

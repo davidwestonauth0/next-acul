@@ -8,6 +8,7 @@ const LoginEmailVerification: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Email verification"}
       title={texts.title ?? "Verify your email"}
       subtitle={texts.description ?? "Enter the verification code we sent to your email."}

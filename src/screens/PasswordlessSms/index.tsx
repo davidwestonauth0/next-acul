@@ -9,6 +9,7 @@ const PasswordlessSms: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "One-time code"}
       title={texts.title ?? "Enter the code we sent"}
       subtitle={

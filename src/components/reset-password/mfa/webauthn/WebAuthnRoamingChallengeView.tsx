@@ -35,6 +35,7 @@ export const WebAuthnRoamingChallengeView: React.FC<WebAuthnRoamingChallengeView
 
   return (
     <AuthScreen
+      manager={webauthnRoamingChallengeManager}
       eyebrow={texts.logoAltText ?? "Reset password"}
       title={texts.title ?? "Verify with your security key"}
       subtitle={

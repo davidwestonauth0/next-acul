@@ -8,6 +8,7 @@ const LogoutAborted: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Sign out cancelled"}
       title={texts.title ?? "Sign out cancelled"}
       subtitle={texts.description ?? "You're still signed in. You can close this window."}

@@ -68,6 +68,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={smsChallengeManager}
       eyebrow={texts.logoAltText ?? "Reset password"}
       title={texts.title ?? "Verify your identity"}
       subtitle={

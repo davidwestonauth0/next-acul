@@ -15,6 +15,7 @@ export const OrgPickerView: React.FC<OrgPickerViewProps> = ({
 
   return (
     <AuthScreen
+      manager={orgPickerManager}
       title="Selecting your organization"
       subtitle="One moment while we redirect you."
     >

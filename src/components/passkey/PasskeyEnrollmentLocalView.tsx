@@ -33,6 +33,7 @@ export const PasskeyEnrollmentLocalView: React.FC<PasskeyEnrollmentLocalViewProp
 
   return (
     <AuthScreen
+      manager={passkeyEnrollmentLocalManager}
       eyebrow={texts.logoAltText ?? "Passkey enrollment"}
       title={texts.title ?? "Enroll a passkey on this device"}
       subtitle={texts.description ?? "Use your device's screen lock to sign in next time."}

@@ -25,6 +25,7 @@ const LoginPassword: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={username || (texts.logoAltText ?? "Member sign in")}
       title={texts.title ?? "Enter your password"}
       subtitle={texts.description}
@@ -68,6 +69,15 @@ const LoginPassword: React.FC = () => {
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>
+        {manager.screen.data?.showSwitchToOtpButton && (
+          <button
+            type="button"
+            onClick={() => manager.switchToOtp()}
+            className="acul-link block text-center mt-3 text-xs uppercase tracking-[0.16em]"
+          >
+            {texts.switchToOtpButtonText ?? "Email me a login code instead"}
+          </button>
+        )}
         {manager.screen.editIdentifierLink && (
           <a
             href={manager.screen.editIdentifierLink}

@@ -50,6 +50,7 @@ const MfaBeginEnrollOptionsScreen: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Add a second factor"}
       subtitle={texts.description ?? "Choose how you'd like to verify it's you when signing in."}

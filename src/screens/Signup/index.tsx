@@ -20,6 +20,15 @@ const Signup: React.FC = () => {
   const policy = manager.transaction.passwordPolicy;
   const passwordRules = manager.validatePassword(password).results;
 
+  const submittedFormData = manager.untrustedData?.submittedFormData as
+    | { email?: string; username?: string; phoneNumber?: string }
+    | null
+    | undefined;
+  const loginHint = manager.untrustedData?.authorizationParams?.login_hint;
+  const prefilledEmail = submittedFormData?.email ?? loginHint ?? "";
+  const prefilledUsername = submittedFormData?.username ?? "";
+  const prefilledPhone = submittedFormData?.phoneNumber ?? "";
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
@@ -47,6 +56,7 @@ const Signup: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Create your account"}
       title={texts.title ?? "Join Maison"}
       subtitle={texts.description ?? "Create an account to save your favourites and track orders."}
@@ -71,6 +81,7 @@ const Signup: React.FC = () => {
             label={texts.emailPlaceholder ?? "Email"}
             autoComplete="email"
             required={required.includes("email" as never)}
+            defaultValue={prefilledEmail}
             disabled={submitting}
           />
         )}
@@ -81,6 +92,7 @@ const Signup: React.FC = () => {
             label={texts.usernamePlaceholder ?? "Username"}
             autoComplete="username"
             required={required.includes("username" as never)}
+            defaultValue={prefilledUsername}
             disabled={submitting}
           />
         )}
@@ -92,6 +104,7 @@ const Signup: React.FC = () => {
             label={texts.phonePlaceholder ?? "Phone"}
             autoComplete="tel"
             required={required.includes("phone" as never)}
+            defaultValue={prefilledPhone}
             disabled={submitting}
           />
         )}

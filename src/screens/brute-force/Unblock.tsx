@@ -18,6 +18,7 @@ const Unblock: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Account locked"}
       title={texts.title ?? "Unblock your account"}
       subtitle={

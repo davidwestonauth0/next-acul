@@ -8,6 +8,7 @@ const LogoutComplete: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Signed out"}
       title={texts.title ?? "You've been signed out"}
       subtitle={texts.description ?? "Thanks for visiting. You can safely close this window."}

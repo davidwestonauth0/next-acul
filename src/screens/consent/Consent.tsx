@@ -26,6 +26,7 @@ const Consent: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Authorise access"}
       title={texts.title ?? `${clientName} would like to access your account`}
       subtitle={texts.description ?? "Review the permissions below before continuing."}

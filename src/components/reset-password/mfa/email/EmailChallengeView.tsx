@@ -48,6 +48,7 @@ export const EmailChallengeView: React.FC<EmailChallengeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={emailChallengeManager}
       eyebrow={texts.logoAltText ?? "Reset password"}
       title={texts.title ?? "Verify your identity"}
       subtitle={

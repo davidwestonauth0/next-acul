@@ -20,6 +20,7 @@ const ResetPasswordEmailScreen: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Check your inbox"}
       title={texts.title ?? "Email on the way"}
       subtitle={

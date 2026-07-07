@@ -44,6 +44,7 @@ export const OTPEnrollQRView: React.FC<OTPEnrollQRViewProps> = ({
 
   return (
     <AuthScreen
+      manager={otpEnrollQRManager}
       eyebrow={texts.logoAltText ?? "Authenticator setup"}
       title={texts.title ?? "Scan the QR code"}
       subtitle={texts.description ?? "Open your authenticator app and scan the code below."}

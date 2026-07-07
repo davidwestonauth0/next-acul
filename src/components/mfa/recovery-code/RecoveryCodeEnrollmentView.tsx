@@ -23,6 +23,7 @@ export const RecoveryCodeEnrollmentView: React.FC<RecoveryCodeEnrollmentViewProp
 
   return (
     <AuthScreen
+      manager={recoveryCodeEnrollmentManager}
       eyebrow={texts.logoAltText ?? "Recovery code"}
       title={texts.title ?? "Save your recovery code"}
       subtitle={

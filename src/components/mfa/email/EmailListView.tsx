@@ -32,6 +32,7 @@ export const EmailListView: React.FC<EmailListViewProps> = ({
 
   return (
     <AuthScreen
+      manager={emailListManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Choose an email"}
       subtitle={texts.description}

@@ -37,6 +37,7 @@ const SignupPassword: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={identifier || (texts.logoAltText ?? "Create your account")}
       title={texts.title ?? "Choose a password"}
       subtitle={texts.description}

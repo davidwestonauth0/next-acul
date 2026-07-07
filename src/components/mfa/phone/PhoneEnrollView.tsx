@@ -43,6 +43,7 @@ export const PhoneEnrollView: React.FC<PhoneEnrollViewProps> = ({
 
   return (
     <AuthScreen
+      manager={phoneEnrollManager}
       eyebrow={texts.logoAltText ?? "Phone enrollment"}
       title={texts.title ?? "Enroll your phone"}
       subtitle={texts.description}

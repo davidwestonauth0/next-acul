@@ -9,6 +9,7 @@ const ResetPasswordSuccess: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Password updated"}
       title={texts.title ?? "Your password has been reset"}
       subtitle={texts.description ?? "You can now sign in with your new password."}

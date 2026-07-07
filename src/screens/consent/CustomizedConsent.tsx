@@ -29,6 +29,7 @@ const CustomizedConsent: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Authorise access"}
       title={texts.title ?? `${clientName} is requesting permission`}
       subtitle={texts.description ?? "Please review the request before continuing."}

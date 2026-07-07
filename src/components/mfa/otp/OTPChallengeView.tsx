@@ -36,6 +36,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={otpChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Enter your code"}
       subtitle={texts.description}

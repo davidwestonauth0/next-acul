@@ -24,6 +24,7 @@ export const AcceptInviteView: React.FC<AcceptInviteViewProps> = ({
 
   return (
     <AuthScreen
+      manager={acceptInviteManager}
       eyebrow={texts.logoAltText ?? "Invitation"}
       title={texts.title ?? "Accept your invitation"}
       subtitle={texts.description ?? "Continue to join the organization."}

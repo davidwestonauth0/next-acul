@@ -20,6 +20,7 @@ const InterstitialCaptcha: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Verification"}
       title={texts.title ?? "Quick check"}
       subtitle={texts.description ?? "Please complete the challenge below to continue."}

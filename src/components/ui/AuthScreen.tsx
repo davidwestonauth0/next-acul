@@ -1,6 +1,7 @@
 import React from "react";
 import { BrandPanel } from "./BrandPanel";
 import { ErrorList } from "./ErrorList";
+import { LanguagePicker, type LanguagePickerManager } from "./LanguagePicker";
 import { useBrand } from "../../branding/BrandProvider";
 
 type AuthScreenProps = {
@@ -12,6 +13,7 @@ type AuthScreenProps = {
   children: React.ReactNode;
   hideBrand?: boolean;
   size?: "sm" | "md" | "lg";
+  manager?: LanguagePickerManager;
 };
 
 const sizeClass = {
@@ -29,19 +31,21 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   children,
   hideBrand,
   size = "md",
+  manager,
 }) => {
   const brand = useBrand();
   return (
   <div className="min-h-screen bg-background text-foreground flex">
     {!hideBrand && <BrandPanel />}
     <main className="flex-1 flex flex-col">
-      <header className="lg:hidden px-6 pt-8 pb-4 flex items-center justify-between border-b border-border/60">
+      <header className="px-6 pt-8 pb-4 flex items-center justify-between lg:justify-end border-b border-border/60">
         <span
-          className="font-serif text-2xl uppercase font-medium"
+          className="lg:hidden font-serif text-2xl uppercase font-medium"
           style={{ letterSpacing: brand.mobileHeaderTracking }}
         >
           {brand.wordmark}
         </span>
+        {manager && <LanguagePicker manager={manager} />}
       </header>
       <div className="flex-1 flex items-center justify-center px-6 py-10 lg:py-14">
         <div className={`w-full ${sizeClass[size]}`}>

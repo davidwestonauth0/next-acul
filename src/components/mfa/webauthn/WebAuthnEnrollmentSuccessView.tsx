@@ -24,6 +24,7 @@ export const WebAuthnEnrollmentSuccessView: React.FC<WebAuthnEnrollmentSuccessVi
 
   return (
     <AuthScreen
+      manager={webauthnEnrollmentSuccessManager}
       eyebrow={texts.logoAltText ?? "Enrollment complete"}
       title={texts.title ?? "Your device is enrolled"}
       subtitle={

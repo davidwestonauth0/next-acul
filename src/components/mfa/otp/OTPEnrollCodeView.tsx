@@ -34,6 +34,7 @@ export const OTPEnrollCodeView: React.FC<OTPEnrollCodeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={otpEnrollCodeManager}
       eyebrow={texts.logoAltText ?? "Authenticator setup"}
       title={texts.title ?? "Enter the setup code"}
       subtitle={texts.description ?? "Type the code into your authenticator app, then enter the verification code below."}

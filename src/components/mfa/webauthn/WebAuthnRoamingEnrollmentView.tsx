@@ -32,6 +32,7 @@ export const WebAuthnRoamingEnrollmentView: React.FC<WebAuthnRoamingEnrollmentVi
 
   return (
     <AuthScreen
+      manager={webauthnRoamingEnrollmentManager}
       eyebrow={texts.logoAltText ?? "Security key enrollment"}
       title={texts.title ?? "Add a security key"}
       subtitle={texts.description ?? "Enroll your security key to enhance your account security."}

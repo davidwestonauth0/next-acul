@@ -21,6 +21,7 @@ const EmailVerificationResult: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Email verification"}
       title={texts.title ?? titleByStatus[status] ?? "Email verification"}
       subtitle={texts.description ?? subtitleByStatus[status]}

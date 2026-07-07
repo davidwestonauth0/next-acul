@@ -9,6 +9,7 @@ const VerifyPhone: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Verify your phone"}
       title={texts.title ?? "Check your messages"}
       subtitle={

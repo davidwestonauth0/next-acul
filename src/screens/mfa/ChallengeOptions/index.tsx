@@ -34,6 +34,7 @@ const MfaLoginOptionsScreen: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Two-factor authentication"}
       title={texts.title ?? "Verify your identity"}
       subtitle={texts.description ?? "Choose how you'd like to verify."}

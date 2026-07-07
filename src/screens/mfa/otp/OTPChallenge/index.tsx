@@ -10,6 +10,7 @@ const OTPChallenge: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Two-factor verification"}
       title={texts.title ?? "Open your authenticator"}
       subtitle={texts.description ?? "Enter the code from your authenticator app."}

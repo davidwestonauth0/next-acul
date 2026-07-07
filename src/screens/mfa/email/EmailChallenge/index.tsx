@@ -10,6 +10,7 @@ const EmailChallenge: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Two-factor verification"}
       title={texts.title ?? "Verify by email"}
       subtitle={

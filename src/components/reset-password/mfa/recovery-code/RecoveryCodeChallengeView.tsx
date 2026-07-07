@@ -36,6 +36,7 @@ export const RecoveryCodeChallengeView: React.FC<RecoveryCodeChallengeViewProps>
 
   return (
     <AuthScreen
+      manager={recoveryCodeChallengeManager}
       eyebrow={texts.logoAltText ?? "Reset password"}
       title={texts.title ?? "Enter a recovery code"}
       subtitle={texts.description ?? "Enter one of the recovery codes you saved when enrolling."}

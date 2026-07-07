@@ -1,4 +1,6 @@
 export { AuthScreen } from "./AuthScreen";
+export { LanguagePicker } from "./LanguagePicker";
+export type { LanguagePickerManager } from "./LanguagePicker";
 export { Button } from "./Button";
 export { Input } from "./Input";
 export { Checkbox } from "./Checkbox";

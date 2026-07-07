@@ -41,6 +41,7 @@ export const WebAuthnPlatformEnrollmentView: React.FC<WebAuthnPlatformEnrollment
 
   return (
     <AuthScreen
+      manager={webauthnPlatformEnrollmentManager}
       eyebrow={texts.logoAltText ?? "Passkey enrollment"}
       title={texts.title ?? "Add a passkey to this device"}
       subtitle={

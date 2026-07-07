@@ -18,6 +18,7 @@ const RedeemTicketScreen: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={texts.logoAltText ?? "Invitation"}
       title={texts.title ?? "Welcome aboard"}
       subtitle={texts.description ?? "Continue to complete your invitation."}

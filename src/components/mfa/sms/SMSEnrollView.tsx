@@ -44,6 +44,7 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
 
   return (
     <AuthScreen
+      manager={smsEnrollManager}
       eyebrow={texts.logoAltText ?? "SMS enrollment"}
       title={texts.title ?? "Enroll your phone for SMS"}
       subtitle={texts.description}

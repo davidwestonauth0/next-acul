@@ -29,6 +29,7 @@ export const WebAuthnChangeKeyNicknameView: React.FC<WebAuthnChangeKeyNicknameVi
 
   return (
     <AuthScreen
+      manager={webauthnChangeKeyNicknameManager}
       eyebrow={texts.logoAltText ?? "Security key"}
       title={texts.title ?? "Rename your security key"}
       subtitle={

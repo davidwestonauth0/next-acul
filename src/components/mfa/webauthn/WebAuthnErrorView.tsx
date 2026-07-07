@@ -51,6 +51,7 @@ export const WebAuthnErrorView: React.FC<WebAuthnErrorViewProps> = ({
 
   return (
     <AuthScreen
+      manager={webauthnErrorManager}
       eyebrow={texts.logoAltText ?? "Authentication error"}
       title={texts.title ?? "Something went wrong"}
       subtitle={texts.description ?? "We couldn't complete the request with your authenticator."}

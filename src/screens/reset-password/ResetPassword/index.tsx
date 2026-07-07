@@ -35,6 +35,7 @@ const ResetPassword: React.FC = () => {
 
   return (
     <AuthScreen
+      manager={manager}
       eyebrow={username || (texts.logoAltText ?? "Account recovery")}
       title={texts.title ?? "Set a new password"}
       subtitle={texts.description}

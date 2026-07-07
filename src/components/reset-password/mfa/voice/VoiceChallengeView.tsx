@@ -68,6 +68,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
 
   return (
     <AuthScreen
+      manager={voiceChallengeManager}
       eyebrow={texts.logoAltText ?? "Reset password"}
       title={texts.title ?? "Verify your identity"}
       subtitle={
