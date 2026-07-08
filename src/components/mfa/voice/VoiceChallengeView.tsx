@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { AuthScreen, Button, Input } from "../../ui";
+import { AuthScreen, Button, OtpInput, type OtpInputHandle } from "../../ui";
 
 type VoiceChallengeViewProps = {
   voiceChallengeManager: any;
@@ -8,7 +8,7 @@ type VoiceChallengeViewProps = {
 export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
   voiceChallengeManager,
 }) => {
-  const codeRef = useRef<HTMLInputElement>(null);
+  const codeRef = useRef<OtpInputHandle>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const texts = (voiceChallengeManager.screen.texts ?? {}) as Record<string, string>;
@@ -94,12 +94,10 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
         </div>
       )}
       <form onSubmit={handleSubmit} noValidate>
-        <Input
+        <OtpInput
           ref={codeRef}
           name="code"
           label={texts.placeholder ?? "One-time code"}
-          autoComplete="one-time-code"
-          inputMode="numeric"
           autoFocus
           required
           disabled={submitting}

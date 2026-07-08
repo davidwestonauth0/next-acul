@@ -11,4 +11,6 @@ export { BrandPanel } from "./BrandPanel";
 export { SocialButtons } from "./SocialButtons";
 export { CodeForm } from "./CodeForm";
 export { SecondaryLink } from "./SecondaryLink";
+export { OtpInput } from "./OtpInput";
+export type { OtpInputHandle } from "./OtpInput";
 export { cn } from "./cn";

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Button } from "./Button";
 import { Input } from "./Input";
+import { OtpInput, type OtpInputHandle } from "./OtpInput";
 import { SecondaryLink } from "./SecondaryLink";
 
 type CodeFormProps = {
@@ -10,8 +11,12 @@ type CodeFormProps = {
   onResend?: () => Promise<void> | void;
   resendText?: string;
   resendDisabled?: boolean;
-  helperLink?: { label: string; href?: string; onClick?: () => void };
-  editLink?: { label: string; href?: string; onClick?: () => void };
+  identity?: {
+    label: string;
+    value: string;
+    edit?: { label: string; href?: string; onClick?: () => void };
+  };
+  codeLength?: number;
   showCaptcha?: boolean;
   captchaLabel?: string;
 };
@@ -23,13 +28,13 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   onResend,
   resendText,
   resendDisabled,
-  helperLink,
-  editLink,
+  identity,
+  codeLength = 6,
   showCaptcha,
   captchaLabel,
 }) => {
   const [submitting, setSubmitting] = useState(false);
-  const codeRef = useRef<HTMLInputElement>(null);
+  const codeRef = useRef<OtpInputHandle>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -55,17 +60,31 @@ export const CodeForm: React.FC<CodeFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <Input
+      {identity && (
+        <>
+          <Input value={identity.value} label={identity.label} disabled readOnly />
+          {identity.edit && <SecondaryLink {...identity.edit} />}
+        </>
+      )}
+      <OtpInput
         ref={codeRef}
         name="code"
         label={label}
-        autoComplete="one-time-code"
-        inputMode="numeric"
-        pattern="[0-9]*"
+        length={codeLength}
         autoFocus
         required
         disabled={submitting}
       />
+      {onResend && (
+        <button
+          type="button"
+          onClick={handleResend}
+          disabled={resendDisabled || submitting}
+          className="acul-link block text-sm mb-4 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {resendText ?? "Resend code"}
+        </button>
+      )}
       {showCaptcha && (
         <Input
           ref={captchaRef}
@@ -78,20 +97,6 @@ export const CodeForm: React.FC<CodeFormProps> = ({
       <Button type="submit" loading={submitting}>
         {buttonText}
       </Button>
-      <div className="mt-4 flex flex-col gap-2 text-sm">
-        {onResend && (
-          <button
-            type="button"
-            onClick={handleResend}
-            disabled={resendDisabled || submitting}
-            className="acul-link text-left disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {resendText ?? "Resend code"}
-          </button>
-        )}
-      </div>
-      {helperLink && <SecondaryLink {...helperLink} />}
-      {editLink && <SecondaryLink {...editLink} />}
     </form>
   );
 };

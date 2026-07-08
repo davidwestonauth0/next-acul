@@ -31,10 +31,11 @@ const LoginPassword: React.FC = () => {
       subtitle={texts.description}
       errors={manager.transaction.errors}
       footer={
-        manager.screen.resetPasswordLink && (
-          <a href={manager.screen.resetPasswordLink} className="acul-link">
-            {texts.forgotPasswordText ?? "Forgot your password?"}
-          </a>
+        manager.screen.data?.showSwitchToOtpButton && (
+          <SecondaryLink
+            label={texts.switchToOtpButtonText ?? "Email me a login code instead"}
+            onClick={() => manager.switchToOtp()}
+          />
         )
       }
     >
@@ -47,6 +48,12 @@ const LoginPassword: React.FC = () => {
             readOnly
           />
         )}
+        {manager.screen.editIdentifierLink && (
+          <SecondaryLink
+            label={texts.editEmailText ?? "Use a different email"}
+            href={manager.screen.editIdentifierLink}
+          />
+        )}
         <Input
           ref={passwordRef}
           name="password"
@@ -57,6 +64,11 @@ const LoginPassword: React.FC = () => {
           required
           disabled={submitting}
         />
+        {manager.screen.resetPasswordLink && (
+          <a href={manager.screen.resetPasswordLink} className="acul-link block text-sm mb-4">
+            {texts.forgotPasswordText ?? "Forgot your password?"}
+          </a>
+        )}
         {manager.screen.isCaptchaAvailable && (
           <Input
             ref={captchaRef}
@@ -69,18 +81,6 @@ const LoginPassword: React.FC = () => {
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>
-        {manager.screen.data?.showSwitchToOtpButton && (
-          <SecondaryLink
-            label={texts.switchToOtpButtonText ?? "Email me a login code instead"}
-            onClick={() => manager.switchToOtp()}
-          />
-        )}
-        {manager.screen.editIdentifierLink && (
-          <SecondaryLink
-            label={texts.editEmailText ?? "Use a different email"}
-            href={manager.screen.editIdentifierLink}
-          />
-        )}
       </form>
     </AuthScreen>
   );
