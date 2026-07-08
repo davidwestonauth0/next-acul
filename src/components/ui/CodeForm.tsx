@@ -1,8 +1,8 @@
 import React, { useRef, useState } from "react";
 import { Button } from "./Button";
 import { Input } from "./Input";
+import { IdentityField } from "./IdentityField";
 import { OtpInput, type OtpInputHandle } from "./OtpInput";
-import { SecondaryLink } from "./SecondaryLink";
 
 type CodeFormProps = {
   label: string;
@@ -60,12 +60,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      {identity && (
-        <>
-          <Input value={identity.value} label={identity.label} disabled readOnly />
-          {identity.edit && <SecondaryLink {...identity.edit} />}
-        </>
-      )}
+      {identity && <IdentityField {...identity} />}
       <OtpInput
         ref={codeRef}
         name="code"

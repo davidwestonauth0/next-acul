@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import LoginPasswordInstance from "@auth0/auth0-acul-js/login-password";
-import { AuthScreen, Button, Input, SecondaryLink } from "../../components/ui";
+import { AuthScreen, Button, IdentityField, Input, SecondaryLink } from "../../components/ui";
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
@@ -41,17 +41,17 @@ const LoginPassword: React.FC = () => {
     >
       <form onSubmit={handleSubmit} noValidate>
         {username && (
-          <Input
-            value={username}
+          <IdentityField
             label={texts.usernameOrEmailPlaceholder ?? "Email"}
-            disabled
-            readOnly
-          />
-        )}
-        {manager.screen.editIdentifierLink && (
-          <SecondaryLink
-            label={texts.editEmailText ?? "Use a different email"}
-            href={manager.screen.editIdentifierLink}
+            value={username}
+            edit={
+              manager.screen.editIdentifierLink
+                ? {
+                    label: texts.editEmailText ?? "Edit",
+                    href: manager.screen.editIdentifierLink,
+                  }
+                : undefined
+            }
           />
         )}
         <Input

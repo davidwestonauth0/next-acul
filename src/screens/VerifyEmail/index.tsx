@@ -4,8 +4,14 @@ import { AuthScreen, CodeForm, SecondaryLink } from "../../components/ui";
 
 const VerifyEmail: React.FC = () => {
   const [manager] = useState(() => new VerifyEmailInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
+  const email =
+    data.email ??
+    manager.user?.email ??
+    manager.untrustedData?.authorizationParams?.login_hint ??
+    "";
 
   return (
     <AuthScreen
@@ -38,9 +44,9 @@ const VerifyEmail: React.FC = () => {
         resendDisabled={data.resendLimitReached === true}
         identity={{
           label: texts.usernameOrEmailPlaceholder ?? "Email",
-          value: data.email ?? "",
+          value: email,
           edit: {
-            label: texts.editIdentifierText ?? "Use a different email",
+            label: texts.editIdentifierText ?? "Edit",
             onClick: () => manager.returnToPrevious(),
           },
         }}

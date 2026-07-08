@@ -6,7 +6,7 @@ type SecondaryLinkProps = {
   onClick?: () => void;
 };
 
-const secondaryLinkClass = "acul-link block text-center mt-3 text-xs uppercase tracking-[0.16em]";
+const secondaryLinkClass = "acul-link block w-full text-center text-xs uppercase tracking-[0.16em]";
 
 export const SecondaryLink: React.FC<SecondaryLinkProps> = ({ label, href, onClick }) =>
   href ? (

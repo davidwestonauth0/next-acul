@@ -115,7 +115,7 @@ export const OtpInput = React.forwardRef<OtpInputHandle, OtpInputProps>(
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={(e) => handlePaste(index, e)}
-              className={cn("acul-input", "w-11 h-12 shrink-0 text-center text-lg font-medium")}
+              className={cn("acul-input", "min-w-0 flex-1 h-12 text-center text-lg font-medium px-0")}
             />
           ))}
         </div>
