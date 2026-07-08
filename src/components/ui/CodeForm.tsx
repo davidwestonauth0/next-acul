@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Button } from "./Button";
 import { Input } from "./Input";
+import { SecondaryLink } from "./SecondaryLink";
 
 type CodeFormProps = {
   label: string;
@@ -10,6 +11,7 @@ type CodeFormProps = {
   resendText?: string;
   resendDisabled?: boolean;
   helperLink?: { label: string; href?: string; onClick?: () => void };
+  editLink?: { label: string; href?: string; onClick?: () => void };
   showCaptcha?: boolean;
   captchaLabel?: string;
 };
@@ -22,6 +24,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   resendText,
   resendDisabled,
   helperLink,
+  editLink,
   showCaptcha,
   captchaLabel,
 }) => {
@@ -86,21 +89,9 @@ export const CodeForm: React.FC<CodeFormProps> = ({
             {resendText ?? "Resend code"}
           </button>
         )}
-        {helperLink &&
-          (helperLink.href ? (
-            <a href={helperLink.href} className="acul-link text-left">
-              {helperLink.label}
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={helperLink.onClick}
-              className="acul-link text-left"
-            >
-              {helperLink.label}
-            </button>
-          ))}
       </div>
+      {helperLink && <SecondaryLink {...helperLink} />}
+      {editLink && <SecondaryLink {...editLink} />}
     </form>
   );
 };

@@ -19,15 +19,6 @@ const VerifyEmail: React.FC = () => {
           : "We sent you a verification code.")
       }
       errors={manager.transaction.errors}
-      footer={
-        <button
-          type="button"
-          className="acul-link"
-          onClick={() => manager.returnToPrevious()}
-        >
-          {texts.editIdentifierText ?? "Use a different email"}
-        </button>
-      }
     >
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
@@ -50,6 +41,10 @@ const VerifyEmail: React.FC = () => {
               }
             : undefined
         }
+        editLink={{
+          label: texts.editIdentifierText ?? "Use a different email",
+          onClick: () => manager.returnToPrevious(),
+        }}
       />
     </AuthScreen>
   );

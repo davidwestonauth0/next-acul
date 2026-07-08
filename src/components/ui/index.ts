@@ -10,4 +10,5 @@ export { PasswordRequirements } from "./PasswordRequirements";
 export { BrandPanel } from "./BrandPanel";
 export { SocialButtons } from "./SocialButtons";
 export { CodeForm } from "./CodeForm";
+export { SecondaryLink } from "./SecondaryLink";
 export { cn } from "./cn";

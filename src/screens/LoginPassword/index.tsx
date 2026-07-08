@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import LoginPasswordInstance from "@auth0/auth0-acul-js/login-password";
-import { AuthScreen, Button, Input } from "../../components/ui";
+import { AuthScreen, Button, Input, SecondaryLink } from "../../components/ui";
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
@@ -70,21 +70,16 @@ const LoginPassword: React.FC = () => {
           {texts.buttonText ?? "Continue"}
         </Button>
         {manager.screen.data?.showSwitchToOtpButton && (
-          <button
-            type="button"
+          <SecondaryLink
+            label={texts.switchToOtpButtonText ?? "Email me a login code instead"}
             onClick={() => manager.switchToOtp()}
-            className="acul-link block text-center mt-3 text-xs uppercase tracking-[0.16em]"
-          >
-            {texts.switchToOtpButtonText ?? "Email me a login code instead"}
-          </button>
+          />
         )}
         {manager.screen.editIdentifierLink && (
-          <a
+          <SecondaryLink
+            label={texts.editEmailText ?? "Use a different email"}
             href={manager.screen.editIdentifierLink}
-            className="acul-link block text-center mt-3 text-xs uppercase tracking-[0.16em]"
-          >
-            {texts.editEmailText ?? "Use a different email"}
-          </a>
+          />
         )}
       </form>
     </AuthScreen>
