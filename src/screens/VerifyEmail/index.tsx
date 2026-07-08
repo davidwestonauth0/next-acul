@@ -9,6 +9,7 @@ const VerifyEmail: React.FC = () => {
   const data = manager.screen.data ?? {};
   const email =
     data.email ??
+    (data as { username?: string }).username ??
     manager.user?.email ??
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
