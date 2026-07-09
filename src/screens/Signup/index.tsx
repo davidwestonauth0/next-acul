@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input, PasswordRequirements, SocialButtons } from "
 
 const Signup: React.FC = () => {
   const [manager] = useState(() => new SignupInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const [password, setPassword] = useState("");
   const [pwTouched, setPwTouched] = useState(false);

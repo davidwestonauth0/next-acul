@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input } from "../../../components/ui";
 
 const ResetPasswordRequest: React.FC = () => {
   const [manager] = useState(() => new ResetPasswordRequestInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const usernameRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);

@@ -4,6 +4,7 @@ import { AuthScreen, CodeForm } from "../../components/ui";
 
 const EmailOtpChallenge: React.FC = () => {
   const [manager] = useState(() => new EmailOtpChallengeInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 
   return (

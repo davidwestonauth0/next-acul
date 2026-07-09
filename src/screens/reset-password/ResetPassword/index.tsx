@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input, PasswordRequirements } from "../../../compon
 
 const ResetPassword: React.FC = () => {
   const [manager] = useState(() => new ResetPasswordInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const [mismatch, setMismatch] = useState<string | null>(null);
   const [password, setPassword] = useState("");

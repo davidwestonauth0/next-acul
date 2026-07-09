@@ -4,6 +4,7 @@ import { AuthScreen, Button, Checkbox, Input, SocialButtons } from "../../compon
 
 const Login: React.FC = () => {
   const [manager] = useState(() => new LoginInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const usernameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);

@@ -4,6 +4,7 @@ import { AuthScreen, CodeForm } from "../../components/ui";
 
 const VerifyPhone: React.FC = () => {
   const [manager] = useState(() => new VerifyPhoneInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
 

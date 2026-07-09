@@ -4,6 +4,7 @@ import { AuthScreen, Button, IdentityField, Input, SecondaryLink } from "../../c
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);

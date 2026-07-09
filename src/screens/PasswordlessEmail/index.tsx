@@ -4,6 +4,7 @@ import { AuthScreen, CodeForm } from "../../components/ui";
 
 const PasswordlessEmail: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordlessEmailInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
 

@@ -4,6 +4,7 @@ import { AuthScreen, CodeForm } from "../../../../components/ui";
 
 const SMSChallenge: React.FC = () => {
   const [manager] = useState(() => new MfaSmsChallenge());
+  console.log(manager);
   const [remember, setRemember] = useState(false);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data;

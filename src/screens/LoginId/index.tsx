@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
 
 const LoginId: React.FC = () => {
   const [manager] = useState(() => new LoginIdInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const usernameRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
