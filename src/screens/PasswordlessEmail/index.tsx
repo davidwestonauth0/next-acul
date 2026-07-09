@@ -7,6 +7,13 @@ const PasswordlessEmail: React.FC = () => {
   console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
+  const email =
+    data.email ??
+    data.username ??
+    manager.user?.email ??
+    (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
+    manager.untrustedData?.authorizationParams?.login_hint ??
+    "";
 
   return (
     <AuthScreen
@@ -14,8 +21,7 @@ const PasswordlessEmail: React.FC = () => {
       eyebrow={texts.logoAltText ?? "One-time code"}
       title={texts.title ?? "Enter the code we sent"}
       subtitle={
-        texts.description ??
-        (data.email ? `Code sent to ${data.email}.` : "Check your inbox for a one-time code.")
+        texts.description ?? (email ? `Code sent to ${email}.` : "Check your inbox for a one-time code.")
       }
       errors={manager.transaction.errors}
       footer={

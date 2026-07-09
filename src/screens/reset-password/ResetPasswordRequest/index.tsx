@@ -10,7 +10,13 @@ const ResetPasswordRequest: React.FC = () => {
   const captchaRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const prefill = manager.screen.data?.email ?? manager.screen.data?.username ?? manager.screen.data?.phone ?? "";
+  const prefill =
+    manager.screen.data?.email ??
+    manager.screen.data?.username ??
+    manager.screen.data?.phone ??
+    (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
+    manager.untrustedData?.authorizationParams?.login_hint ??
+    "";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
