@@ -12,7 +12,6 @@ const ResetPassword: React.FC = () => {
   const confirmRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const username = manager.screen.data?.username ?? "";
   const policy = manager.transaction.passwordPolicy;
   const passwordRules = manager.validatePassword(password).results;
 
@@ -36,7 +35,7 @@ const ResetPassword: React.FC = () => {
   return (
     <AuthScreen
       manager={manager}
-      eyebrow={username || (texts.logoAltText ?? "Account recovery")}
+      eyebrow={texts.logoAltText ?? "Account recovery"}
       title={texts.title ?? "Set a new password"}
       subtitle={texts.description}
       errors={manager.transaction.errors}

@@ -26,7 +26,7 @@ const LoginPassword: React.FC = () => {
   return (
     <AuthScreen
       manager={manager}
-      eyebrow={username || (texts.logoAltText ?? "Member sign in")}
+      eyebrow={texts.logoAltText ?? "Member sign in"}
       title={texts.title ?? "Enter your password"}
       subtitle={texts.description}
       errors={manager.transaction.errors}
