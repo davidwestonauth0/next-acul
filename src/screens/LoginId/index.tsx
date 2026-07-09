@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
-import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, GoogleOneTap, Input, SocialButtons } from "../../components/ui";
 
 const LoginId: React.FC = () => {
   const [manager] = useState(() => new LoginIdInstance());
@@ -58,6 +58,10 @@ const LoginId: React.FC = () => {
         )
       }
     >
+      <GoogleOneTap
+        config={manager.screen.googleOneTapConfig}
+        onCredential={(credential) => manager.googleOneTap({ one_tap_credential: credential })}
+      />
       <form onSubmit={handleSubmit} noValidate>
         <Input
           ref={usernameRef}

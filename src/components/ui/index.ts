@@ -14,4 +14,6 @@ export { SecondaryLink } from "./SecondaryLink";
 export { IdentityField } from "./IdentityField";
 export { OtpInput } from "./OtpInput";
 export type { OtpInputHandle } from "./OtpInput";
+export { GoogleOneTap } from "./GoogleOneTap";
+export type { GoogleOneTapConfig } from "./GoogleOneTap";
 export { cn } from "./cn";
