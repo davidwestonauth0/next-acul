@@ -24,6 +24,7 @@ const screens = {
   signup: lazyDefault(() => import("./screens/Signup")),
   "signup-id": lazyDefault(() => import("./screens/SignupId")),
   "signup-password": lazyDefault(() => import("./screens/SignupPassword")),
+  confirmation: lazyDefault(() => import("./screens/Confirmation")),
 
   // Reset password
   "reset-password": lazyDefault(() => import("./screens/reset-password/ResetPassword")),
