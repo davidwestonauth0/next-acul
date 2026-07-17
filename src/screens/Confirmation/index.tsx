@@ -9,7 +9,14 @@ const Confirmation: React.FC = () => {
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = (manager.screen.data ?? {}) as { email?: string; username?: string; phone?: string };
-  const identifier = data.email ?? data.username ?? data.phone ?? manager.user?.email ?? "";
+  const identifier =
+    data.email ??
+    data.username ??
+    data.phone ??
+    manager.user?.email ??
+    (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
+    manager.untrustedData?.authorizationParams?.login_hint ??
+    "";
 
   const submit = async (action: "confirm" | "cancel") => {
     setSubmitting(action);
@@ -24,30 +31,31 @@ const Confirmation: React.FC = () => {
   return (
     <AuthScreen
       manager={manager}
-      eyebrow={texts.logoAltText ?? "Confirm your details"}
-      title={texts.title ?? "Create your account?"}
-      subtitle={
-        texts.description ??
-        (identifier
-          ? `We couldn't find an account for ${identifier}. Would you like to create one?`
-          : "We couldn't find a matching account. Would you like to create one?")
-      }
+      eyebrow={texts.logoAltText ?? "Maison"}
+      title={texts.title ?? "Create Your Account"}
+      subtitle={texts.description ?? "You don't have an account yet. Please confirm to sign up:"}
       errors={manager.transaction.errors}
+      footer={
+        <p>{texts.bottomText ?? "If you do not want to create an account, select cancel to return to log in."}</p>
+      }
     >
       {identifier && (
-        <IdentityField label={texts.usernameOrEmailPlaceholder ?? "Email"} value={identifier} />
+        <IdentityField
+          label={texts.usernameOrEmailPlaceholder ?? "Email"}
+          value={identifier}
+          edit={
+            submitting
+              ? undefined
+              : {
+                  label: texts.cancelButtonText ?? "Edit",
+                  onClick: () => submit("cancel"),
+                }
+          }
+        />
       )}
       <div className="space-y-2.5">
         <Button onClick={() => submit("confirm")} loading={submitting === "confirm"} disabled={!!submitting}>
-          {texts.confirmButtonText ?? texts.buttonText ?? "Yes, create my account"}
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => submit("cancel")}
-          loading={submitting === "cancel"}
-          disabled={!!submitting}
-        >
-          {texts.backButtonText ?? texts.declineButtonText ?? "No, go back"}
+          {texts.confirmButtonText ?? "Confirm"}
         </Button>
       </div>
     </AuthScreen>
