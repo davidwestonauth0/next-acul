@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
-import { AuthScreen, Button, Input, PasswordRequirements } from "../../components/ui";
+import { AuthScreen, Button, IdentityField, Input, PasswordRequirements } from "../../components/ui";
+import { evaluatePasswordComplexity } from "../../lib/passwordComplexity";
 
 const SignupPassword: React.FC = () => {
   const [manager] = useState(() => new SignupPasswordInstance());
@@ -14,8 +15,8 @@ const SignupPassword: React.FC = () => {
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
   const identifier = data.email ?? data.username ?? data.phoneNumber ?? "";
-  const policy = manager.transaction.passwordPolicy;
-  const passwordRules = manager.validatePassword(password).results;
+  const complexityPolicy = manager.transaction.passwordComplexityPolicy;
+  const passwordRules = evaluatePasswordComplexity(password, complexityPolicy);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,17 +44,21 @@ const SignupPassword: React.FC = () => {
       title={texts.title ?? "Choose a password"}
       subtitle={texts.description}
       errors={manager.transaction.errors}
-      footer={
-        manager.screen.editLink && (
-          <a href={manager.screen.editLink} className="acul-link">
-            {texts.editEmailText ?? "Use a different email"}
-          </a>
-        )
-      }
     >
       <form onSubmit={handleSubmit} noValidate>
         {identifier && (
-          <Input value={identifier} label={texts.emailPlaceholder ?? "Email"} disabled readOnly />
+          <IdentityField
+            label={texts.emailPlaceholder ?? "Email"}
+            value={identifier}
+            edit={
+              manager.screen.editLink
+                ? {
+                    label: texts.editEmailText ?? "Edit",
+                    href: manager.screen.editLink,
+                  }
+                : undefined
+            }
+          />
         )}
         <Input
           ref={passwordRef}
@@ -63,7 +68,7 @@ const SignupPassword: React.FC = () => {
           autoComplete="new-password"
           autoFocus
           required
-          minLength={policy?.minLength}
+          minLength={complexityPolicy?.min_length}
           disabled={submitting}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
