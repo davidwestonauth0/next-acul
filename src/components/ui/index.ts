@@ -3,6 +3,7 @@ export { LanguagePicker } from "./LanguagePicker";
 export type { LanguagePickerManager } from "./LanguagePicker";
 export { Button } from "./Button";
 export { Input } from "./Input";
+export { PhoneField } from "./PhoneField";
 export { Checkbox } from "./Checkbox";
 export { Divider } from "./Divider";
 export { ErrorList } from "./ErrorList";

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
-import { AuthScreen, Button, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getIdentifierFieldConfig } from "../../lib/identifierField";
 
 const LoginId: React.FC = () => {
@@ -17,7 +17,6 @@ const LoginId: React.FC = () => {
     "";
   const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
   const isSignupEnabled = manager.transaction.isSignupEnabled;
-  const isForgotPasswordEnabled = manager.transaction.isForgotPasswordEnabled;
   const isPasskeyEnabled = manager.transaction.isPasskeyEnabled;
 
   useEffect(() => {
@@ -63,20 +62,6 @@ const LoginId: React.FC = () => {
       title={texts.title ?? "Welcome back"}
       subtitle={texts.description}
       errors={manager.transaction.errors}
-      footer={
-        <div className="flex items-center justify-between text-sm">
-          {isSignupEnabled && manager.screen.signupLink && (
-            <a href={manager.screen.signupLink} className="acul-link">
-              {texts.footerLinkText ?? texts.signupActionLinkText ?? "Create an account"}
-            </a>
-          )}
-          {isForgotPasswordEnabled && manager.screen.resetPasswordLink && (
-            <a href={manager.screen.resetPasswordLink} className="acul-link">
-              {texts.forgotPasswordText ?? "Forgot password?"}
-            </a>
-          )}
-        </div>
-      }
     >
       <GoogleOneTap
         config={manager.screen.googleOneTapConfig}
@@ -108,7 +93,11 @@ const LoginId: React.FC = () => {
           {texts.buttonText ?? "Continue"}
         </Button>
         {isPasskeyEnabled && (
-          <SecondaryLink label={texts.passkeyButtonText ?? "Continue with a passkey"} onClick={handlePasskey} />
+          <SecondaryLink
+            label={texts.passkeyButtonText ?? "Continue with a passkey"}
+            onClick={handlePasskey}
+            className="mt-3"
+          />
         )}
       </form>
 
@@ -118,6 +107,16 @@ const LoginId: React.FC = () => {
         disabled={submitting}
         onClick={handleSocial}
       />
+
+      {isSignupEnabled && manager.screen.signupLink && (
+        <>
+          <Divider>{texts.footerText ?? "New to Maison?"}</Divider>
+          <SecondaryLink
+            label={texts.footerLinkText ?? texts.signupActionLinkText ?? "Register now"}
+            href={manager.screen.signupLink}
+          />
+        </>
+      )}
     </AuthScreen>
   );
 };

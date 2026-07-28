@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
-import { AuthScreen, Button, Input, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 
 const SignupId: React.FC = () => {
   const [manager] = useState(() => new SignupIdInstance());
@@ -28,6 +28,12 @@ const SignupId: React.FC = () => {
   const prefilledUsername = submittedFormData?.username ?? "";
   const prefilledPhone = submittedFormData?.phone ?? "";
 
+  const countryCode = manager.transaction.countryCode;
+  const countryPrefix = manager.transaction.countryPrefix;
+  const countryLabel = countryCode && countryPrefix
+    ? `${countryCode} +${countryPrefix.replace(/^\+/, "")}`
+    : texts.countryCodePlaceholder ?? "Select";
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
@@ -52,6 +58,8 @@ const SignupId: React.FC = () => {
     }
   };
 
+  const handlePickCountryCode = () => manager.pickCountryCode();
+
   return (
     <AuthScreen
       manager={manager}
@@ -59,16 +67,6 @@ const SignupId: React.FC = () => {
       title={texts.title ?? "Join Maison"}
       subtitle={texts.description ?? "Save your favourite pieces and personalise your wardrobe."}
       errors={manager.transaction.errors}
-      footer={
-        manager.screen.loginLink && (
-          <span>
-            {texts.footerText ?? "Already a member?"}{" "}
-            <a href={manager.screen.loginLink} className="acul-link">
-              {texts.footerLinkText ?? texts.loginActionLinkText ?? "Sign in"}
-            </a>
-          </span>
-        )
-      }
     >
       <form onSubmit={handleSubmit} noValidate>
         {showEmail && (
@@ -95,11 +93,12 @@ const SignupId: React.FC = () => {
           />
         )}
         {showPhone && (
-          <Input
+          <PhoneField
             ref={phoneRef}
             name="phone"
-            type="tel"
             label={texts.phonePlaceholder ?? "Phone"}
+            countryLabel={countryLabel}
+            onPickCountry={handlePickCountryCode}
             autoComplete="tel"
             required={required.includes("phone" as never)}
             defaultValue={prefilledPhone}
@@ -126,6 +125,16 @@ const SignupId: React.FC = () => {
         disabled={submitting}
         onClick={handleSocial}
       />
+
+      {manager.screen.loginLink && (
+        <>
+          <Divider>{texts.footerText ?? "Already a member?"}</Divider>
+          <SecondaryLink
+            label={texts.footerLinkText ?? texts.loginActionLinkText ?? "Sign in"}
+            href={manager.screen.loginLink}
+          />
+        </>
+      )}
     </AuthScreen>
   );
 };
