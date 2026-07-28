@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import LoginInstance from "@auth0/auth0-acul-js/login";
 import { AuthScreen, Button, Checkbox, Input, SocialButtons } from "../../components/ui";
+import { getIdentifierFieldConfig } from "../../lib/identifierField";
 
 const Login: React.FC = () => {
   const [manager] = useState(() => new LoginInstance());
@@ -13,6 +14,7 @@ const Login: React.FC = () => {
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const prefilledUsername = manager.screen.data?.username ?? "";
+  const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -63,9 +65,9 @@ const Login: React.FC = () => {
         <Input
           ref={usernameRef}
           name="username"
-          type="email"
-          label={texts.usernameOrEmailPlaceholder ?? texts.emailPlaceholder ?? "Email"}
-          autoComplete="email"
+          type={identifierField.type}
+          label={identifierField.label}
+          autoComplete={identifierField.autoComplete}
           autoFocus
           required
           defaultValue={prefilledUsername}

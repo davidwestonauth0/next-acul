@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
-import { AuthScreen, Button, GoogleOneTap, Input, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
+import { getIdentifierFieldConfig } from "../../lib/identifierField";
 
 const LoginId: React.FC = () => {
   const [manager] = useState(() => new LoginIdInstance());
@@ -14,9 +15,15 @@ const LoginId: React.FC = () => {
     (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
+  const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
+  const isSignupEnabled = manager.transaction.isSignupEnabled;
+  const isForgotPasswordEnabled = manager.transaction.isForgotPasswordEnabled;
+  const isPasskeyEnabled = manager.transaction.isPasskeyEnabled;
 
   useEffect(() => {
-    manager.registerPasskeyAutofill?.("email");
+    if (manager.transaction.showPasskeyAutofill) {
+      manager.registerPasskeyAutofill?.("username");
+    }
   }, [manager]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -40,6 +47,15 @@ const LoginId: React.FC = () => {
     }
   };
 
+  const handlePasskey = async () => {
+    setSubmitting(true);
+    try {
+      await manager.passkeyLogin();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <AuthScreen
       manager={manager}
@@ -48,14 +64,18 @@ const LoginId: React.FC = () => {
       subtitle={texts.description}
       errors={manager.transaction.errors}
       footer={
-        manager.screen.signupLink && (
-          <span>
-            {texts.footerText ?? "New to Maison?"}{" "}
+        <div className="flex items-center justify-between text-sm">
+          {isSignupEnabled && manager.screen.signupLink && (
             <a href={manager.screen.signupLink} className="acul-link">
               {texts.footerLinkText ?? texts.signupActionLinkText ?? "Create an account"}
             </a>
-          </span>
-        )
+          )}
+          {isForgotPasswordEnabled && manager.screen.resetPasswordLink && (
+            <a href={manager.screen.resetPasswordLink} className="acul-link">
+              {texts.forgotPasswordText ?? "Forgot password?"}
+            </a>
+          )}
+        </div>
       }
     >
       <GoogleOneTap
@@ -66,9 +86,9 @@ const LoginId: React.FC = () => {
         <Input
           ref={usernameRef}
           name="username"
-          type="email"
-          label={texts.usernameOrEmailPlaceholder ?? texts.emailPlaceholder ?? "Email"}
-          autoComplete="email webauthn"
+          type={identifierField.type}
+          label={identifierField.label}
+          autoComplete={identifierField.autoComplete}
           autoFocus
           required
           defaultValue={prefilledUsername}
@@ -87,6 +107,9 @@ const LoginId: React.FC = () => {
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>
+        {isPasskeyEnabled && (
+          <SecondaryLink label={texts.passkeyButtonText ?? "Continue with a passkey"} onClick={handlePasskey} />
+        )}
       </form>
 
       <SocialButtons
