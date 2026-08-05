@@ -4,6 +4,7 @@ import { AuthScreen, Button } from "../../../components/ui";
 
 const WebAuthnNotAvailable: React.FC = () => {
   const [manager] = useState(() => new MfaWebAuthnNotAvailableError());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 

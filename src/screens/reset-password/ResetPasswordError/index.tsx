@@ -4,6 +4,7 @@ import { AuthScreen } from "../../../components/ui";
 
 const ResetPasswordErrorScreen: React.FC = () => {
   const [manager] = useState(() => new ResetPasswordError());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const loginLink = (manager.screen as { loginLink?: string | null }).loginLink ?? null;
 

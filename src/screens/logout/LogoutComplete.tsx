@@ -4,6 +4,7 @@ import { AuthScreen } from "../../components/ui";
 
 const LogoutComplete: React.FC = () => {
   const [manager] = useState(() => new LogoutCompleteInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 
   return (

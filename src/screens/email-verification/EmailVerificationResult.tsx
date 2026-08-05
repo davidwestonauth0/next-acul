@@ -16,6 +16,7 @@ const subtitleByStatus: Record<string, string> = {
 
 const EmailVerificationResult: React.FC = () => {
   const [manager] = useState(() => new EmailVerificationResultInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const status = manager.screen.data?.status ?? "success";
 

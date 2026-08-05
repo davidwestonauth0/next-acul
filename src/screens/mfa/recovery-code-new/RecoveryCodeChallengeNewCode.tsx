@@ -4,6 +4,7 @@ import { AuthScreen, Button } from "../../../components/ui";
 
 const RecoveryCodeChallengeNewCode: React.FC = () => {
   const [manager] = useState(() => new MfaRecoveryCodeChallengeNewCode());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const [acknowledged, setAcknowledged] = useState(false);
   const [copied, setCopied] = useState(false);

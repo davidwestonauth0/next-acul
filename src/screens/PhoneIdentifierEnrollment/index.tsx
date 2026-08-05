@@ -4,6 +4,7 @@ import { AuthScreen, Button } from "../../components/ui";
 
 const PhoneIdentifierEnrollment: React.FC = () => {
   const [manager] = useState(() => new PhoneIdentifierEnrollmentInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState<"text" | "voice" | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const phone = manager.screen.data?.phone;

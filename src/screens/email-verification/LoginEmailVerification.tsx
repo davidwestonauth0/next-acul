@@ -4,6 +4,7 @@ import { AuthScreen, CodeForm } from "../../components/ui";
 
 const LoginEmailVerification: React.FC = () => {
   const [manager] = useState(() => new LoginEmailVerificationInstance());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 
   return (

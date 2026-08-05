@@ -4,6 +4,7 @@ import { AuthScreen, Button } from "../../components/ui";
 
 const Consent: React.FC = () => {
   const [manager] = useState(() => new ConsentInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState<"accept" | "deny" | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const pickText = (...vals: Array<string | undefined | null>): string | undefined =>

@@ -4,6 +4,7 @@ import { AuthScreen, Button } from "../../components/ui";
 
 const Logout: React.FC = () => {
   const [manager] = useState(() => new LogoutInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState<"accept" | "deny" | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
 

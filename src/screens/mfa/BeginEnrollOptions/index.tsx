@@ -32,6 +32,7 @@ const factorDisplayNames: Record<FactorTypeEnum, string> = {
 
 const MfaBeginEnrollOptionsScreen: React.FC = () => {
   const [manager] = useState(() => new MfaBeginEnrollOptions());
+  console.log(manager);
   const [submitting, setSubmitting] = useState<FactorTypeEnum | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const enabledFactors = manager.tenant.enabledFactors ?? [];

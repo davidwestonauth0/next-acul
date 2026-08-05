@@ -4,6 +4,7 @@ import { AuthScreen } from "../../components/ui";
 
 const UnblockFailure: React.FC = () => {
   const [manager] = useState(() => new BruteForceProtectionUnblockFailure());
+  console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const errorType = manager.screen.data?.errorType;
 

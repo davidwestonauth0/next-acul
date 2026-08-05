@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input } from "../../components/ui";
 
 const InterstitialCaptcha: React.FC = () => {
   const [manager] = useState(() => new InterstitialCaptchaInstance());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const captchaRef = useRef<HTMLInputElement>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;

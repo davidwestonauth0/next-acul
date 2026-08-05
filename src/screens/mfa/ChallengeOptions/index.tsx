@@ -19,6 +19,7 @@ const factorLabel: Record<string, string> = {
 
 const MfaLoginOptionsScreen: React.FC = () => {
   const [manager] = useState(() => new MfaLoginOptions());
+  console.log(manager);
   const [submitting, setSubmitting] = useState<string | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const factors = manager.tenant.enabledFactors ?? [];

@@ -4,6 +4,7 @@ import { AuthScreen, Button, Input } from "../../../../components/ui";
 
 const RecoveryCodeChallenge: React.FC = () => {
   const [manager] = useState(() => new MfaRecoveryCodeChallenge());
+  console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const codeRef = useRef<HTMLInputElement>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
