@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
 import { AuthScreen, Button, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
+import { getExperimentConfigValue } from "../../lib/experiment";
 
 const SignupId: React.FC = () => {
   const [manager] = useState(() => new SignupIdInstance());
@@ -17,7 +18,10 @@ const SignupId: React.FC = () => {
   const has = (id: string) => required.includes(id as never) || optional.includes(id as never);
   const showEmail = has("email");
   const showUsername = has("username");
-  const showPhone = has("phone");
+  const phoneRequired = required.includes("phone" as never);
+  const phoneOptional = optional.includes("phone" as never);
+  const showOptionalPhoneField = getExperimentConfigValue("show_phone_field", true);
+  const showPhone = phoneRequired || (phoneOptional && showOptionalPhoneField);
 
   const submittedFormData = manager.untrustedData?.submittedFormData as
     | { email?: string; username?: string; phone?: string }
@@ -100,7 +104,7 @@ const SignupId: React.FC = () => {
             countryLabel={countryLabel}
             onPickCountry={handlePickCountryCode}
             autoComplete="tel"
-            required={required.includes("phone" as never)}
+            required={phoneRequired}
             defaultValue={prefilledPhone}
             disabled={submitting}
           />
