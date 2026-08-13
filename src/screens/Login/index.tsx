@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import LoginInstance from "@auth0/auth0-acul-js/login";
 import { AuthScreen, Button, Checkbox, Input, SocialButtons } from "../../components/ui";
 import { getIdentifierFieldConfig } from "../../lib/identifierField";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const Login: React.FC = () => {
   const [manager] = useState(() => new LoginInstance());
@@ -14,6 +15,7 @@ const Login: React.FC = () => {
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const prefilledUsername = manager.screen.data?.username ?? "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
   const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -96,6 +98,7 @@ const Login: React.FC = () => {
           name="ulp-remember-me"
           label={texts.rememberMeText ?? "Remember me"}
           disabled={submitting}
+          defaultChecked={prefilledRememberMe}
         />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Sign in"}

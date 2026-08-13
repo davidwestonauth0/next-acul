@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import LoginPasswordInstance from "@auth0/auth0-acul-js/login-password";
 import { AuthScreen, Button, Checkbox, IdentityField, Input, SecondaryLink } from "../../components/ui";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
@@ -12,6 +13,7 @@ const LoginPassword: React.FC = () => {
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const username = (manager.screen.data as { username?: string } | undefined)?.username ?? "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -86,6 +88,7 @@ const LoginPassword: React.FC = () => {
           name="ulp-remember-me"
           label={texts.rememberMeText ?? "Remember me"}
           disabled={submitting}
+          defaultChecked={prefilledRememberMe}
         />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}

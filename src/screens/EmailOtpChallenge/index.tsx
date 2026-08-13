@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import EmailOtpChallengeInstance from "@auth0/auth0-acul-js/email-otp-challenge";
 import { AuthScreen, CodeForm } from "../../components/ui";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const EmailOtpChallenge: React.FC = () => {
   const [manager] = useState(() => new EmailOtpChallengeInstance());
   console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   return (
     <AuthScreen
@@ -23,6 +25,7 @@ const EmailOtpChallenge: React.FC = () => {
         resendText={texts.resendText ?? "Resend code"}
         showRememberMe
         rememberMeLabel={texts.rememberMeText}
+        defaultRememberMeChecked={prefilledRememberMe}
       />
     </AuthScreen>
   );

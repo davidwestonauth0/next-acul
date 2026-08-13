@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import LoginPasswordlessEmailInstance from "@auth0/auth0-acul-js/login-passwordless-email-code";
 import { AuthScreen, CodeForm } from "../../components/ui";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const PasswordlessEmail: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordlessEmailInstance());
@@ -14,6 +15,7 @@ const PasswordlessEmail: React.FC = () => {
     (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   return (
     <AuthScreen
@@ -40,6 +42,7 @@ const PasswordlessEmail: React.FC = () => {
         resendText={texts.resendText ?? "Resend code"}
         showRememberMe
         rememberMeLabel={texts.rememberMeText}
+        defaultRememberMeChecked={prefilledRememberMe}
       />
     </AuthScreen>
   );

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
 import { AuthScreen, Button, Checkbox, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getIdentifierFieldConfig } from "../../lib/identifierField";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const LoginId: React.FC = () => {
   const [manager] = useState(() => new LoginIdInstance());
@@ -16,6 +17,7 @@ const LoginId: React.FC = () => {
     (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
   const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
   const isSignupEnabled = manager.transaction.isSignupEnabled;
   const isPasskeyEnabled = manager.transaction.isPasskeyEnabled;
@@ -96,6 +98,7 @@ const LoginId: React.FC = () => {
           name="ulp-remember-me"
           label={texts.rememberMeText ?? "Remember me"}
           disabled={submitting}
+          defaultChecked={prefilledRememberMe}
         />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}

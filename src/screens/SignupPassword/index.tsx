@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
 import { AuthScreen, Button, Checkbox, IdentityField, Input, PasswordRequirements } from "../../components/ui";
 import { evaluatePasswordComplexity } from "../../lib/passwordComplexity";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupPassword: React.FC = () => {
   const [manager] = useState(() => new SignupPasswordInstance());
@@ -16,6 +17,7 @@ const SignupPassword: React.FC = () => {
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
   const identifier = data.email ?? data.username ?? data.phoneNumber ?? "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
   const complexityPolicy = manager.transaction.passwordComplexityPolicy;
   const passwordRules = evaluatePasswordComplexity(password, complexityPolicy);
 
@@ -92,6 +94,7 @@ const SignupPassword: React.FC = () => {
           name="ulp-remember-me"
           label={texts.rememberMeText ?? "Remember me"}
           disabled={submitting}
+          defaultChecked={prefilledRememberMe}
         />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Create account"}

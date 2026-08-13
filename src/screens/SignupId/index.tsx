@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
 import { AuthScreen, Button, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getExperimentConfigValue } from "../../lib/experiment";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupId: React.FC = () => {
   const [manager] = useState(() => new SignupIdInstance());
@@ -32,6 +33,7 @@ const SignupId: React.FC = () => {
   const prefilledEmail = submittedFormData?.email ?? loginHint ?? "";
   const prefilledUsername = submittedFormData?.username ?? "";
   const prefilledPhone = submittedFormData?.phone ?? "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   const countryCode = manager.transaction.countryCode;
   const countryPrefix = manager.transaction.countryPrefix;
@@ -125,6 +127,7 @@ const SignupId: React.FC = () => {
           name="ulp-remember-me"
           label={texts.rememberMeText ?? "Remember me"}
           disabled={submitting}
+          defaultChecked={prefilledRememberMe}
         />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}

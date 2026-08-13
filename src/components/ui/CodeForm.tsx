@@ -22,6 +22,7 @@ type CodeFormProps = {
   captchaLabel?: string;
   showRememberMe?: boolean;
   rememberMeLabel?: string;
+  defaultRememberMeChecked?: boolean;
 };
 
 export const CodeForm: React.FC<CodeFormProps> = ({
@@ -37,6 +38,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   captchaLabel,
   showRememberMe,
   rememberMeLabel,
+  defaultRememberMeChecked,
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const codeRef = useRef<OtpInputHandle>(null);
@@ -102,6 +104,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
           name="ulp-remember-me"
           label={rememberMeLabel ?? "Remember me"}
           disabled={submitting}
+          defaultChecked={defaultRememberMeChecked}
         />
       )}
       <Button type="submit" loading={submitting}>

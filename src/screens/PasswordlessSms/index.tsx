@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import LoginPasswordlessSmsInstance from "@auth0/auth0-acul-js/login-passwordless-sms-otp";
 import { AuthScreen, CodeForm } from "../../components/ui";
+import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const PasswordlessSms: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordlessSmsInstance());
   console.log(manager);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? { username: "", phone_number: "" };
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   return (
     <AuthScreen
@@ -40,6 +42,7 @@ const PasswordlessSms: React.FC = () => {
         captchaLabel={texts.captchaCodePlaceholder ?? "Captcha"}
         showRememberMe
         rememberMeLabel={texts.rememberMeText}
+        defaultRememberMeChecked={prefilledRememberMe}
       />
     </AuthScreen>
   );
