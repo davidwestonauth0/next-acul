@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
-import { AuthScreen, Button, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getExperimentConfigValue } from "../../lib/experiment";
 
 const SignupId: React.FC = () => {
@@ -11,6 +11,7 @@ const SignupId: React.FC = () => {
   const usernameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
+  const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const required = manager.transaction.requiredIdentifiers ?? [];
@@ -47,7 +48,8 @@ const SignupId: React.FC = () => {
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (showPhone && phoneRef.current?.value) payload.phone = phoneRef.current.value;
       if (manager.screen.isCaptchaAvailable) payload.captcha = captchaRef.current?.value ?? "";
-      await manager.signup({ ...payload, "ulp-test": "test" });
+      const rememberMe = rememberRef.current?.checked ?? false;
+      await manager.signup({ ...payload, "ulp-remember-me": rememberMe });
     } finally {
       setSubmitting(false);
     }
@@ -118,6 +120,12 @@ const SignupId: React.FC = () => {
             disabled={submitting}
           />
         )}
+        <Checkbox
+          ref={rememberRef}
+          name="ulp-remember-me"
+          label={texts.rememberMeText ?? "Remember me"}
+          disabled={submitting}
+        />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>

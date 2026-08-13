@@ -31,13 +31,15 @@ const PasswordlessSms: React.FC = () => {
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
         buttonText={texts.buttonText ?? "Continue"}
-        onSubmit={async (code) =>
-          manager.submitOTP({ username: data.username, code })
+        onSubmit={async (code, rememberMe) =>
+          manager.submitOTP({ username: data.username, code, "ulp-remember-me": rememberMe })
         }
         onResend={async () => manager.resendOTP()}
         resendText={texts.resendText ?? "Resend code"}
         showCaptcha={manager.screen.isCaptchaAvailable === true}
         captchaLabel={texts.captchaCodePlaceholder ?? "Captcha"}
+        showRememberMe
+        rememberMeLabel={texts.rememberMeText}
       />
     </AuthScreen>
   );

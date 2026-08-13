@@ -18,9 +18,11 @@ const EmailOtpChallenge: React.FC = () => {
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
         buttonText={texts.buttonText ?? "Verify"}
-        onSubmit={async (code) => manager.submitCode({ code })}
+        onSubmit={async (code, rememberMe) => manager.submitCode({ code, "ulp-remember-me": rememberMe })}
         onResend={async () => manager.resendCode()}
         resendText={texts.resendText ?? "Resend code"}
+        showRememberMe
+        rememberMeLabel={texts.rememberMeText}
       />
     </AuthScreen>
   );

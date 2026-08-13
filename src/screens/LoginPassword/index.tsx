@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import LoginPasswordInstance from "@auth0/auth0-acul-js/login-password";
-import { AuthScreen, Button, IdentityField, Input, SecondaryLink } from "../../components/ui";
+import { AuthScreen, Button, Checkbox, IdentityField, Input, SecondaryLink } from "../../components/ui";
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
@@ -8,6 +8,7 @@ const LoginPassword: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
+  const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const username = (manager.screen.data as { username?: string } | undefined)?.username ?? "";
@@ -18,7 +19,8 @@ const LoginPassword: React.FC = () => {
     try {
       const password = passwordRef.current?.value ?? "";
       const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
-      await manager.login({ username, password, captcha, "ulp-test": "test" });
+      const rememberMe = rememberRef.current?.checked ?? false;
+      await manager.login({ username, password, captcha, "ulp-remember-me": rememberMe });
     } finally {
       setSubmitting(false);
     }
@@ -79,6 +81,12 @@ const LoginPassword: React.FC = () => {
             disabled={submitting}
           />
         )}
+        <Checkbox
+          ref={rememberRef}
+          name="ulp-remember-me"
+          label={texts.rememberMeText ?? "Remember me"}
+          disabled={submitting}
+        />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>

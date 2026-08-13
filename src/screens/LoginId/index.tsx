@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
-import { AuthScreen, Button, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Checkbox, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getIdentifierFieldConfig } from "../../lib/identifierField";
 
 const LoginId: React.FC = () => {
@@ -9,6 +9,7 @@ const LoginId: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const usernameRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
+  const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const prefilledUsername =
@@ -31,7 +32,8 @@ const LoginId: React.FC = () => {
     try {
       const username = usernameRef.current?.value ?? prefilledUsername;
       const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
-      await manager.login({ username, captcha, "ulp-test": "test" });
+      const rememberMe = rememberRef.current?.checked ?? false;
+      await manager.login({ username, captcha, "ulp-remember-me": rememberMe });
     } finally {
       setSubmitting(false);
     }
@@ -89,6 +91,12 @@ const LoginId: React.FC = () => {
             hint={(manager.screen.captcha as { siteKey?: string } | undefined)?.siteKey ? `Site key: ${(manager.screen.captcha as { siteKey?: string }).siteKey}` : undefined}
           />
         )}
+        <Checkbox
+          ref={rememberRef}
+          name="ulp-remember-me"
+          label={texts.rememberMeText ?? "Remember me"}
+          disabled={submitting}
+        />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>

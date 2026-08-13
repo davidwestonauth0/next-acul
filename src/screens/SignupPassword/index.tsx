@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
-import { AuthScreen, Button, IdentityField, Input, PasswordRequirements } from "../../components/ui";
+import { AuthScreen, Button, Checkbox, IdentityField, Input, PasswordRequirements } from "../../components/ui";
 import { evaluatePasswordComplexity } from "../../lib/passwordComplexity";
 
 const SignupPassword: React.FC = () => {
@@ -11,6 +11,7 @@ const SignupPassword: React.FC = () => {
   const [pwTouched, setPwTouched] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
+  const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data ?? {};
@@ -24,13 +25,14 @@ const SignupPassword: React.FC = () => {
     try {
       const password = passwordRef.current?.value ?? "";
       const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
+      const rememberMe = rememberRef.current?.checked ?? false;
       await manager.signup({
         email: data.email,
         username: data.username,
         phoneNumber: data.phoneNumber,
         password,
         captcha,
-        "ulp-test": "test",
+        "ulp-remember-me": rememberMe,
       });
     } finally {
       setSubmitting(false);
@@ -85,6 +87,12 @@ const SignupPassword: React.FC = () => {
             disabled={submitting}
           />
         )}
+        <Checkbox
+          ref={rememberRef}
+          name="ulp-remember-me"
+          label={texts.rememberMeText ?? "Remember me"}
+          disabled={submitting}
+        />
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Create account"}
         </Button>

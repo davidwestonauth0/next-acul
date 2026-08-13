@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Button } from "./Button";
+import { Checkbox } from "./Checkbox";
 import { Input } from "./Input";
 import { IdentityField } from "./IdentityField";
 import { OtpInput, type OtpInputHandle } from "./OtpInput";
@@ -7,7 +8,7 @@ import { OtpInput, type OtpInputHandle } from "./OtpInput";
 type CodeFormProps = {
   label: string;
   buttonText: string;
-  onSubmit: (code: string) => Promise<void> | void;
+  onSubmit: (code: string, rememberMe: boolean) => Promise<void> | void;
   onResend?: () => Promise<void> | void;
   resendText?: string;
   resendDisabled?: boolean;
@@ -19,6 +20,8 @@ type CodeFormProps = {
   codeLength?: number;
   showCaptcha?: boolean;
   captchaLabel?: string;
+  showRememberMe?: boolean;
+  rememberMeLabel?: string;
 };
 
 export const CodeForm: React.FC<CodeFormProps> = ({
@@ -32,17 +35,21 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   codeLength = 6,
   showCaptcha,
   captchaLabel,
+  showRememberMe,
+  rememberMeLabel,
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const codeRef = useRef<OtpInputHandle>(null);
   const captchaRef = useRef<HTMLInputElement>(null);
+  const rememberRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     try {
       const code = codeRef.current?.value ?? "";
-      await onSubmit(code);
+      const rememberMe = rememberRef.current?.checked ?? false;
+      await onSubmit(code, rememberMe);
     } finally {
       setSubmitting(false);
     }
@@ -86,6 +93,14 @@ export const CodeForm: React.FC<CodeFormProps> = ({
           name="captcha"
           label={captchaLabel ?? "Captcha"}
           required
+          disabled={submitting}
+        />
+      )}
+      {showRememberMe && (
+        <Checkbox
+          ref={rememberRef}
+          name="ulp-remember-me"
+          label={rememberMeLabel ?? "Remember me"}
           disabled={submitting}
         />
       )}
