@@ -11,6 +11,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
 }) => {
   const [submitting, setSubmitting] = useState<ContinueOptions["type"] | "other" | null>(null);
   const texts = (phoneChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const phoneNumber = phoneChallengeManager.screen.data?.phoneNumber;
   const enrolledPhoneNumbers = phoneChallengeManager.user?.enrolledPhoneNumbers ?? [];
 
   const handleContinue = async (type: ContinueOptions["type"]) => {
@@ -45,7 +46,12 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
       manager={phoneChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Choose how to receive your code"}
-      subtitle={texts.description}
+      subtitle={
+        <>
+          {texts.description ?? "We'll send a code to"}{" "}
+          {phoneNumber && <strong className="text-foreground">{phoneNumber}</strong>}
+        </>
+      }
       errors={phoneChallengeManager.transaction.errors}
       footer={
         <button

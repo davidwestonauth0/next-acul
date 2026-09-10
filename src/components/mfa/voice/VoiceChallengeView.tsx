@@ -12,6 +12,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const texts = (voiceChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const phoneNumber = voiceChallengeManager.screen.data?.phoneNumber;
   const enrolledPhoneNumbers = voiceChallengeManager.user?.enrolledPhoneNumbers ?? [];
   const showLinkSms = voiceChallengeManager.screen.data?.showLinkSms;
 
@@ -68,7 +69,12 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
       manager={voiceChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Verify your identity"}
-      subtitle={texts.description ?? "Enter the code from the voice call."}
+      subtitle={
+        <>
+          {texts.description ?? "You'll receive a voice call at"}{" "}
+          {phoneNumber && <strong className="text-foreground">{phoneNumber}</strong>}
+        </>
+      }
       errors={voiceChallengeManager.transaction.errors}
       footer={
         <button

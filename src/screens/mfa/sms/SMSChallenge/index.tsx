@@ -8,6 +8,7 @@ const SMSChallenge: React.FC = () => {
   const [remember, setRemember] = useState(false);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data;
+  const enrolledPhoneNumbers = manager.user?.enrolledPhoneNumbers ?? [];
 
   return (
     <AuthScreen
@@ -42,6 +43,17 @@ const SMSChallenge: React.FC = () => {
         </div>
       }
     >
+      {enrolledPhoneNumbers.length > 1 && (
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={() => manager.pickSms()}
+            className="acul-link text-sm"
+          >
+            {texts.editText ?? "Use a different phone number"}
+          </button>
+        </div>
+      )}
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
         buttonText={texts.buttonText ?? "Verify"}
