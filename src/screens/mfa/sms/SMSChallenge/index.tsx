@@ -16,10 +16,10 @@ const SMSChallenge: React.FC = () => {
       eyebrow={texts.logoAltText ?? "Two-factor verification"}
       title={texts.title ?? "Verify by text message"}
       subtitle={
-        texts.description ??
-        (data?.phoneNumber
-          ? `We sent a code to ${data.phoneNumber}.`
-          : "We sent a verification code to your phone.")
+        <>
+          {texts.description ?? "We sent a verification code to"}{" "}
+          {data?.phoneNumber && <strong className="text-foreground">{data.phoneNumber}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
       footer={
