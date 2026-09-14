@@ -14,10 +14,10 @@ const VerifyPhone: React.FC = () => {
       eyebrow={texts.logoAltText ?? "Verify your phone"}
       title={texts.title ?? "Check your messages"}
       subtitle={
-        texts.description ??
-        (data.phone
-          ? `We sent a verification code to ${data.phone}.`
-          : "We sent you a verification code.")
+        <>
+          {texts.description ?? "We sent you a verification code."}{" "}
+          {data.phone && <strong className="text-foreground">{data.phone}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
       footer={

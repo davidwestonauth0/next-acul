@@ -16,10 +16,10 @@ const PasswordlessSms: React.FC = () => {
       eyebrow={texts.logoAltText ?? "One-time code"}
       title={texts.title ?? "Enter the code we sent"}
       subtitle={
-        texts.description ??
-        (data.phone_number
-          ? `Code sent to ${data.phone_number}.`
-          : "Check your messages for a one-time code.")
+        <>
+          {texts.description ?? "Check your messages for a one-time code."}{" "}
+          {data.phone_number && <strong className="text-foreground">{data.phone_number}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
       footer={

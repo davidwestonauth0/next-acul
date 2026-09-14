@@ -23,7 +23,10 @@ const PasswordlessEmail: React.FC = () => {
       eyebrow={texts.logoAltText ?? "One-time code"}
       title={texts.title ?? "Enter the code we sent"}
       subtitle={
-        texts.description ?? (email ? `Code sent to ${email}.` : "Check your inbox for a one-time code.")
+        <>
+          {texts.description ?? "Check your inbox for a one-time code."}{" "}
+          {email && <strong className="text-foreground">{email}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
       footer={

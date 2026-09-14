@@ -25,10 +25,10 @@ const ResetPasswordEmailScreen: React.FC = () => {
       eyebrow={texts.logoAltText ?? "Check your inbox"}
       title={texts.title ?? "Email on the way"}
       subtitle={
-        texts.description ??
-        (email
-          ? `If an account exists for ${email}, you'll receive a password reset link shortly.`
-          : "If an account exists, you'll receive a password reset link shortly.")
+        <>
+          {texts.description ?? "If an account exists, you'll receive a password reset link shortly."}{" "}
+          {email && <strong className="text-foreground">{email}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
     >

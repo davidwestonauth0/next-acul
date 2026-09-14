@@ -24,10 +24,10 @@ const PhoneIdentifierEnrollment: React.FC = () => {
       eyebrow={texts.logoAltText ?? "Verify your number"}
       title={texts.title ?? "How would you like to receive your code?"}
       subtitle={
-        texts.description ??
-        (phone
-          ? `We'll send a verification code to ${phone}.`
-          : "Choose how you'd like to receive your verification code.")
+        <>
+          {texts.description ?? "Choose how you'd like to receive your verification code."}{" "}
+          {phone && <strong className="text-foreground">{phone}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
       footer={

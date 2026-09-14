@@ -15,10 +15,10 @@ const EmailChallenge: React.FC = () => {
       eyebrow={texts.logoAltText ?? "Two-factor verification"}
       title={texts.title ?? "Verify by email"}
       subtitle={
-        texts.description ??
-        (data?.email
-          ? `We sent a verification code to ${data.email}.`
-          : "We sent a verification code to your email.")
+        <>
+          {texts.description ?? "We sent a verification code to your email."}{" "}
+          {data?.email && <strong className="text-foreground">{data.email}</strong>}
+        </>
       }
       errors={manager.transaction.errors}
       footer={
