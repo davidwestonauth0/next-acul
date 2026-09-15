@@ -8,6 +8,7 @@ const OTPChallenge: React.FC = () => {
   const [remember, setRemember] = useState(false);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data;
+  const hasAnotherMethod = (manager.user?.enrolledFactors?.length ?? 0) > 1;
 
   return (
     <AuthScreen
@@ -17,13 +18,15 @@ const OTPChallenge: React.FC = () => {
       subtitle={texts.description ?? "Enter the code from your authenticator app."}
       errors={manager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={() => manager.tryAnotherMethod()}
-          className="acul-link"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={() => manager.tryAnotherMethod()}
+            className="acul-link"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <CodeForm

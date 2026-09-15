@@ -17,6 +17,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
   const phoneNumber = smsChallengeManager.screen.data?.phoneNumber;
   const enrolledPhoneNumbers = smsChallengeManager.user?.enrolledPhoneNumbers ?? [];
   const showLinkVoice = smsChallengeManager.screen.data?.showLinkVoice;
+  const hasAnotherMethod = (smsChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -79,14 +80,16 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
       }
       errors={smsChallengeManager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={submitting}
-          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={submitting}
+            className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       {enrolledPhoneNumbers.length > 1 && (

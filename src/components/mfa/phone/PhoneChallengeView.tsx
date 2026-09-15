@@ -13,6 +13,7 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
   const texts = (phoneChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const phoneNumber = phoneChallengeManager.screen.data?.phoneNumber;
   const enrolledPhoneNumbers = phoneChallengeManager.user?.enrolledPhoneNumbers ?? [];
+  const hasAnotherMethod = (phoneChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleContinue = async (type: ContinueOptions["type"]) => {
     setSubmitting(type);
@@ -54,14 +55,16 @@ export const PhoneChallengeView: React.FC<PhoneChallengeViewProps> = ({
       }
       errors={phoneChallengeManager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={submitting !== null}
-          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={submitting !== null}
+            className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       {enrolledPhoneNumbers.length > 1 && (

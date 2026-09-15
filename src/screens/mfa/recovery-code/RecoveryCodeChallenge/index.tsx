@@ -8,6 +8,7 @@ const RecoveryCodeChallenge: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const codeRef = useRef<HTMLInputElement>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const hasAnotherMethod = (manager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,13 +28,15 @@ const RecoveryCodeChallenge: React.FC = () => {
       subtitle={texts.description ?? "Use one of your saved recovery codes to continue."}
       errors={manager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={() => manager.tryAnotherMethod()}
-          className="acul-link"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={() => manager.tryAnotherMethod()}
+            className="acul-link"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <form onSubmit={handleSubmit} noValidate>

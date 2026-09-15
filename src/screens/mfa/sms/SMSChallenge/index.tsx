@@ -9,6 +9,7 @@ const SMSChallenge: React.FC = () => {
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data;
   const enrolledPhoneNumbers = manager.user?.enrolledPhoneNumbers ?? [];
+  const hasAnotherMethod = (manager.user?.enrolledFactors?.length ?? 0) > 1;
 
   return (
     <AuthScreen
@@ -33,13 +34,15 @@ const SMSChallenge: React.FC = () => {
               {texts.callNumberText ?? "Receive a phone call instead"}
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => manager.tryAnotherMethod()}
-            className="acul-link text-left"
-          >
-            {texts.pickAuthenticatorText ?? "Try another method"}
-          </button>
+          {hasAnotherMethod && (
+            <button
+              type="button"
+              onClick={() => manager.tryAnotherMethod()}
+              className="acul-link text-left"
+            >
+              {texts.pickAuthenticatorText ?? "Try another method"}
+            </button>
+          )}
         </div>
       }
     >

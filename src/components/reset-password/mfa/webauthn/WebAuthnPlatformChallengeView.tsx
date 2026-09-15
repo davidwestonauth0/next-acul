@@ -11,6 +11,7 @@ export const WebAuthnPlatformChallengeView: React.FC<WebAuthnPlatformChallengeVi
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const texts = (webauthnPlatformChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const hasAnotherMethod = (webauthnPlatformChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,14 +44,16 @@ export const WebAuthnPlatformChallengeView: React.FC<WebAuthnPlatformChallengeVi
       }
       errors={webauthnPlatformChallengeManager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={submitting}
-          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={submitting}
+            className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <form onSubmit={handleSubmit}>

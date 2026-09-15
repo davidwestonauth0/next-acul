@@ -12,6 +12,7 @@ export const WebAuthnRoamingChallengeView: React.FC<WebAuthnRoamingChallengeView
   const [submitting, setSubmitting] = useState(false);
   const texts = (webauthnRoamingChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const webauthnType = webauthnRoamingChallengeManager.screen?.data?.webauthnType;
+  const hasAnotherMethod = (webauthnRoamingChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -50,14 +51,16 @@ export const WebAuthnRoamingChallengeView: React.FC<WebAuthnRoamingChallengeView
       }
       errors={webauthnRoamingChallengeManager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={submitting}
-          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={submitting}
+            className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <form onSubmit={handleSubmit}>

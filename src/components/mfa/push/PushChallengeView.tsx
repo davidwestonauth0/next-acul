@@ -13,6 +13,9 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
   const pollInterval = useRef<number>(0);
   const texts = (pushChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const { deviceName, showRememberDevice } = pushChallengeManager.screen.data ?? {};
+  const enrolledFactors = pushChallengeManager.user?.enrolledFactors ?? [];
+  const hasAnotherMethod = enrolledFactors.length > 1;
+  const allowCodeFallback = enrolledFactors.includes("otp");
 
   useEffect(() => {
     const savedFormData = pushChallengeManager.untrustedData?.submittedFormData;
@@ -77,14 +80,16 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
       }
       errors={pushChallengeManager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={submitting}
-          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={submitting}
+            className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <div className="flex flex-col items-center justify-center py-8">
@@ -105,9 +110,11 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
           {texts.rememberMeText ?? "Remember this device"}
         </label>
       )}
-      <Button variant="secondary" onClick={handleEnterCodeManually} disabled={submitting}>
-        {texts.enterCodeManuallyText ?? "Enter code instead"}
-      </Button>
+      {allowCodeFallback && (
+        <Button variant="secondary" onClick={handleEnterCodeManually} disabled={submitting}>
+          {texts.enterCodeManuallyText ?? "Enter code instead"}
+        </Button>
+      )}
       <div className="mt-3 text-sm text-center">
         <button
           type="button"

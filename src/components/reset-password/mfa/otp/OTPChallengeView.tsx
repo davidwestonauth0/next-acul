@@ -14,6 +14,7 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const texts = (otpChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const hasAnotherMethod = (otpChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,14 +45,16 @@ export const OTPChallengeView: React.FC<OTPChallengeViewProps> = ({
       subtitle={texts.description ?? "Enter the code from your authenticator app."}
       errors={otpChallengeManager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={handleTryAnotherMethod}
-          disabled={submitting}
-          className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={handleTryAnotherMethod}
+            disabled={submitting}
+            className="acul-link disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <form onSubmit={handleSubmit} noValidate>

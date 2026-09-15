@@ -8,6 +8,7 @@ const EmailChallenge: React.FC = () => {
   const [remember, setRemember] = useState(false);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const data = manager.screen.data;
+  const hasAnotherMethod = (manager.user?.enrolledFactors?.length ?? 0) > 1;
 
   return (
     <AuthScreen
@@ -22,13 +23,15 @@ const EmailChallenge: React.FC = () => {
       }
       errors={manager.transaction.errors}
       footer={
-        <button
-          type="button"
-          onClick={() => manager.tryAnotherMethod()}
-          className="acul-link"
-        >
-          {texts.pickAuthenticatorText ?? "Try another method"}
-        </button>
+        hasAnotherMethod && (
+          <button
+            type="button"
+            onClick={() => manager.tryAnotherMethod()}
+            className="acul-link"
+          >
+            {texts.pickAuthenticatorText ?? "Try another method"}
+          </button>
+        )
       }
     >
       <CodeForm

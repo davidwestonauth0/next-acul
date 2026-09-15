@@ -11,6 +11,7 @@ export const WebAuthnErrorView: React.FC<WebAuthnErrorViewProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const texts = (webauthnErrorManager.screen.texts ?? {}) as Record<string, string>;
   const data = webauthnErrorManager.screen.data;
+  const hasAnotherMethod = (webauthnErrorManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleTryAgain = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -58,14 +59,16 @@ export const WebAuthnErrorView: React.FC<WebAuthnErrorViewProps> = ({
       errors={webauthnErrorManager.transaction.errors}
       footer={
         <div className="flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={handleTryAnotherMethod}
-            disabled={submitting}
-            className="acul-link text-left disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {texts.tryAnotherMethodButtonText ?? "Try another method"}
-          </button>
+          {hasAnotherMethod && (
+            <button
+              type="button"
+              onClick={handleTryAnotherMethod}
+              disabled={submitting}
+              className="acul-link text-left disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {texts.tryAnotherMethodButtonText ?? "Try another method"}
+            </button>
+          )}
           <button
             type="button"
             onClick={handleUsePassword}
