@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
 import { AuthScreen, Button, Checkbox, IdentityField, Input, PasswordRequirements, SecondaryLink } from "../../components/ui";
+import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupPassword: React.FC = () => {
@@ -17,7 +18,7 @@ const SignupPassword: React.FC = () => {
   const data = manager.screen.data ?? {};
   const identifier = data.email ?? data.username ?? data.phoneNumber ?? "";
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
-  const passwordRules = manager.validatePassword(password).results;
+  const passwordRules = evaluatePasswordPolicy(password, manager.transaction.passwordPolicy);
   const showSkipPassword = data.showSkipPassword === true;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -81,7 +82,7 @@ const SignupPassword: React.FC = () => {
           autoComplete="new-password"
           autoFocus
           required
-          minLength={manager.transaction.passwordComplexityPolicy?.min_length}
+          minLength={manager.transaction.passwordPolicy?.minLength}
           disabled={submitting}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
