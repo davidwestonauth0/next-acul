@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
 import SignupPasswordInstance from "@auth0/auth0-acul-js/signup-password";
-import { AuthScreen, Button, Checkbox, IdentityField, Input, PasswordRequirements } from "../../components/ui";
-import { evaluatePasswordComplexity } from "../../lib/passwordComplexity";
+import { AuthScreen, Button, Checkbox, IdentityField, Input, PasswordRequirements, SecondaryLink } from "../../components/ui";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupPassword: React.FC = () => {
@@ -18,8 +17,8 @@ const SignupPassword: React.FC = () => {
   const data = manager.screen.data ?? {};
   const identifier = data.email ?? data.username ?? data.phoneNumber ?? "";
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
-  const complexityPolicy = manager.transaction.passwordComplexityPolicy;
-  const passwordRules = evaluatePasswordComplexity(password, complexityPolicy);
+  const passwordRules = manager.validatePassword(password).results;
+  const showSkipPassword = data.showSkipPassword === true;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,6 +35,16 @@ const SignupPassword: React.FC = () => {
         captcha,
         "ulp-remember-me": rememberMe,
       });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSkipPassword = async () => {
+    setSubmitting(true);
+    try {
+      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
+      await manager.skipPassword(captcha ? { captcha } : undefined);
     } finally {
       setSubmitting(false);
     }
@@ -72,7 +81,7 @@ const SignupPassword: React.FC = () => {
           autoComplete="new-password"
           autoFocus
           required
-          minLength={complexityPolicy?.min_length}
+          minLength={manager.transaction.passwordComplexityPolicy?.min_length}
           disabled={submitting}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -99,6 +108,13 @@ const SignupPassword: React.FC = () => {
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Create account"}
         </Button>
+        {showSkipPassword && (
+          <SecondaryLink
+            label={texts.skipPasswordText ?? "Skip for now"}
+            onClick={handleSkipPassword}
+            className="mt-3"
+          />
+        )}
       </form>
     </AuthScreen>
   );
