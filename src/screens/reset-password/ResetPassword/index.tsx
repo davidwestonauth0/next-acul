@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import ResetPasswordInstance from "@auth0/auth0-acul-js/reset-password";
 import { AuthScreen, Button, Input, PasswordRequirements } from "../../../components/ui";
-import { evaluatePasswordComplexity } from "../../../lib/passwordComplexity";
+import { evaluatePasswordPolicy } from "../../../lib/passwordPolicy";
 
 const ResetPassword: React.FC = () => {
   const [manager] = useState(() => new ResetPasswordInstance());
@@ -14,8 +14,7 @@ const ResetPassword: React.FC = () => {
   const confirmRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const complexityPolicy = manager.transaction.passwordComplexityPolicy;
-  const passwordRules = evaluatePasswordComplexity(password, complexityPolicy);
+  const passwordRules = evaluatePasswordPolicy(password, manager.transaction.passwordPolicy);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -51,7 +50,7 @@ const ResetPassword: React.FC = () => {
           autoComplete="new-password"
           autoFocus
           required
-          minLength={complexityPolicy?.min_length}
+          minLength={manager.transaction.passwordPolicy?.minLength}
           disabled={submitting}
           value={password}
           onChange={(e) => setPassword(e.target.value)}

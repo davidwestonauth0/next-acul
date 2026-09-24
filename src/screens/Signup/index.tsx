@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupInstance from "@auth0/auth0-acul-js/signup";
 import { AuthScreen, Button, Input, PasswordRequirements, SocialButtons } from "../../components/ui";
-import { evaluatePasswordComplexity } from "../../lib/passwordComplexity";
+import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 const Signup: React.FC = () => {
   const [manager] = useState(() => new SignupInstance());
@@ -19,8 +19,7 @@ const Signup: React.FC = () => {
   const required = manager.transaction.requiredIdentifiers ?? [];
   const optional = manager.transaction.optionalIdentifiers ?? [];
   const has = (id: string) => required.includes(id as never) || optional.includes(id as never);
-  const complexityPolicy = manager.transaction.passwordComplexityPolicy;
-  const passwordRules = evaluatePasswordComplexity(password, complexityPolicy);
+  const passwordRules = evaluatePasswordPolicy(password, manager.transaction.passwordPolicy);
 
   const submittedFormData = manager.untrustedData?.submittedFormData as
     | { email?: string; username?: string; phoneNumber?: string }
@@ -117,7 +116,7 @@ const Signup: React.FC = () => {
           label={texts.passwordPlaceholder ?? "Password"}
           autoComplete="new-password"
           required
-          minLength={complexityPolicy?.min_length}
+          minLength={manager.transaction.passwordPolicy?.minLength}
           disabled={submitting}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
