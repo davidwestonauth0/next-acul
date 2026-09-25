@@ -22,7 +22,13 @@ const MfaLoginOptionsScreen: React.FC = () => {
   console.log(manager);
   const [submitting, setSubmitting] = useState<string | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const factors = manager.screen.data?.enrolled_factors ?? [];
+  // `screen.data.enrolled_factors` isn't always populated by Auth0 (e.g. observed null
+  // on the reset-password journey), so fall back to `user.enrolledFactors`. That list
+  // reports OOB (push/sms/voice) authenticators by their `oob_channel` value, and Guardian
+  // push notifications use the channel name "auth0" rather than "push-notification".
+  const factors = (manager.screen.data?.enrolled_factors ?? manager.user.enrolledFactors ?? []).map(
+    (factor) => (factor === "auth0" ? "push-notification" : factor)
+  );
 
   const handleSelect = async (factor: string) => {
     setSubmitting(factor);
