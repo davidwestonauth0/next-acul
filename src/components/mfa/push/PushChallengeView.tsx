@@ -24,11 +24,6 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
     }
   }, [pushChallengeManager]);
 
-  // Reverted to interval-based continue() polling — pollingManager() was
-  // tried as a fix for the sibling reset-password screen, but it broke
-  // THIS screen too (push accepted, front end never reacted), confirming
-  // this setInterval(continue) pattern is the one that actually works,
-  // not a bug to route around.
   const startPolling = useCallback(() => {
     pushChallengeManager.continue({ rememberDevice });
   }, [pushChallengeManager, rememberDevice]);

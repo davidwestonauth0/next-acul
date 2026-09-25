@@ -24,21 +24,8 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
     }
   }, [pushChallengeManager]);
 
-  // Back to the original interval-based continue() polling — this IS the
-  // intended mechanism for this screen (confirmed: switching to
-  // pollingManager() didn't fix anything; it broke the sibling login-flow
-  // screen too, which had been working fine with this exact pattern).
-  //
-  // The real bug is narrower: this screen's own continue() (per its
-  // source, @auth0/auth0-acul-js/screens/reset-password-mfa-push-challenge-push)
-  // submits with NO "action" field, unlike every other method on the same
-  // class (resendPushNotification/enterCodeManually/tryAnotherMethod, and
-  // unlike the sibling login-flow screen's OWN continue(), which sets
-  // action:"continue" on every call) — an asymmetry in the SDK's generated
-  // code. Passing action: "continue" explicitly here compensates for it
-  // without needing to wait on an upstream SDK fix.
   const startPolling = useCallback(() => {
-    pushChallengeManager.continue({ rememberDevice, action: "continue" });
+    pushChallengeManager.continue({ rememberDevice });
   }, [pushChallengeManager, rememberDevice]);
 
   useEffect(() => {
