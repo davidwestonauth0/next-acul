@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AuthScreen, Button } from "../../ui";
 
 type PushChallengeViewProps = {
@@ -10,7 +10,12 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const [rememberDevice, setRememberDevice] = useState(false);
-  const pollInterval = useRef<number>(0);
+  // Ref, not state — startPolling()'s onCompleted closure below needs to
+  // read whatever the checkbox is set to AT THE MOMENT the push is
+  // approved, not whatever it was when polling started.
+  const rememberDeviceRef = useRef(rememberDevice);
+  rememberDeviceRef.current = rememberDevice;
+  const pollingControlRef = useRef<{ startPolling: () => void; stopPolling: () => void } | null>(null);
   const texts = (pushChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const { deviceName, showRememberDevice } = pushChallengeManager.screen.data ?? {};
   const enrolledFactors = pushChallengeManager.user?.enrolledFactors ?? [];
@@ -24,15 +29,25 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
     }
   }, [pushChallengeManager]);
 
-  const startPolling = useCallback(() => {
-    pushChallengeManager.continue({ rememberDevice });
-  }, [pushChallengeManager, rememberDevice]);
-
+  // The SDK's own polling primitive — NOT pushChallengeManager.continue()
+  // called on a setInterval. continue() submits the "user tapped continue"
+  // form action to Auth0's server; calling it repeatedly on a timer (the
+  // previous approach here) submits that action every 5s regardless of
+  // whether the push was actually approved yet, fighting the server's own
+  // transaction state. pollingManager()'s onCompleted fires exactly once,
+  // only once approval is detected — continue() belongs there, matching
+  // the SDK's own documented usage.
   useEffect(() => {
-    clearInterval(pollInterval.current);
-    pollInterval.current = window.setInterval(startPolling, 5000);
-    return () => clearInterval(pollInterval.current);
-  }, [startPolling]);
+    const control = pushChallengeManager.pollingManager({
+      intervalMs: 5000,
+      onCompleted: () => {
+        pushChallengeManager.continue({ rememberDevice: rememberDeviceRef.current });
+      },
+    });
+    pollingControlRef.current = control;
+    control.startPolling();
+    return () => control.stopPolling();
+  }, [pushChallengeManager]);
 
   const handleResend = async () => {
     setSubmitting(true);

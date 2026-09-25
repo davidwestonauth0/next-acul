@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AuthScreen, Button } from "../../../ui";
 
 type PushChallengeViewProps = {
@@ -10,7 +10,12 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const [rememberDevice, setRememberDevice] = useState(false);
-  const pollInterval = useRef<number>(0);
+  // Ref, not state — startPolling()'s onCompleted closure below needs to
+  // read whatever the checkbox is set to AT THE MOMENT the push is
+  // approved, not whatever it was when polling started.
+  const rememberDeviceRef = useRef(rememberDevice);
+  rememberDeviceRef.current = rememberDevice;
+  const pollingControlRef = useRef<{ startPolling: () => void; stopPolling: () => void } | null>(null);
   const texts = (pushChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const { deviceName, showRememberDevice } = pushChallengeManager.screen.data ?? {};
   const enrolledFactors = pushChallengeManager.user?.enrolledFactors ?? [];
@@ -24,15 +29,31 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
     }
   }, [pushChallengeManager]);
 
-  const startPolling = useCallback(() => {
-    pushChallengeManager.continue({ rememberDevice });
-  }, [pushChallengeManager, rememberDevice]);
-
+  // The SDK's own polling primitive — NOT pushChallengeManager.continue()
+  // called on a setInterval. This screen's continue() (per the SDK's own
+  // source, @auth0/auth0-acul-js/screens/reset-password-mfa-push-challenge-push)
+  // submits its form data with NO "action" field at all — unlike the
+  // sibling login-flow screen's continue(), which sets action:"continue"
+  // on every call. Repeatedly submitting a form action-less request every
+  // 5 seconds (the previous approach here) was corrupting this
+  // transaction's state server-side, surfacing as
+  // "mfa-push-verify-authenticator-error" and the screen never advancing
+  // even after the push itself was genuinely approved (confirmed via
+  // gd_auth_succeed in the tenant logs). pollingManager()'s onCompleted
+  // fires exactly once, only once approval is detected — continue()
+  // belongs there, matching the SDK's own documented usage, and is never
+  // called speculatively while still pending.
   useEffect(() => {
-    clearInterval(pollInterval.current);
-    pollInterval.current = window.setInterval(startPolling, 5000);
-    return () => clearInterval(pollInterval.current);
-  }, [startPolling]);
+    const control = pushChallengeManager.pollingManager({
+      intervalMs: 5000,
+      onCompleted: () => {
+        pushChallengeManager.continue({ rememberDevice: rememberDeviceRef.current });
+      },
+    });
+    pollingControlRef.current = control;
+    control.startPolling();
+    return () => control.stopPolling();
+  }, [pushChallengeManager]);
 
   const handleResend = async () => {
     setSubmitting(true);
