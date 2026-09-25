@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AuthScreen, Button } from "../../ui";
 
 type PushChallengeViewProps = {
@@ -10,7 +10,9 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const [rememberDevice, setRememberDevice] = useState(false);
-  const pollInterval = useRef<number>(0);
+  const [pollError, setPollError] = useState<string | null>(null);
+  const rememberDeviceRef = useRef(rememberDevice);
+  rememberDeviceRef.current = rememberDevice;
   const texts = (pushChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const { deviceName, showRememberDevice } = pushChallengeManager.screen.data ?? {};
   const enrolledFactors = pushChallengeManager.user?.enrolledFactors ?? [];
@@ -24,15 +26,18 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
     }
   }, [pushChallengeManager]);
 
-  const startPolling = useCallback(() => {
-    pushChallengeManager.continue({ rememberDevice });
-  }, [pushChallengeManager, rememberDevice]);
-
   useEffect(() => {
-    clearInterval(pollInterval.current);
-    pollInterval.current = window.setInterval(startPolling, 5000);
-    return () => clearInterval(pollInterval.current);
-  }, [startPolling]);
+    const polling = pushChallengeManager.pollingManager({
+      onCompleted: () => {
+        pushChallengeManager.continue({ rememberDevice: rememberDeviceRef.current });
+      },
+      onError: (error: { message?: string }) => {
+        setPollError(error?.message ?? "Something went wrong while checking for approval.");
+      },
+    });
+    polling.startPolling();
+    return () => polling.stopPolling();
+  }, [pushChallengeManager]);
 
   const handleResend = async () => {
     setSubmitting(true);
@@ -97,6 +102,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
         <p className="mt-4 text-sm text-muted-foreground text-center">
           {texts.placeholder ?? "Approve the request in the app."}
         </p>
+        {pollError && <p className="mt-2 text-sm text-destructive text-center">{pollError}</p>}
       </div>
       {showRememberDevice && (
         <label className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
