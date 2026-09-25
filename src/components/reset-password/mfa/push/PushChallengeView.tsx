@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { AuthScreen, Button } from "../../../ui";
 
 type PushChallengeViewProps = {
@@ -10,12 +10,7 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const [rememberDevice, setRememberDevice] = useState(false);
-  // Ref, not state — startPolling()'s onCompleted closure below needs to
-  // read whatever the checkbox is set to AT THE MOMENT the push is
-  // approved, not whatever it was when polling started.
-  const rememberDeviceRef = useRef(rememberDevice);
-  rememberDeviceRef.current = rememberDevice;
-  const pollingControlRef = useRef<{ startPolling: () => void; stopPolling: () => void } | null>(null);
+  const pollInterval = useRef<number>(0);
   const texts = (pushChallengeManager.screen.texts ?? {}) as Record<string, string>;
   const { deviceName, showRememberDevice } = pushChallengeManager.screen.data ?? {};
   const enrolledFactors = pushChallengeManager.user?.enrolledFactors ?? [];
@@ -29,31 +24,28 @@ export const PushChallengeView: React.FC<PushChallengeViewProps> = ({
     }
   }, [pushChallengeManager]);
 
-  // The SDK's own polling primitive — NOT pushChallengeManager.continue()
-  // called on a setInterval. This screen's continue() (per the SDK's own
+  // Back to the original interval-based continue() polling — this IS the
+  // intended mechanism for this screen (confirmed: switching to
+  // pollingManager() didn't fix anything; it broke the sibling login-flow
+  // screen too, which had been working fine with this exact pattern).
+  //
+  // The real bug is narrower: this screen's own continue() (per its
   // source, @auth0/auth0-acul-js/screens/reset-password-mfa-push-challenge-push)
-  // submits its form data with NO "action" field at all — unlike the
-  // sibling login-flow screen's continue(), which sets action:"continue"
-  // on every call. Repeatedly submitting a form action-less request every
-  // 5 seconds (the previous approach here) was corrupting this
-  // transaction's state server-side, surfacing as
-  // "mfa-push-verify-authenticator-error" and the screen never advancing
-  // even after the push itself was genuinely approved (confirmed via
-  // gd_auth_succeed in the tenant logs). pollingManager()'s onCompleted
-  // fires exactly once, only once approval is detected — continue()
-  // belongs there, matching the SDK's own documented usage, and is never
-  // called speculatively while still pending.
+  // submits with NO "action" field, unlike every other method on the same
+  // class (resendPushNotification/enterCodeManually/tryAnotherMethod, and
+  // unlike the sibling login-flow screen's OWN continue(), which sets
+  // action:"continue" on every call) — an asymmetry in the SDK's generated
+  // code. Passing action: "continue" explicitly here compensates for it
+  // without needing to wait on an upstream SDK fix.
+  const startPolling = useCallback(() => {
+    pushChallengeManager.continue({ rememberDevice, action: "continue" });
+  }, [pushChallengeManager, rememberDevice]);
+
   useEffect(() => {
-    const control = pushChallengeManager.pollingManager({
-      intervalMs: 5000,
-      onCompleted: () => {
-        pushChallengeManager.continue({ rememberDevice: rememberDeviceRef.current });
-      },
-    });
-    pollingControlRef.current = control;
-    control.startPolling();
-    return () => control.stopPolling();
-  }, [pushChallengeManager]);
+    clearInterval(pollInterval.current);
+    pollInterval.current = window.setInterval(startPolling, 5000);
+    return () => clearInterval(pollInterval.current);
+  }, [startPolling]);
 
   const handleResend = async () => {
     setSubmitting(true);
