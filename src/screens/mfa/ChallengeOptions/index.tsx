@@ -22,7 +22,7 @@ const MfaLoginOptionsScreen: React.FC = () => {
   console.log(manager);
   const [submitting, setSubmitting] = useState<string | null>(null);
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const factors = manager.tenant.enabledFactors ?? [];
+  const factors = manager.screen.data?.enrolled_factors ?? [];
 
   const handleSelect = async (factor: string) => {
     setSubmitting(factor);
