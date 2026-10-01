@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "started": {
+      "type": "boolean"
+    },
+    "opened": {
+      "type": "boolean"
+    },
+    "blocked": {
+      "type": "boolean"
+    },
+    "errorMessage": {
+      "type": ["string", "null"]
+    }
+  }
+}

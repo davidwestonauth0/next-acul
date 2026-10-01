@@ -1,11 +1,11 @@
 import React, { useRef, useState } from "react";
 import PhoneInput from "react-country-phone-input";
-import { AuthScreen, Button, Input } from "../../ui";
+import { AuthScreen, Button, Captcha, Input } from "../../ui";
 import "react-country-phone-input/lib/style.css";
 
 type SMSEnrollViewProps = {
   smsEnrollManager: any;
-  onContinue: (phone: string) => void;
+  onContinue: (phone: string, captcha: string) => void;
 };
 
 export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
@@ -14,6 +14,7 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
 }) => {
   const phoneRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const texts = (smsEnrollManager.screen.texts ?? {}) as Record<string, string>;
   const country = (smsEnrollManager.transaction.countryCode || "us").toLowerCase();
   const prefix = smsEnrollManager.transaction.countryPrefix || "1";
@@ -23,7 +24,7 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
     setSubmitting(true);
     try {
       const phone = phoneRef.current?.value ?? "";
-      await onContinue(phone);
+      await onContinue(phone, captcha);
     } finally {
       setSubmitting(false);
     }
@@ -81,6 +82,9 @@ export const SMSEnrollView: React.FC<SMSEnrollViewProps> = ({
           required
           disabled={submitting}
         />
+        {smsEnrollManager.screen.isCaptchaAvailable && smsEnrollManager.screen.captchaSiteKey && (
+          <Captcha siteKey={smsEnrollManager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        )}
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>

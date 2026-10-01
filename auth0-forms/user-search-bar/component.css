@@ -1,0 +1,77 @@
+.af-user-search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  width: 100%;
+}
+
+.af-user-search-bar-input-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.af-user-search-bar-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  color: var(--label-font-color);
+  pointer-events: none;
+}
+
+.af-user-search-bar-input {
+  width: 100%;
+  padding-left: 36px !important;
+}
+
+.af-user-search-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.af-user-search-bar-searchby-label {
+  font-size: var(--label-font-size);
+  color: var(--label-font-color);
+}
+
+.af-user-search-bar-select {
+  border: 1px solid var(--input-border-color, var(--field-border-color));
+  border-radius: var(--field-border-radius, 6px);
+  background: var(--input-background-color, transparent);
+  color: var(--field-font-color, inherit);
+  padding: 6px 8px;
+  font-size: var(--label-font-size);
+}
+
+.af-user-search-bar-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid var(--input-border-color, var(--field-border-color));
+  border-radius: var(--field-border-radius, 6px);
+  padding: 6px 10px;
+  font-size: var(--label-font-size);
+  color: var(--label-font-color);
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.af-user-search-bar-reset--visible {
+  visibility: visible;
+}
+
+.af-user-search-bar-reset:hover {
+  filter: brightness(0.96);
+}
+
+.af-user-search-bar--focused .af-user-search-bar-input-wrap {
+  box-shadow: 0 0 0 var(--outline-width) var(--outline-color);
+  border-radius: var(--field-border-radius, 6px);
+}

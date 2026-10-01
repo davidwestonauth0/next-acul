@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["idle", "waiting", "success", "error"]
+    },
+    "attempts": {
+      "type": "number"
+    },
+    "errorCode": {
+      "type": ["string", "null"]
+    },
+    "errorMessage": {
+      "type": ["string", "null"]
+    },
+    "requestId": {
+      "type": ["string", "null"]
+    }
+  }
+}

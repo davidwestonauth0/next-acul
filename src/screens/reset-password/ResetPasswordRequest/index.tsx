@@ -1,13 +1,13 @@
 import React, { useRef, useState } from "react";
 import ResetPasswordRequestInstance from "@auth0/auth0-acul-js/reset-password-request";
-import { AuthScreen, Button, Input } from "../../../components/ui";
+import { AuthScreen, Button, Captcha, Input } from "../../../components/ui";
 
 const ResetPasswordRequest: React.FC = () => {
   const [manager] = useState(() => new ResetPasswordRequestInstance());
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const usernameRef = useRef<HTMLInputElement>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const prefill =
@@ -23,8 +23,10 @@ const ResetPasswordRequest: React.FC = () => {
     setSubmitting(true);
     try {
       const username = usernameRef.current?.value ?? "";
-      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
-      await manager.resetPassword({ username, captcha });
+      await manager.resetPassword({
+        username,
+        ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
+      });
     } finally {
       setSubmitting(false);
     }
@@ -55,14 +57,8 @@ const ResetPasswordRequest: React.FC = () => {
           required
           disabled={submitting}
         />
-        {manager.screen.isCaptchaAvailable && (
-          <Input
-            ref={captchaRef}
-            name="captcha"
-            label={texts.captchaCodePlaceholder ?? "Captcha"}
-            required
-            disabled={submitting}
-          />
+        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
+          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Send reset link"}

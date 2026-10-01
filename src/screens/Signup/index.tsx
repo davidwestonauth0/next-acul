@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import SignupInstance from "@auth0/auth0-acul-js/signup";
-import { AuthScreen, Button, Input, PasswordRequirements, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Captcha, Input, PasswordRequirements, SocialButtons } from "../../components/ui";
 import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 const Signup: React.FC = () => {
@@ -9,11 +9,11 @@ const Signup: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [password, setPassword] = useState("");
   const [pwTouched, setPwTouched] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const emailRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const required = manager.transaction.requiredIdentifiers ?? [];
@@ -39,7 +39,7 @@ const Signup: React.FC = () => {
       if (has("username") && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (has("phone") && phoneRef.current?.value) payload.phoneNumber = phoneRef.current.value;
       if (passwordRef.current?.value) payload.password = passwordRef.current.value;
-      if (manager.screen.isCaptchaAvailable) payload.captcha = captchaRef.current?.value ?? "";
+      if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;
       await manager.signup(payload);
     } finally {
       setSubmitting(false);
@@ -124,14 +124,8 @@ const Signup: React.FC = () => {
           containerClassName={passwordRules.length ? "mb-3" : undefined}
         />
         <PasswordRequirements rules={passwordRules} show={pwTouched || password.length > 0} />
-        {manager.screen.isCaptchaAvailable && (
-          <Input
-            ref={captchaRef}
-            name="captcha"
-            label={texts.captchaCodePlaceholder ?? "Captcha"}
-            required
-            disabled={submitting}
-          />
+        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
+          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Create account"}

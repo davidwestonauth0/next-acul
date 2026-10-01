@@ -1,14 +1,14 @@
 import React, { useRef, useState } from "react";
 import LoginPasswordInstance from "@auth0/auth0-acul-js/login-password";
-import { AuthScreen, Button, Checkbox, IdentityField, Input, SecondaryLink } from "../../components/ui";
+import { AuthScreen, Button, Captcha, Checkbox, IdentityField, Input, SecondaryLink } from "../../components/ui";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const LoginPassword: React.FC = () => {
   const [manager] = useState(() => new LoginPasswordInstance());
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const passwordRef = useRef<HTMLInputElement>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
@@ -20,9 +20,13 @@ const LoginPassword: React.FC = () => {
     setSubmitting(true);
     try {
       const password = passwordRef.current?.value ?? "";
-      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
       const rememberMe = rememberRef.current?.checked ?? false;
-      await manager.login({ username, password, captcha, "ulp-remember-me": rememberMe });
+      await manager.login({
+        username,
+        password,
+        "ulp-remember-me": rememberMe,
+        ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
+      });
     } finally {
       setSubmitting(false);
     }
@@ -74,14 +78,8 @@ const LoginPassword: React.FC = () => {
             {texts.forgotPasswordText ?? "Forgot your password?"}
           </a>
         )}
-        {manager.screen.isCaptchaAvailable && (
-          <Input
-            ref={captchaRef}
-            name="captcha"
-            label={texts.captchaCodePlaceholder ?? "Captcha"}
-            required
-            disabled={submitting}
-          />
+        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
+          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}

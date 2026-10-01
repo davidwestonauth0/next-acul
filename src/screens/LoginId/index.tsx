@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
-import { AuthScreen, Button, Checkbox, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Captcha, Checkbox, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getIdentifierFieldConfig } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
@@ -8,8 +8,8 @@ const LoginId: React.FC = () => {
   const [manager] = useState(() => new LoginIdInstance());
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const usernameRef = useRef<HTMLInputElement>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
@@ -33,9 +33,12 @@ const LoginId: React.FC = () => {
     setSubmitting(true);
     try {
       const username = usernameRef.current?.value ?? prefilledUsername;
-      const captcha = manager.screen.isCaptchaAvailable ? captchaRef.current?.value ?? "" : "";
       const rememberMe = rememberRef.current?.checked ?? false;
-      await manager.login({ username, captcha, "ulp-remember-me": rememberMe });
+      await manager.login({
+        username,
+        "ulp-remember-me": rememberMe,
+        ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
+      });
     } finally {
       setSubmitting(false);
     }
@@ -83,15 +86,8 @@ const LoginId: React.FC = () => {
           defaultValue={prefilledUsername}
           disabled={submitting}
         />
-        {manager.screen.isCaptchaAvailable && (
-          <Input
-            ref={captchaRef}
-            name="captcha"
-            label={texts.captchaCodePlaceholder ?? "Captcha"}
-            required
-            disabled={submitting}
-            hint={(manager.screen.captcha as { siteKey?: string } | undefined)?.siteKey ? `Site key: ${(manager.screen.captcha as { siteKey?: string }).siteKey}` : undefined}
-          />
+        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
+          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}

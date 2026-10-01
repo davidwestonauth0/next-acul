@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["resultCount"],
+  "properties": {
+    "selectedUserId": {
+      "type": ["string", "null"]
+    },
+    "action": {
+      "type": ["string", "null"]
+    },
+    "user": {
+      "type": ["object", "null"]
+    },
+    "resultCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

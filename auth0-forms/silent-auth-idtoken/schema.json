@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["idle", "loading", "success", "error"]
+    },
+    "idToken": {
+      "type": ["string", "null"]
+    },
+    "accessToken": {
+      "type": ["string", "null"]
+    },
+    "claims": {
+      "type": ["object", "null"]
+    },
+    "errorMessage": {
+      "type": ["string", "null"]
+    }
+  }
+}

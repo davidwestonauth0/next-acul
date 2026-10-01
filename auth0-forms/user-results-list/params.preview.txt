@@ -1,0 +1,8 @@
+resultsField;search_results
+selectable;true
+advanceOnAction;true
+advanceOnSelect;false
+pageSize;10
+emptyText;No users found for your search.
+rowActions;[{"label":"View user","action":"view"},{"label":"Impersonate","action":"impersonate"},{"label":"Block user","action":"block"}]
+results;[{"user_id":"auth0|6ab67c434566cf9c814bed11","email":"davidweston.uk@googlemail.com","connection":"Username-Password-Authentication","logins_count":2,"last_login":"2026-09-26T14:00:00.000Z"},{"user_id":"auth0|6ab50026db504952bae8966e","email":"david.weston@okta.com","connection":"Username-Password-Authentication","logins_count":38,"last_login":"2026-09-26T14:05:00.000Z"},{"user_id":"auth0|6a74f7595c45792be189358b","email":"admin@example.org","connection":"Username-Password-Authentication","logins_count":7,"last_login":"2026-09-17T09:00:00.000Z"}]

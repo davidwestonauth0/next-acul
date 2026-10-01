@@ -1,0 +1,8 @@
+resultsField;search_results
+selectable;true
+advanceOnAction;true
+advanceOnSelect;false
+pageSize;10
+emptyText;No users found for your search.
+rowActions;[{"label":"View user","action":"view"},{"label":"Impersonate","action":"impersonate"},{"label":"Block user","action":"block"}]
+results;{{vars.search_results}}

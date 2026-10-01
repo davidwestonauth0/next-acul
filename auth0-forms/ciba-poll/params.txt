@@ -1,0 +1,24 @@
+errorCodeParamName;errorCode
+errorMessageParamName;errorMessage
+ackIdParamName;ackId
+errorCode;{{vars.ciba_error_code}}
+errorMessage;{{vars.ciba_error_description}}
+ackId;{{vars.ciba_ack_id}}
+stallTimeoutMs;15000
+initialDelayMs;300
+pollIntervalMs;5000
+slowDownStepMs;5000
+maxAttempts;36
+pendingCodes;["authorization_pending"]
+slowDownCodes;["slow_down"]
+deniedCodes;["access_denied"]
+expiredCodes;["expired_token"]
+autoStart;true
+advanceOnApproval;true
+required;true
+waitingMessage;Waiting for approval on your other device…
+deniedMessage;The request was denied.
+expiredMessage;This approval request has expired.
+timeoutMessage;Timed out waiting for approval.
+genericErrorMessage;Something went wrong while checking approval status.
+checkNowLabel;Check now

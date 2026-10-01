@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": ["searchBy", "query", "query_string"],
+  "properties": {
+    "searchBy": {
+      "type": "string",
+      "enum": ["email", "phone_number", "user_id", "customer_id"]
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query_string": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

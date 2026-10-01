@@ -7,8 +7,11 @@ const Login: React.FC = () => {
     console.log(smsEnrollManager);
   
 
-  const handleContinue = (phone: string) => {
-   smsEnrollManager.continueEnrollment({phone})
+  const handleContinue = (phone: string, captcha: string) => {
+    smsEnrollManager.continueEnrollment({
+      phone,
+      ...(smsEnrollManager.screen.isCaptchaAvailable ? { captcha } : {}),
+    });
   };
 
   return (

@@ -1,0 +1,261 @@
+.af-user-results {
+  width: 100%;
+  font-size: var(--label-font-size);
+}
+
+.af-user-results-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.af-user-results-table--hidden {
+  display: none;
+}
+
+.af-user-results-table th,
+.af-user-results-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--field-border-color, #e5e7eb);
+  overflow: hidden;
+}
+
+.af-user-results-table th {
+  background: var(--input-background-color, #f9fafb);
+  font-weight: 600;
+  color: var(--label-font-color);
+  white-space: nowrap;
+}
+
+.af-user-results-table th:last-child,
+.af-user-results-table td:last-child {
+  width: 40px;
+  padding-right: 8px;
+}
+
+.af-user-results-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.af-user-results-sort-icon {
+  display: inline-flex;
+  color: var(--label-font-color);
+}
+
+.af-user-results-row--selectable {
+  cursor: pointer;
+}
+
+.af-user-results-row--selectable:hover {
+  background: var(--input-background-color, #f9fafb);
+}
+
+.af-user-results-row--selected {
+  background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+}
+
+.af-user-results-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.af-user-results-avatar {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.af-user-results-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.af-user-results-name-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.af-user-results-name-primary {
+  color: var(--primary-color);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.af-user-results-name-secondary {
+  color: var(--label-font-color);
+  font-size: 0.9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.af-user-results-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-user-results-id-pill {
+  background: var(--input-background-color, #f3f4f6);
+  border: 1px solid var(--field-border-color, #e5e7eb);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.85em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.af-user-results-copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--label-font-color);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.af-user-results-copy:hover {
+  background: var(--input-background-color, #f3f4f6);
+}
+
+.af-user-results-copy--done {
+  color: var(--primary-color);
+}
+
+.af-user-results-menu-cell {
+  position: relative;
+}
+
+.af-user-results-menu-wrap {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.af-user-results-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--label-font-color);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.af-user-results-menu-btn:hover {
+  background: var(--input-background-color, #f3f4f6);
+}
+
+/* Positioned as `fixed` (not `absolute`) because component.js detaches this element to
+   document.body while open, with `top`/`left` set inline from the trigger button's real
+   screen coordinates — this deliberately escapes any `overflow: hidden` ancestor the
+   Forms runtime may wrap the field in (a plain `absolute` dropdown nested in the table
+   would otherwise get clipped by that wrapper, regardless of this component's own CSS). */
+.af-user-results-menu {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  min-width: 140px;
+  background: var(--background-color, #fff);
+  border: 1px solid var(--field-border-color, #e5e7eb);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--shadow-color, rgba(0, 0, 0, 0.12));
+  padding: 4px;
+}
+
+.af-user-results-menu--open {
+  display: block;
+}
+
+.af-user-results-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  font-size: 0.9em;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.af-user-results-menu-item:hover {
+  background: var(--input-background-color, #f3f4f6);
+}
+
+.af-user-results-empty {
+  display: none;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--label-font-color);
+  border: 1px dashed var(--field-border-color, #e5e7eb);
+  border-radius: 8px;
+}
+
+.af-user-results-empty--visible {
+  display: block;
+}
+
+.af-user-results-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.af-user-results-pager-info {
+  color: var(--label-font-color);
+  font-size: 0.9em;
+}
+
+.af-user-results-pager-btn {
+  border: 1px solid var(--field-border-color, #e5e7eb);
+  border-radius: 6px;
+  background: none;
+  padding: 6px 12px;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.af-user-results-pager-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.af-user-results--blocked {
+  opacity: 0.6;
+  pointer-events: none;
+}

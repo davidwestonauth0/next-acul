@@ -1,0 +1,51 @@
+.af-ciba-poll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.af-ciba-poll-spinner {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-top-color: currentColor;
+  animation: af-ciba-poll-spin 0.8s linear infinite;
+  visibility: hidden;
+}
+
+.af-ciba-poll--waiting .af-ciba-poll-spinner {
+  visibility: visible;
+}
+
+@keyframes af-ciba-poll-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.af-ciba-poll-status-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.af-ciba-poll--error .af-ciba-poll-status-text {
+  color: #d1002e;
+}
+
+.af-ciba-poll-check-now {
+  margin-left: auto;
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.af-ciba-poll--blocked .af-ciba-poll-check-now {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

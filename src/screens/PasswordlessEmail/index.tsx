@@ -40,9 +40,16 @@ const PasswordlessEmail: React.FC = () => {
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
         buttonText={texts.buttonText ?? "Continue"}
-        onSubmit={async (code, rememberMe) => manager.submitCode({ code, "ulp-remember-me": rememberMe })}
+        onSubmit={async (code, rememberMe, captcha) =>
+          manager.submitCode({
+            code,
+            "ulp-remember-me": rememberMe,
+            ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
+          })
+        }
         onResend={async () => manager.resendCode()}
         resendText={texts.resendText ?? "Resend code"}
+        captchaSiteKey={manager.screen.isCaptchaAvailable ? manager.screen.captchaSiteKey : null}
         showRememberMe
         rememberMeLabel={texts.rememberMeText}
         defaultRememberMeChecked={prefilledRememberMe}

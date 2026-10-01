@@ -1,0 +1,10 @@
+domain;YOUR_TENANT.auth0.com
+clientId;YOUR_APPLICATION_CLIENT_ID
+audience;
+scope;openid profile email
+redirectUri;
+responseType;code
+timeoutMs;8000
+autoStart;true
+advanceOnSuccess;false
+required;false

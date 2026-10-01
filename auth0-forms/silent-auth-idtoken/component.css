@@ -1,0 +1,11 @@
+/* This field renders nothing visible by design (see component.js) — the inline styles
+   set directly on the root element there already zero it out completely. This stylesheet
+   only exists as a belt-and-suspenders guard in case the Forms runtime's own field
+   wrapper adds padding/margin/min-height around whatever a custom field returns. */
+.af-silent-auth {
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}

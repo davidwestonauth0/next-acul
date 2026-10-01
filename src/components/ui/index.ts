@@ -11,6 +11,7 @@ export { PasswordRequirements } from "./PasswordRequirements";
 export { BrandPanel } from "./BrandPanel";
 export { SocialButtons } from "./SocialButtons";
 export { CodeForm } from "./CodeForm";
+export { Captcha } from "./Captcha";
 export { SecondaryLink } from "./SecondaryLink";
 export { IdentityField } from "./IdentityField";
 export { OtpInput } from "./OtpInput";

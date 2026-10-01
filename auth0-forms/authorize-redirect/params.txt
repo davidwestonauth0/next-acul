@@ -1,0 +1,8 @@
+urlTemplate;https://maison.westondemos.co.uk/auth/login?session_transfer_token={token}
+token;{{vars.session_transfer_token}}
+autoStart;true
+openInNewWindow;true
+delayMs;0
+message;Redirecting…
+blockedMessage;Your browser blocked the popup. Click below to continue.
+linkLabel;Continue

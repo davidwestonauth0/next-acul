@@ -1,0 +1,6 @@
+options;[{"value":"email","label":"Email"},{"value":"phone_number","label":"Phone number"},{"value":"user_id","label":"Auth0 User ID"},{"value":"customer_id","label":"Customer ID"}]
+fieldMap;{"email":"email","phone_number":"phone_number","user_id":"user_id","customer_id":"app_metadata.customer_id"}
+defaultSearchBy;email
+placeholder;Search for a user's {{searchBy}}
+searchByLabel;Search by:
+resetLabel;Reset

@@ -53,12 +53,18 @@ const VerifyPhone: React.FC = () => {
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
         buttonText={texts.buttonText ?? "Verify"}
-        onSubmit={async (code) => manager.submitPhoneChallenge({ code })}
+        onSubmit={async (code, _rememberMe, captcha) =>
+          manager.submitPhoneChallenge({
+            code,
+            ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
+          })
+        }
         onResend={
           data.resendLimitReached ? undefined : async () => manager.resendCode()
         }
         resendText={texts.resendText ?? "Resend code"}
         resendDisabled={data.resendLimitReached === true}
+        captchaSiteKey={manager.screen.isCaptchaAvailable ? manager.screen.captchaSiteKey : null}
       />
     </AuthScreen>
   );

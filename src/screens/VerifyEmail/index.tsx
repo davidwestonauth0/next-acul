@@ -33,8 +33,11 @@ const VerifyEmail: React.FC = () => {
       <CodeForm
         label={texts.codePlaceholder ?? "Verification code"}
         buttonText={texts.buttonText ?? "Verify"}
-        onSubmit={async (code) =>
-          manager.submitEmailChallenge({ code })
+        onSubmit={async (code, _rememberMe, captcha) =>
+          manager.submitEmailChallenge({
+            code,
+            ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
+          })
         }
         onResend={
           data.resendLimitReached
@@ -43,6 +46,7 @@ const VerifyEmail: React.FC = () => {
         }
         resendText={texts.resendText ?? "Resend code"}
         resendDisabled={data.resendLimitReached === true}
+        captchaSiteKey={manager.screen.isCaptchaAvailable ? manager.screen.captchaSiteKey : null}
         identity={{
           label: texts.usernameOrEmailPlaceholder ?? "Email",
           value: email,

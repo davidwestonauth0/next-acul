@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
-import { AuthScreen, Button, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Captcha, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getExperimentConfigValue } from "../../lib/experiment";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
@@ -8,10 +8,10 @@ const SignupId: React.FC = () => {
   const [manager] = useState(() => new SignupIdInstance());
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const emailRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
@@ -49,7 +49,7 @@ const SignupId: React.FC = () => {
       if (showEmail && emailRef.current?.value) payload.email = emailRef.current.value;
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (showPhone && phoneRef.current?.value) payload.phone = phoneRef.current.value;
-      if (manager.screen.isCaptchaAvailable) payload.captcha = captchaRef.current?.value ?? "";
+      if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.signup({ ...payload, "ulp-remember-me": rememberMe });
     } finally {
@@ -113,14 +113,8 @@ const SignupId: React.FC = () => {
             disabled={submitting}
           />
         )}
-        {manager.screen.isCaptchaAvailable && (
-          <Input
-            ref={captchaRef}
-            name="captcha"
-            label={texts.captchaCodePlaceholder ?? "Captcha"}
-            required
-            disabled={submitting}
-          />
+        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
+          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}

@@ -1,14 +1,14 @@
 import React, { useRef, useState } from "react";
 import { Button } from "./Button";
+import { Captcha } from "./Captcha";
 import { Checkbox } from "./Checkbox";
-import { Input } from "./Input";
 import { IdentityField } from "./IdentityField";
 import { OtpInput, type OtpInputHandle } from "./OtpInput";
 
 type CodeFormProps = {
   label: string;
   buttonText: string;
-  onSubmit: (code: string, rememberMe: boolean) => Promise<void> | void;
+  onSubmit: (code: string, rememberMe: boolean, captcha: string) => Promise<void> | void;
   onResend?: () => Promise<void> | void;
   resendText?: string;
   resendDisabled?: boolean;
@@ -18,8 +18,7 @@ type CodeFormProps = {
     edit?: { label: string; href?: string; onClick?: () => void };
   };
   codeLength?: number;
-  showCaptcha?: boolean;
-  captchaLabel?: string;
+  captchaSiteKey?: string | null;
   showRememberMe?: boolean;
   rememberMeLabel?: string;
   defaultRememberMeChecked?: boolean;
@@ -34,15 +33,14 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   resendDisabled,
   identity,
   codeLength = 6,
-  showCaptcha,
-  captchaLabel,
+  captchaSiteKey,
   showRememberMe,
   rememberMeLabel,
   defaultRememberMeChecked,
 }) => {
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState("");
   const codeRef = useRef<OtpInputHandle>(null);
-  const captchaRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -51,7 +49,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
     try {
       const code = codeRef.current?.value ?? "";
       const rememberMe = rememberRef.current?.checked ?? false;
-      await onSubmit(code, rememberMe);
+      await onSubmit(code, rememberMe, captcha);
     } finally {
       setSubmitting(false);
     }
@@ -89,15 +87,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
           {resendText ?? "Resend code"}
         </button>
       )}
-      {showCaptcha && (
-        <Input
-          ref={captchaRef}
-          name="captcha"
-          label={captchaLabel ?? "Captcha"}
-          required
-          disabled={submitting}
-        />
-      )}
+      {captchaSiteKey && <Captcha siteKey={captchaSiteKey} onVerify={setCaptcha} />}
       {showRememberMe && (
         <Checkbox
           ref={rememberRef}
