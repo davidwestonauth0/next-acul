@@ -39,12 +39,16 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     {!hideBrand && <BrandPanel />}
     <main className="flex-1 flex flex-col">
       <header className="px-6 pt-8 pb-4 flex items-center justify-between lg:justify-end border-b border-border/60">
-        <span
-          className="lg:hidden font-serif text-2xl uppercase font-medium"
-          style={{ letterSpacing: brand.mobileHeaderTracking }}
-        >
-          {brand.wordmark}
-        </span>
+        {brand.logoUrl ? (
+          <img src={brand.logoUrl} alt={brand.wordmark} className="lg:hidden h-8 w-auto" />
+        ) : (
+          <span
+            className="lg:hidden font-serif text-2xl uppercase font-medium"
+            style={{ letterSpacing: brand.mobileHeaderTracking }}
+          >
+            {brand.wordmark}
+          </span>
+        )}
         {manager && <LanguagePicker manager={manager} />}
       </header>
       <div className="flex-1 flex items-center justify-center px-6 py-10 lg:py-14">

@@ -19,11 +19,14 @@ export const BrandPanel: React.FC = () => {
         }}
       />
       <div className="relative z-10 flex flex-col justify-between p-12 xl:p-16 text-primary-foreground w-full">
-        <a
-          href="/"
-          className="font-serif text-3xl xl:text-4xl tracking-[0.32em] uppercase font-medium"
-        >
-          {brand.wordmark}
+        <a href="/">
+          {brand.logoUrl ? (
+            <img src={brand.logoUrl} alt={brand.wordmark} className="h-10 w-auto" />
+          ) : (
+            <span className="font-serif text-3xl xl:text-4xl tracking-[0.32em] uppercase font-medium">
+              {brand.wordmark}
+            </span>
+          )}
         </a>
         <div className="max-w-md">
           <p className="text-xs uppercase tracking-[0.24em] text-primary-foreground/70 mb-4">

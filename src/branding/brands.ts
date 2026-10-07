@@ -11,6 +11,8 @@ export type Brand = {
   gradientVia: string;
   gradientTo: string;
   accent: string;
+  pageBackground: string;
+  logoUrl?: string;
   mobileHeaderTracking: string;
   domains: string[];
 };
@@ -30,6 +32,7 @@ export const brands: Brand[] = [
     gradientVia: "rgba(43,30,28,0.40)",
     gradientTo: "rgba(43,30,28,0.85)",
     accent: "#ac543f",
+    pageBackground: "#fdfbfa",
     mobileHeaderTracking: "0.3em",
     domains: ["maison", "localhost"],
   },
@@ -47,6 +50,7 @@ export const brands: Brand[] = [
     gradientVia: "rgba(20,38,32,0.45)",
     gradientTo: "rgba(20,38,32,0.88)",
     accent: "#2f6b54",
+    pageBackground: "#fdfbfa",
     mobileHeaderTracking: "0.22em",
     domains: ["veridian", "nord"],
   },
