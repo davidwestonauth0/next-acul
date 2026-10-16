@@ -1,6 +1,7 @@
 import React, { useEffect, Suspense } from "react";
 import { getCurrentScreen } from "@auth0/auth0-acul-js";
 import { BrandProvider } from "./branding/BrandProvider";
+import { ExperimentDebugWidget } from "./components/ui/ExperimentDebugWidget";
 import "./index.css";
 
 const lazyDefault = <T,>(loader: () => Promise<{ default: React.ComponentType<T> }>) =>
@@ -137,6 +138,7 @@ const App: React.FC = () => {
       <Suspense fallback={<Fallback />}>
         <Screen />
       </Suspense>
+      <ExperimentDebugWidget />
     </BrandProvider>
   );
 };

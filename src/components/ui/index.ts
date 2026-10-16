@@ -18,4 +18,5 @@ export { OtpInput } from "./OtpInput";
 export type { OtpInputHandle } from "./OtpInput";
 export { GoogleOneTap } from "./GoogleOneTap";
 export type { GoogleOneTapConfig } from "./GoogleOneTap";
+export { ExperimentDebugWidget } from "./ExperimentDebugWidget";
 export { cn } from "./cn";
