@@ -1,7 +1,23 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import LoginInstance from "@auth0/auth0-acul-js/login";
-import { AuthScreen, Button, Captcha, Checkbox, Input, SocialButtons } from "../../components/ui";
-import { getIdentifierFieldConfig } from "../../lib/identifierField";
+import {
+  AuthScreen,
+  Button,
+  Captcha,
+  Checkbox,
+  IdentifierToggle,
+  Input,
+  PhoneField,
+  SocialButtons,
+} from "../../components/ui";
+import {
+  dedupeIdentifiers,
+  getCountryCodeOptions,
+  getDefaultIdentifierType,
+  getIdentifierFieldMeta,
+  getRecommendedCountryCode,
+  type IdentifierType,
+} from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const Login: React.FC = () => {
@@ -9,26 +25,40 @@ const Login: React.FC = () => {
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const [captcha, setCaptcha] = useState("");
-  const usernameRef = useRef<HTMLInputElement>(null);
+  const identifierRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
   const prefilledUsername = manager.screen.data?.username ?? "";
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
-  const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
+
+  const allowedIdentifiers = useMemo(
+    () => dedupeIdentifiers((manager.transaction.allowedIdentifiers ?? ["email"]) as IdentifierType[]),
+    [manager]
+  );
+  const [identifierType, setIdentifierType] = useState<IdentifierType>(() =>
+    getDefaultIdentifierType(allowedIdentifiers, manager.screen.data?.activeIdentifierType ?? null)
+  );
+  const fieldMeta = getIdentifierFieldMeta(identifierType, texts);
+  const countryOptions = getCountryCodeOptions(manager);
+  const [countryCode, setCountryCode] = useState(
+    () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const username = usernameRef.current?.value ?? prefilledUsername;
+      const identifier = identifierRef.current?.value ?? prefilledUsername;
       const password = passwordRef.current?.value ?? "";
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.login({
-        username,
+        identifier,
+        identifierType,
         password,
         "ulp-remember-me": rememberMe,
+        ...(identifierType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
         ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
       });
     } finally {
@@ -68,17 +98,44 @@ const Login: React.FC = () => {
       }
     >
       <form onSubmit={handleSubmit} noValidate>
-        <Input
-          ref={usernameRef}
-          name="username"
-          type={identifierField.type}
-          label={identifierField.label}
-          autoComplete={identifierField.autoComplete}
-          autoFocus
-          required
-          defaultValue={prefilledUsername}
-          disabled={submitting}
-        />
+        {allowedIdentifiers.length > 1 && (
+          <IdentifierToggle
+            options={allowedIdentifiers.map((type) => ({
+              value: type,
+              label: getIdentifierFieldMeta(type, texts).label,
+            }))}
+            value={identifierType}
+            onChange={(value) => setIdentifierType(value as IdentifierType)}
+            disabled={submitting}
+          />
+        )}
+        {identifierType === "phone" ? (
+          <PhoneField
+            ref={identifierRef}
+            name="identifier"
+            label={fieldMeta.label}
+            countryOptions={countryOptions}
+            countryCode={countryCode}
+            onCountryCodeChange={setCountryCode}
+            autoComplete={fieldMeta.autoComplete}
+            autoFocus
+            required
+            defaultValue={allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
+            disabled={submitting}
+          />
+        ) : (
+          <Input
+            ref={identifierRef}
+            name="identifier"
+            type={fieldMeta.type}
+            label={fieldMeta.label}
+            autoComplete={fieldMeta.autoComplete}
+            autoFocus
+            required
+            defaultValue={allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
+            disabled={submitting}
+          />
+        )}
         <Input
           ref={passwordRef}
           name="password"

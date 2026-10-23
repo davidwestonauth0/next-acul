@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
 import { AuthScreen, Button, Captcha, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getExperimentConfigValue } from "../../lib/experiment";
+import { getCountryCodeOptions, getRecommendedCountryCode } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupId: React.FC = () => {
@@ -35,11 +36,10 @@ const SignupId: React.FC = () => {
   const prefilledPhone = submittedFormData?.phone ?? "";
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
-  const countryCode = manager.transaction.countryCode;
-  const countryPrefix = manager.transaction.countryPrefix;
-  const countryLabel = countryCode && countryPrefix
-    ? `${countryCode} +${countryPrefix.replace(/^\+/, "")}`
-    : texts.countryCodePlaceholder ?? "Select";
+  const countryOptions = getCountryCodeOptions(manager);
+  const [phoneCountryCode, setPhoneCountryCode] = useState(
+    () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,7 +48,10 @@ const SignupId: React.FC = () => {
       const payload: Record<string, string> = {};
       if (showEmail && emailRef.current?.value) payload.email = emailRef.current.value;
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
-      if (showPhone && phoneRef.current?.value) payload.phone = phoneRef.current.value;
+      if (showPhone && phoneRef.current?.value) {
+        payload.phone = phoneRef.current.value;
+        if (phoneCountryCode) payload.phoneCountryCode = phoneCountryCode;
+      }
       if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.signup({ ...payload, "ulp-remember-me": rememberMe });
@@ -65,8 +68,6 @@ const SignupId: React.FC = () => {
       setSubmitting(false);
     }
   };
-
-  const handlePickCountryCode = () => manager.pickCountryCode();
 
   return (
     <AuthScreen
@@ -105,8 +106,9 @@ const SignupId: React.FC = () => {
             ref={phoneRef}
             name="phone"
             label={texts.phonePlaceholder ?? "Phone"}
-            countryLabel={countryLabel}
-            onPickCountry={handlePickCountryCode}
+            countryOptions={countryOptions}
+            countryCode={phoneCountryCode}
+            onCountryCodeChange={setPhoneCountryCode}
             autoComplete="tel"
             required={phoneRequired}
             defaultValue={prefilledPhone}

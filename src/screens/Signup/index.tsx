@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupInstance from "@auth0/auth0-acul-js/signup";
-import { AuthScreen, Button, Captcha, Input, PasswordRequirements, SocialButtons } from "../../components/ui";
+import { AuthScreen, Button, Captcha, Input, PasswordRequirements, PhoneField, SocialButtons } from "../../components/ui";
+import { getCountryCodeOptions, getRecommendedCountryCode } from "../../lib/identifierField";
 import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 const Signup: React.FC = () => {
@@ -30,6 +31,11 @@ const Signup: React.FC = () => {
   const prefilledUsername = submittedFormData?.username ?? "";
   const prefilledPhone = submittedFormData?.phoneNumber ?? "";
 
+  const countryOptions = getCountryCodeOptions(manager);
+  const [phoneCountryCode, setPhoneCountryCode] = useState(
+    () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
+  );
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
@@ -37,7 +43,10 @@ const Signup: React.FC = () => {
       const payload: Record<string, string> = {};
       if (has("email") && emailRef.current?.value) payload.email = emailRef.current.value;
       if (has("username") && usernameRef.current?.value) payload.username = usernameRef.current.value;
-      if (has("phone") && phoneRef.current?.value) payload.phoneNumber = phoneRef.current.value;
+      if (has("phone") && phoneRef.current?.value) {
+        payload.phoneNumber = phoneRef.current.value;
+        if (phoneCountryCode) payload.phoneCountryCode = phoneCountryCode;
+      }
       if (passwordRef.current?.value) payload.password = passwordRef.current.value;
       if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;
       await manager.signup(payload);
@@ -98,11 +107,13 @@ const Signup: React.FC = () => {
           />
         )}
         {has("phone") && (
-          <Input
+          <PhoneField
             ref={phoneRef}
             name="phone"
-            type="tel"
             label={texts.phonePlaceholder ?? "Phone"}
+            countryOptions={countryOptions}
+            countryCode={phoneCountryCode}
+            onCountryCodeChange={setPhoneCountryCode}
             autoComplete="tel"
             required={required.includes("phone" as never)}
             defaultValue={prefilledPhone}

@@ -1,8 +1,27 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import LoginIdInstance from "@auth0/auth0-acul-js/login-id";
-import { AuthScreen, Button, Captcha, Checkbox, Divider, GoogleOneTap, Input, SecondaryLink, SocialButtons } from "../../components/ui";
+import {
+  AuthScreen,
+  Button,
+  Captcha,
+  Checkbox,
+  Divider,
+  GoogleOneTap,
+  IdentifierToggle,
+  Input,
+  PhoneField,
+  SecondaryLink,
+  SocialButtons,
+} from "../../components/ui";
 import { hasAutoSubmitted, markAutoSubmitted } from "../../lib/autoSubmitGuard";
-import { getIdentifierFieldConfig } from "../../lib/identifierField";
+import {
+  dedupeIdentifiers,
+  getCountryCodeOptions,
+  getDefaultIdentifierType,
+  getIdentifierFieldMeta,
+  getRecommendedCountryCode,
+  type IdentifierType,
+} from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const AUTO_SUBMIT_SCREEN_NAME = "login-id";
@@ -12,7 +31,7 @@ const LoginId: React.FC = () => {
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const [captcha, setCaptcha] = useState("");
-  const usernameRef = useRef<HTMLInputElement>(null);
+  const identifierRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
@@ -20,9 +39,21 @@ const LoginId: React.FC = () => {
   const prefilledUsername =
     (manager.untrustedData?.submittedFormData?.username as string | undefined) ?? loginHint ?? "";
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
-  const identifierField = getIdentifierFieldConfig(manager.transaction.allowedIdentifiers, texts);
   const isSignupEnabled = manager.transaction.isSignupEnabled;
   const isPasskeyEnabled = manager.transaction.isPasskeyEnabled;
+
+  const allowedIdentifiers = useMemo(
+    () => dedupeIdentifiers((manager.transaction.allowedIdentifiers ?? ["email"]) as IdentifierType[]),
+    [manager]
+  );
+  const [identifierType, setIdentifierType] = useState<IdentifierType>(() =>
+    getDefaultIdentifierType(allowedIdentifiers, manager.screen.data?.activeIdentifierType ?? null)
+  );
+  const fieldMeta = getIdentifierFieldMeta(identifierType, texts);
+  const countryOptions = getCountryCodeOptions(manager);
+  const [countryCode, setCountryCode] = useState(
+    () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
+  );
 
   // Auto-submit once when a login_hint arrives (e.g. a deep link from another app) — but
   // only the first time this transaction reaches this screen. Keyed on transaction.state
@@ -30,18 +61,15 @@ const LoginId: React.FC = () => {
   // to this screen after proceeding further) rather than on login_hint's mere presence,
   // since the hint itself doesn't change if the user comes back. A captcha requirement
   // disables this entirely: the widget's token isn't available synchronously on mount, so
-  // there's nothing valid to submit yet.
+  // there's nothing valid to submit yet. The hint's type can't be reliably inferred, so this
+  // path intentionally submits untyped (no identifierType) — the server resolves it instead.
   const [autoSubmitPending] = useState(
     () =>
       Boolean(loginHint) &&
       !manager.screen.isCaptchaAvailable &&
       !hasAutoSubmitted(AUTO_SUBMIT_SCREEN_NAME, manager.transaction.state)
   );
-  // Guards against React StrictMode's dev-only double effect invocation triggering two
-  // submissions — markAutoSubmitted (sessionStorage) is what prevents a loop across actual
-  // page loads/back-navigation; this ref only prevents a double-fire within this one mount.
   const autoSubmitFiredRef = useRef(false);
-
   const [autoSubmitFailed, setAutoSubmitFailed] = useState(false);
 
   useEffect(() => {
@@ -49,11 +77,6 @@ const LoginId: React.FC = () => {
     autoSubmitFiredRef.current = true;
     markAutoSubmitted(AUTO_SUBMIT_SCREEN_NAME, manager.transaction.state);
     setSubmitting(true);
-    // A successful call submits a real form POST that navigates the page away, so this
-    // component unmounts before the promise would ever resolve — only a rejection (e.g.
-    // thrown before the form could even be submitted) reaches the .catch below. Without
-    // it, that rejection would otherwise leave the screen stuck on its `return null` below
-    // forever, since nothing else would clear autoSubmitPending.
     manager
       .login({
         username: loginHint as string,
@@ -69,7 +92,7 @@ const LoginId: React.FC = () => {
   useEffect(() => {
     if (autoSubmitPending) return;
     if (manager.transaction.showPasskeyAutofill) {
-      manager.registerPasskeyAutofill?.("username");
+      manager.registerPasskeyAutofill?.("identifier");
     }
   }, [manager, autoSubmitPending]);
 
@@ -77,11 +100,13 @@ const LoginId: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const username = usernameRef.current?.value ?? prefilledUsername;
+      const identifier = identifierRef.current?.value ?? prefilledUsername;
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.login({
-        username,
+        identifier,
+        identifierType,
         "ulp-remember-me": rememberMe,
+        ...(identifierType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
         ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
       });
     } finally {
@@ -125,17 +150,44 @@ const LoginId: React.FC = () => {
         onCredential={(credential) => manager.googleOneTap({ one_tap_credential: credential })}
       />
       <form onSubmit={handleSubmit} noValidate>
-        <Input
-          ref={usernameRef}
-          name="username"
-          type={identifierField.type}
-          label={identifierField.label}
-          autoComplete={identifierField.autoComplete}
-          autoFocus
-          required
-          defaultValue={prefilledUsername}
-          disabled={submitting}
-        />
+        {allowedIdentifiers.length > 1 && (
+          <IdentifierToggle
+            options={allowedIdentifiers.map((type) => ({
+              value: type,
+              label: getIdentifierFieldMeta(type, texts).label,
+            }))}
+            value={identifierType}
+            onChange={(value) => setIdentifierType(value as IdentifierType)}
+            disabled={submitting}
+          />
+        )}
+        {identifierType === "phone" ? (
+          <PhoneField
+            ref={identifierRef}
+            name="identifier"
+            label={fieldMeta.label}
+            countryOptions={countryOptions}
+            countryCode={countryCode}
+            onCountryCodeChange={setCountryCode}
+            autoComplete={fieldMeta.autoComplete}
+            autoFocus
+            required
+            defaultValue={allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
+            disabled={submitting}
+          />
+        ) : (
+          <Input
+            ref={identifierRef}
+            name="identifier"
+            type={fieldMeta.type}
+            label={fieldMeta.label}
+            autoComplete={fieldMeta.autoComplete}
+            autoFocus
+            required
+            defaultValue={allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
+            disabled={submitting}
+          />
+        )}
         {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
           <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
