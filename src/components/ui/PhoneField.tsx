@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "./cn";
+import { countryCodeToFlagEmoji } from "../../lib/countryFlag";
 import type { CountryCodeOption } from "../../lib/identifierField";
 
 type PhoneFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> & {
@@ -35,7 +36,7 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
             >
               {countryOptions.map((option) => (
                 <option key={`${option.code}-${option.dialCode}`} value={option.code}>
-                  {option.label} ({option.dialCode})
+                  {countryCodeToFlagEmoji(option.code)} {option.dialCode}
                 </option>
               ))}
             </select>
