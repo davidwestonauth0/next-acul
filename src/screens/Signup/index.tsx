@@ -99,7 +99,7 @@ const Signup: React.FC = () => {
           <Input
             ref={usernameRef}
             name="username"
-            label={texts.usernamePlaceholder ?? "Username"}
+            label={texts.usernamePlaceholder ?? "Customer Number"}
             autoComplete="username"
             required={required.includes("username" as never)}
             defaultValue={prefilledUsername}

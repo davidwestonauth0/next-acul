@@ -27,7 +27,7 @@ export function getIdentifierFieldMeta(type: IdentifierType, texts: Record<strin
     return { label: texts.emailPlaceholder ?? "Email", type: "email", autoComplete: "email webauthn" };
   }
   if (type === "username") {
-    return { label: texts.usernamePlaceholder ?? "Username", type: "text", autoComplete: "username webauthn" };
+    return { label: texts.usernamePlaceholder ?? "Customer Number", type: "text", autoComplete: "username webauthn" };
   }
   return { label: texts.phonePlaceholder ?? "Phone number", type: "tel", autoComplete: "tel" };
 }
