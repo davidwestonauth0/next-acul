@@ -93,16 +93,3 @@ export function getCountryCodeOptions(manager: ManagerWithCountryCodes): Country
 export function getRecommendedCountryCode(manager: ManagerWithCountryCodes): string | null {
   return manager.countryCodes?.recommended ?? null;
 }
-
-/**
- * Resolves the selected alpha-2 `code` (what the `<select>` is bound to) to the numeric dial
- * code `phoneCountryCode` actually needs — despite the SDK's own doc comment claiming the
- * alpha-2 code is "submitted as phoneCountryCode", submitting it as-is (e.g. `"GB"`) gets
- * rejected server-side with "The country code associated with this phone number is not
- * supported for this application"; the server wants the numeric dial code (e.g. `"44"`),
- * `dialCode` with its leading `+` stripped. Returns `null` if `code` isn't in `options`.
- */
-export function resolvePhoneCountryCode(options: CountryCodeOption[] | null, code: string): string | null {
-  const match = options?.find((option) => option.code === code);
-  return match ? match.dialCode.replace(/^\+/, "") : null;
-}

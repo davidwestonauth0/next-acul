@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupInstance from "@auth0/auth0-acul-js/signup";
 import { AuthScreen, Button, Captcha, Input, PasswordRequirements, PhoneField, SocialButtons } from "../../components/ui";
-import { getCountryCodeOptions, getRecommendedCountryCode, resolvePhoneCountryCode } from "../../lib/identifierField";
+import { getCountryCodeOptions, getRecommendedCountryCode } from "../../lib/identifierField";
 import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 const Signup: React.FC = () => {
@@ -45,8 +45,7 @@ const Signup: React.FC = () => {
       if (has("username") && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (has("phone") && phoneRef.current?.value) {
         payload.phoneNumber = phoneRef.current.value;
-        const phoneCountryCode = resolvePhoneCountryCode(countryOptions, countryCode);
-        if (phoneCountryCode) payload.phoneCountryCode = phoneCountryCode;
+        if (countryCode) payload.phoneCountryCode = countryCode;
       }
       if (passwordRef.current?.value) payload.password = passwordRef.current.value;
       if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;

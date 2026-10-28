@@ -16,7 +16,6 @@ import {
   getDefaultIdentifierType,
   getIdentifierFieldMeta,
   getRecommendedCountryCode,
-  resolvePhoneCountryCode,
   type IdentifierType,
 } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
@@ -54,14 +53,12 @@ const Login: React.FC = () => {
       const identifier = identifierRef.current?.value ?? prefilledUsername;
       const password = passwordRef.current?.value ?? "";
       const rememberMe = rememberRef.current?.checked ?? false;
-      const phoneCountryCode =
-        identifierType === "phone" ? resolvePhoneCountryCode(countryOptions, countryCode) : null;
       await manager.login({
         identifier,
         identifierType,
         password,
         "ulp-remember-me": rememberMe,
-        ...(phoneCountryCode ? { phoneCountryCode } : {}),
+        ...(identifierType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
         ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
       });
     } finally {

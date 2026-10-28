@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
 import { AuthScreen, Button, Captcha, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getExperimentConfigValue } from "../../lib/experiment";
-import { getCountryCodeOptions, getRecommendedCountryCode, resolvePhoneCountryCode } from "../../lib/identifierField";
+import { getCountryCodeOptions, getRecommendedCountryCode } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupId: React.FC = () => {
@@ -50,8 +50,7 @@ const SignupId: React.FC = () => {
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (showPhone && phoneRef.current?.value) {
         payload.phone = phoneRef.current.value;
-        const phoneCountryCode = resolvePhoneCountryCode(countryOptions, countryCode);
-        if (phoneCountryCode) payload.phoneCountryCode = phoneCountryCode;
+        if (countryCode) payload.phoneCountryCode = countryCode;
       }
       if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;
       const rememberMe = rememberRef.current?.checked ?? false;
