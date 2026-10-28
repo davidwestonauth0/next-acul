@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import SignupInstance from "@auth0/auth0-acul-js/signup";
 import { AuthScreen, Button, Captcha, Input, PasswordRequirements, PhoneField, SocialButtons } from "../../components/ui";
-import { getCountryCodeOptions, getRecommendedCountryCode } from "../../lib/identifierField";
+import { getCountryCodeOptions, getRecommendedCountryCode, resolvePhoneCountryCode } from "../../lib/identifierField";
 import { evaluatePasswordPolicy } from "../../lib/passwordPolicy";
 
 const Signup: React.FC = () => {
@@ -32,7 +32,7 @@ const Signup: React.FC = () => {
   const prefilledPhone = submittedFormData?.phoneNumber ?? "";
 
   const countryOptions = getCountryCodeOptions(manager);
-  const [phoneCountryCode, setPhoneCountryCode] = useState(
+  const [countryCode, setCountryCode] = useState(
     () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
   );
 
@@ -45,6 +45,7 @@ const Signup: React.FC = () => {
       if (has("username") && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (has("phone") && phoneRef.current?.value) {
         payload.phoneNumber = phoneRef.current.value;
+        const phoneCountryCode = resolvePhoneCountryCode(countryOptions, countryCode);
         if (phoneCountryCode) payload.phoneCountryCode = phoneCountryCode;
       }
       if (passwordRef.current?.value) payload.password = passwordRef.current.value;
@@ -112,8 +113,8 @@ const Signup: React.FC = () => {
             name="phone"
             label={texts.phonePlaceholder ?? "Phone"}
             countryOptions={countryOptions}
-            countryCode={phoneCountryCode}
-            onCountryCodeChange={setPhoneCountryCode}
+            countryCode={countryCode}
+            onCountryCodeChange={setCountryCode}
             autoComplete="tel"
             required={required.includes("phone" as never)}
             defaultValue={prefilledPhone}

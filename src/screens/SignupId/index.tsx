@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import SignupIdInstance from "@auth0/auth0-acul-js/signup-id";
 import { AuthScreen, Button, Captcha, Checkbox, Divider, Input, PhoneField, SecondaryLink, SocialButtons } from "../../components/ui";
 import { getExperimentConfigValue } from "../../lib/experiment";
-import { getCountryCodeOptions, getRecommendedCountryCode } from "../../lib/identifierField";
+import { getCountryCodeOptions, getRecommendedCountryCode, resolvePhoneCountryCode } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
 
 const SignupId: React.FC = () => {
@@ -37,7 +37,7 @@ const SignupId: React.FC = () => {
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   const countryOptions = getCountryCodeOptions(manager);
-  const [phoneCountryCode, setPhoneCountryCode] = useState(
+  const [countryCode, setCountryCode] = useState(
     () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
   );
 
@@ -50,6 +50,7 @@ const SignupId: React.FC = () => {
       if (showUsername && usernameRef.current?.value) payload.username = usernameRef.current.value;
       if (showPhone && phoneRef.current?.value) {
         payload.phone = phoneRef.current.value;
+        const phoneCountryCode = resolvePhoneCountryCode(countryOptions, countryCode);
         if (phoneCountryCode) payload.phoneCountryCode = phoneCountryCode;
       }
       if (manager.screen.isCaptchaAvailable) payload.captcha = captcha;
@@ -107,8 +108,8 @@ const SignupId: React.FC = () => {
             name="phone"
             label={texts.phonePlaceholder ?? "Phone"}
             countryOptions={countryOptions}
-            countryCode={phoneCountryCode}
-            onCountryCodeChange={setPhoneCountryCode}
+            countryCode={countryCode}
+            onCountryCodeChange={setCountryCode}
             autoComplete="tel"
             required={phoneRequired}
             defaultValue={prefilledPhone}
