@@ -36,7 +36,7 @@ export const OtpInput = React.forwardRef<OtpInputHandle, OtpInputProps>(
     const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
     const focusInput = (index: number) => {
-      const target = inputRefs.current.at(index);
+      const target = inputRefs.current[index];
       target?.focus();
       target?.select();
     };
@@ -81,7 +81,7 @@ export const OtpInput = React.forwardRef<OtpInputHandle, OtpInputProps>(
     const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Backspace") {
         e.preventDefault();
-        if (digits.at(index)) {
+        if (digits[index]) {
           setDigits((prev) => {
             const next = [...prev];
             next[index] = "";

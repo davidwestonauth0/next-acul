@@ -36,9 +36,9 @@ const IDENTIFIER_NOUN: Record<IdentifierType, string> = {
 
 function joinIdentifierLabel(identifiers: IdentifierType[]): string {
   const nouns = identifiers.map((id) => IDENTIFIER_NOUN[id]);
-  const firstNoun = nouns.at(0) ?? "";
-  const secondNoun = nouns.at(1) ?? "";
-  const lastNoun = nouns.at(-1) ?? "";
+  const firstNoun = nouns[0] ?? "";
+  const secondNoun = nouns[1] ?? "";
+  const lastNoun = nouns[nouns.length - 1] ?? "";
   const joined =
     nouns.length === 2
       ? `${firstNoun} or ${secondNoun}`
@@ -75,7 +75,7 @@ export function getDefaultIdentifierType(
   activeIdentifierType?: IdentifierType | null
 ): IdentifierType {
   if (activeIdentifierType && allowed.includes(activeIdentifierType)) return activeIdentifierType;
-  return allowed.at(0) ?? "email";
+  return allowed[0] ?? "email";
 }
 
 /**
@@ -87,7 +87,7 @@ export function getIdentifierFieldConfig(
   texts: Record<string, string>
 ): IdentifierFieldMeta {
   const identifiers = allowedIdentifiers?.length ? allowedIdentifiers : (["email"] as IdentifierType[]);
-  const singleIdentifier = identifiers.at(0);
+  const singleIdentifier = identifiers[0];
   if (identifiers.length === 1 && singleIdentifier) {
     return getIdentifierFieldMeta(singleIdentifier, texts);
   }
