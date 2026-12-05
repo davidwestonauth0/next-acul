@@ -3,33 +3,24 @@ import { AuthScreen, Button, IdentityField, OtpInput, type OtpInputHandle } from
 import { formatDisplayedPhone, getOtpAutoComplete } from "../../../../lib/identifierField";
 
 type SMSChallengeViewProps = {
-  manager: any;
-  onContinue: (code: string, rememberDevice: boolean) => Promise<void> | void;
-  onResend: () => Promise<void> | void;
-  onSwitchToVoice?: () => Promise<void> | void;
-  onPickPhone?: () => Promise<void> | void;
-  onTryAnotherMethod?: () => Promise<void> | void;
+  smsChallengeManager: any;
+  onContinue: (code: string, rememberDevice: boolean) => void;
 };
 
 export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
-  manager,
+  smsChallengeManager,
   onContinue,
-  onResend,
-  onSwitchToVoice,
-  onPickPhone,
-  onTryAnotherMethod,
 }) => {
   const codeRef = useRef<OtpInputHandle>(null);
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const rawPhone = manager.screen.data?.phoneNumber;
-  const phoneNumber = rawPhone ? formatDisplayedPhone(rawPhone, manager) : undefined;
-  const editIdentifierLink = manager.screen.editIdentifierLink as string | null | undefined;
-  const enrolledPhoneNumbers = manager.user?.enrolledPhoneNumbers ?? [];
-  const showLinkVoice = manager.screen.data?.showLinkVoice;
-  const hasAnotherMethod = (manager.user?.enrolledFactors?.length ?? 0) > 1;
+  const texts = (smsChallengeManager.screen.texts ?? {}) as Record<string, string>;
+  const rawPhone = smsChallengeManager.screen.data?.phoneNumber;
+  const phoneNumber = rawPhone ? formatDisplayedPhone(rawPhone, smsChallengeManager) : undefined;
+  const editIdentifierLink = smsChallengeManager.screen.editIdentifierLink as string | null | undefined;
+  const showLinkVoice = smsChallengeManager.screen.data?.showLinkVoice;
+  const hasAnotherMethod = (smsChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,40 +34,28 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
     }
   };
 
-  const handleResend = async () => {
+  const handleResendCode = async () => {
     setSubmitting(true);
     try {
-      await onResend();
+      await smsChallengeManager.resendCode();
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleSwitchToVoice = async () => {
-    if (!onSwitchToVoice) return;
     setSubmitting(true);
     try {
-      await onSwitchToVoice();
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handlePickPhone = async () => {
-    if (!onPickPhone) return;
-    setSubmitting(true);
-    try {
-      await onPickPhone();
+      await smsChallengeManager.getACall();
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleTryAnotherMethod = async () => {
-    if (!onTryAnotherMethod) return;
     setSubmitting(true);
     try {
-      await onTryAnotherMethod();
+      await smsChallengeManager.tryAnotherMethod();
     } finally {
       setSubmitting(false);
     }
@@ -84,7 +63,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
 
   return (
     <AuthScreen
-      manager={manager}
+      manager={smsChallengeManager}
       eyebrow={texts.logoAltText ?? "Two-step verification"}
       title={texts.title ?? "Verify your identity"}
       subtitle={
@@ -95,9 +74,9 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           )}
         </>
       }
-      errors={manager.transaction.errors}
+      errors={smsChallengeManager.transaction.errors}
       footer={
-        hasAnotherMethod && onTryAnotherMethod ? (
+        hasAnotherMethod && (
           <button
             type="button"
             onClick={handleTryAnotherMethod}
@@ -106,7 +85,7 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           >
             {texts.pickAuthenticatorText ?? "Try another method"}
           </button>
-        ) : undefined
+        )
       }
     >
       {phoneNumber && editIdentifierLink && (
@@ -119,32 +98,17 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
           }}
         />
       )}
-
-      {enrolledPhoneNumbers.length > 1 && onPickPhone && (
-        <div className="mb-4">
-          <button
-            type="button"
-            onClick={handlePickPhone}
-            disabled={submitting}
-            className="acul-link text-sm disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {texts.editText ?? "Use a different phone number"}
-          </button>
-        </div>
-      )}
-
       <form onSubmit={handleSubmit} noValidate>
         <OtpInput
           ref={codeRef}
           name="code"
           label={texts.placeholder ?? "One-time code"}
-          autoComplete={getOtpAutoComplete(manager)}
+          autoComplete={getOtpAutoComplete(smsChallengeManager)}
           autoFocus
           required
           disabled={submitting}
         />
-
-        {manager.screen.data?.showRememberDevice && (
+        {smsChallengeManager.screen.data?.showRememberDevice && (
           <label className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
             <input
               ref={rememberDeviceRef}
@@ -155,23 +119,20 @@ export const SMSChallengeView: React.FC<SMSChallengeViewProps> = ({
             {texts.rememberMeText ?? "Remember this device for 30 days"}
           </label>
         )}
-
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Continue"}
         </Button>
       </form>
-
       <div className="mt-4 flex flex-col gap-2 text-sm">
         <button
           type="button"
-          onClick={handleResend}
+          onClick={handleResendCode}
           disabled={submitting}
           className="acul-link text-left disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {texts.resendActionText ?? "Resend code"}
         </button>
-
-        {showLinkVoice && onSwitchToVoice && (
+        {showLinkVoice && (
           <button
             type="button"
             onClick={handleSwitchToVoice}

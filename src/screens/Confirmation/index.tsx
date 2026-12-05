@@ -6,18 +6,11 @@ import { formatDisplayedPhone } from "../../lib/identifierField";
 const Confirmation: React.FC = () => {
   const [manager] = useState(() => new ConfirmationInstance());
   console.log(manager);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState<"confirm" | "cancel" | null>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const data = (manager.screen.data ?? {}) as {
-    email?: string;
-    username?: string;
-    phone?: string;
-    phoneNumber?: string;
-  };
-
-  const rawPhone = data.phone ?? data.phoneNumber;
-  const formattedPhone = rawPhone ? formatDisplayedPhone(rawPhone, manager) : undefined;
+  const data = (manager.screen.data ?? {}) as { email?: string; username?: string; phone?: string };
+  const formattedPhone = data.phone ? formatDisplayedPhone(data.phone, manager) : undefined;
   const identifier =
     data.email ??
     data.username ??
@@ -27,37 +20,53 @@ const Confirmation: React.FC = () => {
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
 
-  const handleContinue = async () => {
-    setSubmitting(true);
+  const submit = async (action: "confirm" | "cancel") => {
+    setSubmitting(action);
     try {
-      await manager.continue();
+      if (action === "confirm") await manager.proceedToSignup();
+      else await manager.goBack();
     } finally {
-      setSubmitting(false);
+      setSubmitting(null);
     }
   };
 
   return (
     <AuthScreen
       manager={manager}
-      eyebrow={texts.logoAltText ?? "Security verification"}
-      title={texts.title ?? "Confirmation"}
-      subtitle={texts.description}
+      eyebrow={texts.logoAltText ?? "Maison"}
+      title={texts.title ?? "Create Your Account"}
+      subtitle={texts.description ?? "You don't have an account yet. Please confirm to sign up:"}
       errors={manager.transaction.errors}
+      footer={
+        <p>
+          {texts.bottomText ??
+            "If you do not want to create an account, select cancel to return to log in."}
+        </p>
+      }
     >
       {identifier && (
         <IdentityField
-          label={texts.accountPlaceholder ?? "Account"}
+          label={texts.usernameOrEmailPlaceholder ?? "Email"}
           value={identifier}
+          edit={
+            submitting
+              ? undefined
+              : {
+                  label: texts.cancelButtonText ?? "Edit",
+                  onClick: () => submit("cancel"),
+                }
+          }
         />
       )}
-
-      <Button
-        type="button"
-        onClick={handleContinue}
-        loading={submitting}
-      >
-        {texts.buttonText ?? texts.continueButtonText ?? "Continue"}
-      </Button>
+      <div className="space-y-2.5">
+        <Button
+          onClick={() => submit("confirm")}
+          loading={submitting === "confirm"}
+          disabled={!!submitting}
+        >
+          {texts.confirmButtonText ?? "Confirm"}
+        </Button>
+      </div>
     </AuthScreen>
   );
 };

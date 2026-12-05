@@ -19,7 +19,9 @@ const SignupPassword: React.FC = () => {
   console.log(manager);
   const [submitting, setSubmitting] = useState(false);
   const [password, setPassword] = useState("");
+  const [pwTouched, setPwTouched] = useState(false);
   const [captcha, setCaptcha] = useState("");
+  const passwordRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
@@ -28,30 +30,27 @@ const SignupPassword: React.FC = () => {
     username?: string;
     phoneNumber?: string;
     showSkipPassword?: boolean;
-    showSwitchConnection?: boolean;
     inviter?: string | { name?: string };
   };
-  const displayPhone = data.phoneNumber ? formatDisplayedPhone(data.phoneNumber, manager) : undefined;
-  const identifier = data.email ?? data.username ?? displayPhone ?? "";
-  const canSkipPassword = Boolean(data.showSkipPassword);
-  const canSwitchToOtp = Boolean(data.showSwitchConnection);
+  const formattedPhone = data.phoneNumber ? formatDisplayedPhone(data.phoneNumber, manager) : undefined;
+  const identifier = data.email ?? data.username ?? formattedPhone ?? "";
+  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
+  const passwordRules = evaluatePasswordPolicy(password, manager.transaction.passwordPolicy);
+  const showSkipPassword = data.showSkipPassword === true;
   const inviterName = typeof data.inviter === "string" ? data.inviter : data.inviter?.name;
   const orgName = manager.organization?.displayName ?? manager.organization?.name;
-  const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
-
-  const policy = manager.transaction.passwordPolicy;
-  const rules = evaluatePasswordPolicy(password, policy, (pw) => manager.validatePassword(pw));
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     try {
+      const currentPassword = passwordRef.current?.value ?? "";
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.signup({
-        password,
-        ...(data.email ? { email: data.email } : {}),
-        ...(data.username ? { username: data.username } : {}),
-        ...(data.phoneNumber ? { phoneNumber: data.phoneNumber } : {}),
+        email: data.email,
+        username: data.username,
+        phoneNumber: data.phoneNumber,
+        password: currentPassword,
         "ulp-remember-me": rememberMe,
         ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
       });
@@ -63,18 +62,7 @@ const SignupPassword: React.FC = () => {
   const handleSkipPassword = async () => {
     setSubmitting(true);
     try {
-      await manager.skipPassword(
-        manager.screen.isCaptchaAvailable ? { captcha } : undefined
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleSwitchToOtp = async () => {
-    setSubmitting(true);
-    try {
-      await manager.switchConnection({ connection: "email" });
+      await manager.skipPassword(manager.screen.isCaptchaAvailable ? { captcha } : undefined);
     } finally {
       setSubmitting(false);
     }
@@ -89,49 +77,42 @@ const SignupPassword: React.FC = () => {
   return (
     <AuthScreen
       manager={manager}
-      eyebrow={texts.logoAltText ?? "Create account"}
+      eyebrow={texts.logoAltText ?? "Create your account"}
       title={texts.title ?? "Choose a password"}
       subtitle={subtitle}
       errors={manager.transaction.errors}
-      footer={
-        manager.screen.loginLink && (
-          <div className="text-sm text-muted-foreground">
-            {texts.footerText ?? "Already registered?"}{" "}
-            <a href={manager.screen.loginLink} className="acul-link">
-              {texts.footerLinkText ?? "Sign in"}
-            </a>
-          </div>
-        )
-      }
     >
-      {identifier && (
-        <IdentityField
-          label={texts.emailPlaceholder ?? "Account"}
-          value={identifier}
-          edit={
-            manager.screen.editIdentifierLink
-              ? {
-                  label: texts.editEmailText ?? "Edit",
-                  href: manager.screen.editIdentifierLink,
-                }
-              : undefined
-          }
-        />
-      )}
-
       <form onSubmit={handleSubmit} noValidate>
+        {identifier && (
+          <IdentityField
+            label={texts.emailPlaceholder ?? "Email"}
+            value={identifier}
+            edit={
+              manager.screen.editLink
+                ? {
+                    label: texts.editEmailText ?? "Edit",
+                    href: manager.screen.editLink,
+                  }
+                : undefined
+            }
+          />
+        )}
         <Input
+          ref={passwordRef}
           name="password"
           type="password"
-          label={texts.passwordPlaceholder ?? "Create password"}
+          label={texts.passwordPlaceholder ?? "Password"}
           autoComplete="new-password"
           autoFocus
           required
+          minLength={manager.transaction.passwordPolicy?.minLength}
+          disabled={submitting}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          disabled={submitting}
+          onFocus={() => setPwTouched(true)}
+          containerClassName={passwordRules.length ? "mb-3" : undefined}
         />
-        <PasswordRequirements rules={rules} visible={password.length > 0} />
+        <PasswordRequirements rules={passwordRules} show={pwTouched || password.length > 0} />
         {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
           <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
@@ -145,17 +126,10 @@ const SignupPassword: React.FC = () => {
         <Button type="submit" loading={submitting}>
           {texts.buttonText ?? "Create account"}
         </Button>
-        {canSkipPassword && (
+        {showSkipPassword && (
           <SecondaryLink
-            label={texts.skipPasswordButtonText ?? "Continue without a password"}
+            label={texts.skipPasswordText ?? "Skip for now"}
             onClick={handleSkipPassword}
-            className="mt-3"
-          />
-        )}
-        {canSwitchToOtp && (
-          <SecondaryLink
-            label={texts.switchConnectionText ?? "Verify with a one-time code instead"}
-            onClick={handleSwitchToOtp}
             className="mt-3"
           />
         )}

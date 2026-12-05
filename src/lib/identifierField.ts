@@ -36,10 +36,13 @@ const IDENTIFIER_NOUN: Record<IdentifierType, string> = {
 
 function joinIdentifierLabel(identifiers: IdentifierType[]): string {
   const nouns = identifiers.map((id) => IDENTIFIER_NOUN[id]);
+  const firstNoun = nouns.at(0) ?? "";
+  const secondNoun = nouns.at(1) ?? "";
+  const lastNoun = nouns.at(-1) ?? "";
   const joined =
     nouns.length === 2
-      ? `${nouns[0]} or ${nouns}`
-      : `${nouns.slice(0, -1).join(", ")}, or ${nouns[nouns.length - 1]}`;
+      ? `${firstNoun} or ${secondNoun}`
+      : `${nouns.slice(0, -1).join(", ")}, or ${lastNoun}`;
   return joined.charAt(0).toUpperCase() + joined.slice(1);
 }
 
@@ -72,7 +75,7 @@ export function getDefaultIdentifierType(
   activeIdentifierType?: IdentifierType | null
 ): IdentifierType {
   if (activeIdentifierType && allowed.includes(activeIdentifierType)) return activeIdentifierType;
-  return allowed[0] ?? "email";
+  return allowed.at(0) ?? "email";
 }
 
 /**
@@ -84,7 +87,10 @@ export function getIdentifierFieldConfig(
   texts: Record<string, string>
 ): IdentifierFieldMeta {
   const identifiers = allowedIdentifiers?.length ? allowedIdentifiers : (["email"] as IdentifierType[]);
-  if (identifiers.length === 1) return getIdentifierFieldMeta(identifiers[0], texts);
+  const singleIdentifier = identifiers.at(0);
+  if (identifiers.length === 1 && singleIdentifier) {
+    return getIdentifierFieldMeta(singleIdentifier, texts);
+  }
   return {
     label: texts.usernameOrEmailPlaceholder ?? joinIdentifierLabel(identifiers),
     type: "text",
@@ -154,8 +160,9 @@ export function formatDisplayedPhone(
   } else {
     const match = formatted.match(/^(\+\d{1,4})[\s-]?(.*)$/);
     if (match) {
-      countryPrefixPart = match;
-      nationalPart = match;
+      const [, matchedPrefix = "", matchedNational = ""] = match;
+      countryPrefixPart = matchedPrefix;
+      nationalPart = matchedNational;
     }
   }
 
