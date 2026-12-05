@@ -12,7 +12,15 @@ const LoginPassword: React.FC = () => {
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const username = (manager.screen.data as { username?: string } | undefined)?.username ?? "";
+  const data = (manager.screen.data ?? {}) as {
+    username?: string;
+    showSwitchConnection?: boolean;
+    inviter?: string | { name?: string };
+  };
+  const username = data.username ?? "";
+  const canSwitchToOtp = Boolean(data.showSwitchConnection);
+  const inviterName = typeof data.inviter === "string" ? data.inviter : data.inviter?.name;
+  const orgName = manager.organization?.displayName ?? manager.organization?.name;
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -32,37 +40,52 @@ const LoginPassword: React.FC = () => {
     }
   };
 
+  const handleSwitchToOtp = async () => {
+    setSubmitting(true);
+    try {
+      await manager.switchConnection({ connection: "email" });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const subtitle =
+    texts.description ??
+    (inviterName
+      ? `${inviterName} invited you to join ${orgName ?? "this organization"}. Enter your password to continue.`
+      : undefined);
+
   return (
     <AuthScreen
       manager={manager}
       eyebrow={texts.logoAltText ?? "Member sign in"}
       title={texts.title ?? "Enter your password"}
-      subtitle={texts.description}
+      subtitle={subtitle}
       errors={manager.transaction.errors}
       footer={
-        manager.screen.data?.showSwitchToOtpButton && (
-          <SecondaryLink
-            label={texts.switchToOtpButtonText ?? "Email me a login code instead"}
-            onClick={() => manager.switchToOtp()}
-          />
+        manager.transaction.isForgotPasswordEnabled &&
+        manager.screen.resetPasswordLink && (
+          <a href={manager.screen.resetPasswordLink} className="acul-link">
+            {texts.forgotPasswordText ?? "Forgot your password?"}
+          </a>
         )
       }
     >
+      <IdentityField
+        label={texts.usernamePlaceholder ?? "Account"}
+        value={username}
+        edit={
+          manager.screen.editIdentifierLink
+            ? {
+                label: texts.editEmailText ?? "Edit",
+                href: manager.screen.editIdentifierLink,
+              }
+            : undefined
+        }
+      />
+
       <form onSubmit={handleSubmit} noValidate>
-        {username && (
-          <IdentityField
-            label={texts.usernameOrEmailPlaceholder ?? "Email"}
-            value={username}
-            edit={
-              manager.screen.editIdentifierLink
-                ? {
-                    label: texts.editEmailText ?? "Edit",
-                    href: manager.screen.editIdentifierLink,
-                  }
-                : undefined
-            }
-          />
-        )}
+        <input type="hidden" name="username" value={username} />
         <Input
           ref={passwordRef}
           name="password"
@@ -73,11 +96,6 @@ const LoginPassword: React.FC = () => {
           required
           disabled={submitting}
         />
-        {manager.screen.resetPasswordLink && (
-          <a href={manager.screen.resetPasswordLink} className="acul-link block text-sm mb-4">
-            {texts.forgotPasswordText ?? "Forgot your password?"}
-          </a>
-        )}
         {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
           <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
@@ -89,8 +107,15 @@ const LoginPassword: React.FC = () => {
           defaultChecked={prefilledRememberMe}
         />
         <Button type="submit" loading={submitting}>
-          {texts.buttonText ?? "Continue"}
+          {texts.buttonText ?? "Sign in"}
         </Button>
+        {canSwitchToOtp && (
+          <SecondaryLink
+            label={texts.switchConnectionText ?? "Verify with a one-time code instead"}
+            onClick={handleSwitchToOtp}
+            className="mt-3"
+          />
+        )}
       </form>
     </AuthScreen>
   );

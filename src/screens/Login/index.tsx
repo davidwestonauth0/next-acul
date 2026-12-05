@@ -5,6 +5,7 @@ import {
   Button,
   Captcha,
   Checkbox,
+  GoogleOneTap,
   IdentifierToggle,
   Input,
   PhoneField,
@@ -14,8 +15,10 @@ import {
   dedupeIdentifiers,
   getCountryCodeOptions,
   getDefaultIdentifierType,
+  getIdentifierFieldConfig,
   getIdentifierFieldMeta,
   getRecommendedCountryCode,
+  isUnifiedIdentifierDisplay,
   type IdentifierType,
 } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
@@ -37,10 +40,14 @@ const Login: React.FC = () => {
     () => dedupeIdentifiers((manager.transaction.allowedIdentifiers ?? ["email"]) as IdentifierType[]),
     [manager]
   );
+  const useUnifiedField = allowedIdentifiers.length > 1 && isUnifiedIdentifierDisplay(manager);
+
   const [identifierType, setIdentifierType] = useState<IdentifierType>(() =>
     getDefaultIdentifierType(allowedIdentifiers, manager.screen.data?.activeIdentifierType ?? null)
   );
-  const fieldMeta = getIdentifierFieldMeta(identifierType, texts);
+  const fieldMeta = useUnifiedField
+    ? getIdentifierFieldConfig(allowedIdentifiers, texts)
+    : getIdentifierFieldMeta(identifierType, texts);
   const countryOptions = getCountryCodeOptions(manager);
   const [countryCode, setCountryCode] = useState(
     () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
@@ -55,10 +62,12 @@ const Login: React.FC = () => {
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.login({
         identifier,
-        identifierType,
+        ...(!useUnifiedField ? { identifierType } : {}),
         password,
         "ulp-remember-me": rememberMe,
-        ...(identifierType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
+        ...(!useUnifiedField && identifierType === "phone" && countryCode
+          ? { phoneCountryCode: countryCode }
+          : {}),
         ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
       });
     } finally {
@@ -97,8 +106,12 @@ const Login: React.FC = () => {
         </div>
       }
     >
+      <GoogleOneTap
+        config={manager.screen.googleOneTapConfig}
+        onCredential={(credential) => manager.googleOneTap({ one_tap_credential: credential })}
+      />
       <form onSubmit={handleSubmit} noValidate>
-        {allowedIdentifiers.length > 1 && (
+        {!useUnifiedField && allowedIdentifiers.length > 1 && (
           <IdentifierToggle
             options={allowedIdentifiers.map((type) => ({
               value: type,
@@ -109,7 +122,7 @@ const Login: React.FC = () => {
             disabled={submitting}
           />
         )}
-        {identifierType === "phone" ? (
+        {!useUnifiedField && identifierType === "phone" ? (
           <PhoneField
             ref={identifierRef}
             name="identifier"
@@ -132,7 +145,7 @@ const Login: React.FC = () => {
             autoComplete={fieldMeta.autoComplete}
             autoFocus
             required
-            defaultValue={allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
+            defaultValue={useUnifiedField || allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
             disabled={submitting}
           />
         )}

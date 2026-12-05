@@ -6,6 +6,28 @@ export type IdentifierFieldMeta = {
   autoComplete: string;
 };
 
+export type ThemeIdentifiers = {
+  loginDisplay?: "unified" | "separate";
+  otpAutocomplete?: boolean;
+  phoneDisplay?: {
+    masking?: "show_all" | "hide_country_code" | "mask_digits";
+    formatting?: "regional" | "international";
+  };
+};
+
+type ManagerWithBranding = {
+  branding?: {
+    themes?: {
+      default?: {
+        identifiers?: ThemeIdentifiers | null;
+      } | null;
+    } | null;
+  } | null;
+  transaction?: {
+    countryPrefix?: string | null;
+  } | null;
+};
+
 const IDENTIFIER_NOUN: Record<IdentifierType, string> = {
   email: "email",
   username: "username",
@@ -16,7 +38,7 @@ function joinIdentifierLabel(identifiers: IdentifierType[]): string {
   const nouns = identifiers.map((id) => IDENTIFIER_NOUN[id]);
   const joined =
     nouns.length === 2
-      ? `${nouns[0]} or ${nouns[1]}`
+      ? `${nouns[0]} or ${nouns}`
       : `${nouns.slice(0, -1).join(", ")}, or ${nouns[nouns.length - 1]}`;
   return joined.charAt(0).toUpperCase() + joined.slice(1);
 }
@@ -54,9 +76,8 @@ export function getDefaultIdentifierType(
 }
 
 /**
- * Derives the label/type/autoComplete for a single combined identifier input — kept for any
- * screen that still wants one guessed-type field instead of a per-type toggle (e.g. a caller
- * that hasn't migrated, or a single-identifier screen where there's nothing to toggle between).
+ * Derives the label/type/autoComplete for a single combined identifier input — used when
+ * `branding.themes.default.identifiers.loginDisplay === "unified"` or on single-identifier screens.
  */
 export function getIdentifierFieldConfig(
   allowedIdentifiers: IdentifierType[] | null | undefined,
@@ -80,16 +101,84 @@ type ManagerWithCountryCodes = {
   };
 };
 
-/**
- * Countries available for phone entry, or `null` unless the screen's rendering configuration
- * opted in via `context_configuration: ["country_codes"]` — callers should hide any country
- * picker UI entirely when this is `null`, not render an empty one.
- */
 export function getCountryCodeOptions(manager: ManagerWithCountryCodes): CountryCodeOption[] | null {
   return manager.countryCodes?.available ?? null;
 }
 
-/** ISO 3166-1 alpha-2 code to preselect in a country picker, or `null` when unresolved. */
 export function getRecommendedCountryCode(manager: ManagerWithCountryCodes): string | null {
   return manager.countryCodes?.recommended ?? null;
+}
+
+/** Reads `branding.themes.default.identifiers` (`ThemeIdentifiers`) when configured on the tenant. */
+export function getThemeIdentifiers(manager?: ManagerWithBranding | null): ThemeIdentifiers | null {
+  return manager?.branding?.themes?.default?.identifiers ?? null;
+}
+
+/**
+ * Returns whether multi-identifier login/signup screens should render a single combined field
+ * (`loginDisplay === "unified"`) rather than per-identifier tabs (`"separate"`).
+ */
+export function isUnifiedIdentifierDisplay(manager?: ManagerWithBranding | null): boolean {
+  return getThemeIdentifiers(manager)?.loginDisplay === "unified";
+}
+
+/**
+ * Resolves the `autoComplete` attribute for OTP inputs from `branding.themes.default.identifiers.otpAutocomplete`.
+ */
+export function getOtpAutoComplete(manager?: ManagerWithBranding | null): "one-time-code" | "off" {
+  return getThemeIdentifiers(manager)?.otpAutocomplete === false ? "off" : "one-time-code";
+}
+
+/**
+ * Formats and masks an already-entered phone number according to
+ * `branding.themes.default.identifiers.phoneDisplay` (`formatting` and `masking`).
+ */
+export function formatDisplayedPhone(
+  phone: string,
+  manager?: (ManagerWithBranding & ManagerWithCountryCodes) | null
+): string {
+  if (!phone) return phone;
+  const phoneDisplay = getThemeIdentifiers(manager)?.phoneDisplay;
+  if (!phoneDisplay) return phone;
+
+  const rawPrefix = manager?.transaction?.countryPrefix;
+  const dialCode = rawPrefix ? (rawPrefix.startsWith("+") ? rawPrefix : `+${rawPrefix}`) : "";
+
+  let formatted = phone.trim();
+  let countryPrefixPart = "";
+  let nationalPart = formatted;
+
+  if (dialCode && formatted.startsWith(dialCode)) {
+    countryPrefixPart = dialCode;
+    nationalPart = formatted.slice(dialCode.length).trim();
+  } else {
+    const match = formatted.match(/^(\+\d{1,4})[\s-]?(.*)$/);
+    if (match) {
+      countryPrefixPart = match;
+      nationalPart = match;
+    }
+  }
+
+  if (phoneDisplay.formatting === "regional") {
+    nationalPart = nationalPart.replace(/\D/g, "");
+    formatted = nationalPart;
+  } else if (phoneDisplay.formatting === "international" && countryPrefixPart) {
+    formatted = `${countryPrefixPart} ${nationalPart}`.trim();
+  }
+
+  if (phoneDisplay.masking === "hide_country_code") {
+    return nationalPart;
+  }
+
+  if (phoneDisplay.masking === "mask_digits") {
+    const digits = nationalPart.replace(/\D/g, "");
+    const visibleTail = digits.slice(-4);
+    const maskedCount = Math.max(0, digits.length - 4);
+    const maskedNational = `${"•".repeat(maskedCount)}${visibleTail}`;
+    return phoneDisplay.formatting === "regional" || !countryPrefixPart
+      ? maskedNational
+      : `${countryPrefixPart} ${maskedNational}`;
+  }
+
+  return formatted;
 }

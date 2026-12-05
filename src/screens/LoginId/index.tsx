@@ -18,8 +18,10 @@ import {
   dedupeIdentifiers,
   getCountryCodeOptions,
   getDefaultIdentifierType,
+  getIdentifierFieldConfig,
   getIdentifierFieldMeta,
   getRecommendedCountryCode,
+  isUnifiedIdentifierDisplay,
   type IdentifierType,
 } from "../../lib/identifierField";
 import { getPrefilledRememberMe } from "../../lib/rememberMe";
@@ -46,23 +48,19 @@ const LoginId: React.FC = () => {
     () => dedupeIdentifiers((manager.transaction.allowedIdentifiers ?? ["email"]) as IdentifierType[]),
     [manager]
   );
+  const useUnifiedField = allowedIdentifiers.length > 1 && isUnifiedIdentifierDisplay(manager);
+
   const [identifierType, setIdentifierType] = useState<IdentifierType>(() =>
     getDefaultIdentifierType(allowedIdentifiers, manager.screen.data?.activeIdentifierType ?? null)
   );
-  const fieldMeta = getIdentifierFieldMeta(identifierType, texts);
+  const fieldMeta = useUnifiedField
+    ? getIdentifierFieldConfig(allowedIdentifiers, texts)
+    : getIdentifierFieldMeta(identifierType, texts);
   const countryOptions = getCountryCodeOptions(manager);
   const [countryCode, setCountryCode] = useState(
     () => getRecommendedCountryCode(manager) ?? countryOptions?.[0]?.code ?? ""
   );
 
-  // Auto-submit once when a login_hint arrives (e.g. a deep link from another app) — but
-  // only the first time this transaction reaches this screen. Keyed on transaction.state
-  // (stable across re-renders of the same transaction, including the user navigating back
-  // to this screen after proceeding further) rather than on login_hint's mere presence,
-  // since the hint itself doesn't change if the user comes back. A captcha requirement
-  // disables this entirely: the widget's token isn't available synchronously on mount, so
-  // there's nothing valid to submit yet. The hint's type can't be reliably inferred, so this
-  // path intentionally submits untyped (no identifierType) — the server resolves it instead.
   const [autoSubmitPending] = useState(
     () =>
       Boolean(loginHint) &&
@@ -104,9 +102,11 @@ const LoginId: React.FC = () => {
       const rememberMe = rememberRef.current?.checked ?? false;
       await manager.login({
         identifier,
-        identifierType,
+        ...(!useUnifiedField ? { identifierType } : {}),
         "ulp-remember-me": rememberMe,
-        ...(identifierType === "phone" && countryCode ? { phoneCountryCode: countryCode } : {}),
+        ...(!useUnifiedField && identifierType === "phone" && countryCode
+          ? { phoneCountryCode: countryCode }
+          : {}),
         ...(manager.screen.isCaptchaAvailable ? { captcha } : {}),
       });
     } finally {
@@ -132,9 +132,6 @@ const LoginId: React.FC = () => {
     }
   };
 
-  // Renders nothing while the auto-submit fires — the form POST navigates away almost
-  // immediately, so this just avoids a flash of the login form the user never gets to use.
-  // If it rejected instead, fall through to the normal form below rather than staying blank.
   if (autoSubmitPending && !autoSubmitFailed) return null;
 
   return (
@@ -150,7 +147,7 @@ const LoginId: React.FC = () => {
         onCredential={(credential) => manager.googleOneTap({ one_tap_credential: credential })}
       />
       <form onSubmit={handleSubmit} noValidate>
-        {allowedIdentifiers.length > 1 && (
+        {!useUnifiedField && allowedIdentifiers.length > 1 && (
           <IdentifierToggle
             options={allowedIdentifiers.map((type) => ({
               value: type,
@@ -161,7 +158,7 @@ const LoginId: React.FC = () => {
             disabled={submitting}
           />
         )}
-        {identifierType === "phone" ? (
+        {!useUnifiedField && identifierType === "phone" ? (
           <PhoneField
             ref={identifierRef}
             name="identifier"
@@ -184,7 +181,7 @@ const LoginId: React.FC = () => {
             autoComplete={fieldMeta.autoComplete}
             autoFocus
             required
-            defaultValue={allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
+            defaultValue={useUnifiedField || allowedIdentifiers.length === 1 ? prefilledUsername : undefined}
             disabled={submitting}
           />
         )}

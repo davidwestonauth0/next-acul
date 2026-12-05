@@ -1,63 +1,63 @@
 import React, { useState } from "react";
 import ConfirmationInstance from "@auth0/auth0-acul-js/confirmation";
 import { AuthScreen, Button, IdentityField } from "../../components/ui";
+import { formatDisplayedPhone } from "../../lib/identifierField";
 
 const Confirmation: React.FC = () => {
   const [manager] = useState(() => new ConfirmationInstance());
   console.log(manager);
-  const [submitting, setSubmitting] = useState<"confirm" | "cancel" | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
-  const data = (manager.screen.data ?? {}) as { email?: string; username?: string; phone?: string };
+  const data = (manager.screen.data ?? {}) as {
+    email?: string;
+    username?: string;
+    phone?: string;
+    phoneNumber?: string;
+  };
+
+  const rawPhone = data.phone ?? data.phoneNumber;
+  const formattedPhone = rawPhone ? formatDisplayedPhone(rawPhone, manager) : undefined;
   const identifier =
     data.email ??
     data.username ??
-    data.phone ??
+    formattedPhone ??
     manager.user?.email ??
     (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
 
-  const submit = async (action: "confirm" | "cancel") => {
-    setSubmitting(action);
+  const handleContinue = async () => {
+    setSubmitting(true);
     try {
-      if (action === "confirm") await manager.proceedToSignup();
-      else await manager.goBack();
+      await manager.continue();
     } finally {
-      setSubmitting(null);
+      setSubmitting(false);
     }
   };
 
   return (
     <AuthScreen
       manager={manager}
-      eyebrow={texts.logoAltText ?? "Maison"}
-      title={texts.title ?? "Create Your Account"}
-      subtitle={texts.description ?? "You don't have an account yet. Please confirm to sign up:"}
+      eyebrow={texts.logoAltText ?? "Security verification"}
+      title={texts.title ?? "Confirmation"}
+      subtitle={texts.description}
       errors={manager.transaction.errors}
-      footer={
-        <p>{texts.bottomText ?? "If you do not want to create an account, select cancel to return to log in."}</p>
-      }
     >
       {identifier && (
         <IdentityField
-          label={texts.usernameOrEmailPlaceholder ?? "Email"}
+          label={texts.accountPlaceholder ?? "Account"}
           value={identifier}
-          edit={
-            submitting
-              ? undefined
-              : {
-                  label: texts.cancelButtonText ?? "Edit",
-                  onClick: () => submit("cancel"),
-                }
-          }
         />
       )}
-      <div className="space-y-2.5">
-        <Button onClick={() => submit("confirm")} loading={submitting === "confirm"} disabled={!!submitting}>
-          {texts.confirmButtonText ?? "Confirm"}
-        </Button>
-      </div>
+
+      <Button
+        type="button"
+        onClick={handleContinue}
+        loading={submitting}
+      >
+        {texts.buttonText ?? texts.continueButtonText ?? "Continue"}
+      </Button>
     </AuthScreen>
   );
 };

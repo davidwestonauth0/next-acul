@@ -4,6 +4,7 @@ import { Captcha } from "./Captcha";
 import { Checkbox } from "./Checkbox";
 import { IdentityField } from "./IdentityField";
 import { OtpInput, type OtpInputHandle } from "./OtpInput";
+import { getOtpAutoComplete } from "../../lib/identifierField";
 
 type CodeFormProps = {
   label: string;
@@ -22,6 +23,9 @@ type CodeFormProps = {
   showRememberMe?: boolean;
   rememberMeLabel?: string;
   defaultRememberMeChecked?: boolean;
+  /** Direct autocomplete override or resolved from manager */
+  otpAutoComplete?: "one-time-code" | "off";
+  manager?: Parameters<typeof getOtpAutoComplete>[0];
 };
 
 export const CodeForm: React.FC<CodeFormProps> = ({
@@ -37,11 +41,15 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   showRememberMe,
   rememberMeLabel,
   defaultRememberMeChecked,
+  otpAutoComplete,
+  manager,
 }) => {
   const [submitting, setSubmitting] = useState(false);
   const [captcha, setCaptcha] = useState("");
   const codeRef = useRef<OtpInputHandle>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
+
+  const resolvedAutoComplete = otpAutoComplete ?? getOtpAutoComplete(manager);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,6 +81,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
         name="code"
         label={label}
         length={codeLength}
+        autoComplete={resolvedAutoComplete}
         autoFocus
         required
         disabled={submitting}

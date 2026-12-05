@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
-import { AuthScreen, Button, OtpInput, type OtpInputHandle } from "../../ui";
+import { AuthScreen, Button, IdentityField, OtpInput, type OtpInputHandle } from "../../ui";
+import { formatDisplayedPhone, getOtpAutoComplete } from "../../../lib/identifierField";
 
 type VoiceChallengeViewProps = {
   voiceChallengeManager: any;
@@ -12,7 +13,9 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
   const rememberDeviceRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const texts = (voiceChallengeManager.screen.texts ?? {}) as Record<string, string>;
-  const phoneNumber = voiceChallengeManager.screen.data?.phoneNumber;
+  const rawPhone = voiceChallengeManager.screen.data?.phoneNumber;
+  const phoneNumber = rawPhone ? formatDisplayedPhone(rawPhone, voiceChallengeManager) : undefined;
+  const editIdentifierLink = voiceChallengeManager.screen.editIdentifierLink as string | null | undefined;
   const enrolledPhoneNumbers = voiceChallengeManager.user?.enrolledPhoneNumbers ?? [];
   const showLinkSms = voiceChallengeManager.screen.data?.showLinkSms;
   const hasAnotherMethod = (voiceChallengeManager.user?.enrolledFactors?.length ?? 0) > 1;
@@ -73,7 +76,9 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
       subtitle={
         <>
           {texts.description ?? "You'll receive a voice call at"}{" "}
-          {phoneNumber && <strong className="text-foreground">{phoneNumber}</strong>}
+          {phoneNumber && !editIdentifierLink && (
+            <strong className="text-foreground">{phoneNumber}</strong>
+          )}
         </>
       }
       errors={voiceChallengeManager.transaction.errors}
@@ -90,6 +95,16 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
         )
       }
     >
+      {phoneNumber && editIdentifierLink && (
+        <IdentityField
+          label={texts.phonePlaceholder ?? "Phone number"}
+          value={phoneNumber}
+          edit={{
+            label: texts.editLinkScreenReadableText ?? texts.editText ?? "Edit",
+            href: editIdentifierLink,
+          }}
+        />
+      )}
       {enrolledPhoneNumbers.length > 1 && (
         <div className="mb-4">
           <button
@@ -107,6 +122,7 @@ export const VoiceChallengeView: React.FC<VoiceChallengeViewProps> = ({
           ref={codeRef}
           name="code"
           label={texts.placeholder ?? "One-time code"}
+          autoComplete={getOtpAutoComplete(voiceChallengeManager)}
           autoFocus
           required
           disabled={submitting}

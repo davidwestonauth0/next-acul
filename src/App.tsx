@@ -45,6 +45,7 @@ const screens = {
   // Consent
   consent: lazyDefault(() => import("./screens/consent/Consent")),
   "customized-consent": lazyDefault(() => import("./screens/consent/CustomizedConsent")),
+  "pending-consent": lazyDefault(() => import("./screens/consent/PendingConsent")),
 
   // Brute-force protection
   "brute-force-protection-unblock": lazyDefault(() => import("./screens/brute-force/Unblock")),
