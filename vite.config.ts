@@ -10,7 +10,7 @@ export default defineConfig({
       output: {
         entryFileNames: "index.js", // Single JavaScript output file
         assetFileNames: "index.css", // Single CSS output file
-        manualChunks: () => "index.js", // Force single chunk
+        inlineDynamicImports: true, // Safely inline React.lazy() screens into index.js
       },
     },
     cssCodeSplit: false, // Disable CSS code-splitting to bundle CSS in one file
