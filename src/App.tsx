@@ -241,13 +241,10 @@ const screens: Record<string, React.ComponentType> = {
 };
 
 const App: React.FC = () => {
-  const [screen, setScreen] = React.useState<string>("login-id");
+  const [screen] = React.useState<string>(() => getCurrentScreen() ?? "login-id");
 
   useEffect(() => {
     loadAadEdgeScript();
-
-    const current = getCurrentScreen();
-    if (current) setScreen(current);
   }, []);
 
   const Screen = screens[screen] ?? screens["login-id"];
