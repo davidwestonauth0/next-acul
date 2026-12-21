@@ -17,9 +17,14 @@ const ResetPasswordRequest: React.FC = () => {
     (manager.untrustedData?.submittedFormData?.username as string | undefined) ??
     manager.untrustedData?.authorizationParams?.login_hint ??
     "";
+  const requiresCaptcha = Boolean(
+    manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey
+  );
+  const captchaPending = requiresCaptcha && !captcha;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const username = usernameRef.current?.value ?? "";
@@ -37,7 +42,10 @@ const ResetPasswordRequest: React.FC = () => {
       manager={manager}
       eyebrow={texts.logoAltText ?? "Account recovery"}
       title={texts.title ?? "Reset your password"}
-      subtitle={texts.description ?? "Enter the email associated with your account and we'll send a link to reset your password."}
+      subtitle={
+        texts.description ??
+        "Enter the email associated with your account and we'll send a link to reset your password."
+      }
       errors={manager.transaction.errors}
       footer={
         <button onClick={() => manager.backToLogin()} className="acul-link" type="button">
@@ -57,10 +65,10 @@ const ResetPasswordRequest: React.FC = () => {
           required
           disabled={submitting}
         />
-        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
-          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        {requiresCaptcha && (
+          <Captcha siteKey={manager.screen.captchaSiteKey!} onVerify={setCaptcha} />
         )}
-        <Button type="submit" loading={submitting}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Send reset link"}
         </Button>
       </form>

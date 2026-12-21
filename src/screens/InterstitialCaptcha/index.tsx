@@ -8,9 +8,11 @@ const InterstitialCaptcha: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [captcha, setCaptcha] = useState("");
   const texts = (manager.screen.texts ?? {}) as Record<string, string>;
+  const captchaPending = Boolean(manager.screen.captchaSiteKey) && !captcha;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       await manager.submitCaptcha({ captcha });
@@ -31,7 +33,7 @@ const InterstitialCaptcha: React.FC = () => {
         {manager.screen.captchaSiteKey && (
           <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
         )}
-        <Button type="submit" loading={submitting} disabled={!captcha}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Continue"}
         </Button>
       </form>

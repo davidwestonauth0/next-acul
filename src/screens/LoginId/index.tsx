@@ -43,6 +43,10 @@ const LoginId: React.FC = () => {
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
   const isSignupEnabled = manager.transaction.isSignupEnabled;
   const isPasskeyEnabled = manager.transaction.isPasskeyEnabled;
+  const requiresCaptcha = Boolean(
+    manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey
+  );
+  const captchaPending = requiresCaptcha && !captcha;
 
   const allowedIdentifiers = useMemo(
     () => dedupeIdentifiers((manager.transaction.allowedIdentifiers ?? ["email"]) as IdentifierType[]),
@@ -96,6 +100,7 @@ const LoginId: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const identifier = identifierRef.current?.value ?? prefilledUsername;
@@ -185,8 +190,8 @@ const LoginId: React.FC = () => {
             disabled={submitting}
           />
         )}
-        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
-          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        {requiresCaptcha && (
+          <Captcha siteKey={manager.screen.captchaSiteKey!} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}
@@ -195,7 +200,7 @@ const LoginId: React.FC = () => {
           disabled={submitting}
           defaultChecked={prefilledRememberMe}
         />
-        <Button type="submit" loading={submitting}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Continue"}
         </Button>
         {isPasskeyEnabled && (

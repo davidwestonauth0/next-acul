@@ -39,9 +39,14 @@ const SignupPassword: React.FC = () => {
   const showSkipPassword = data.showSkipPassword === true;
   const inviterName = typeof data.inviter === "string" ? data.inviter : data.inviter?.name;
   const orgName = manager.organization?.displayName ?? manager.organization?.name;
+  const requiresCaptcha = Boolean(
+    manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey
+  );
+  const captchaPending = requiresCaptcha && !captcha;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const currentPassword = passwordRef.current?.value ?? "";
@@ -60,6 +65,7 @@ const SignupPassword: React.FC = () => {
   };
 
   const handleSkipPassword = async () => {
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       await manager.skipPassword(manager.screen.isCaptchaAvailable ? { captcha } : undefined);
@@ -113,8 +119,8 @@ const SignupPassword: React.FC = () => {
           containerClassName={passwordRules.length ? "mb-3" : undefined}
         />
         <PasswordRequirements rules={passwordRules} show={pwTouched || password.length > 0} />
-        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
-          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        {requiresCaptcha && (
+          <Captcha siteKey={manager.screen.captchaSiteKey!} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}
@@ -123,7 +129,7 @@ const SignupPassword: React.FC = () => {
           disabled={submitting}
           defaultChecked={prefilledRememberMe}
         />
-        <Button type="submit" loading={submitting}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Create account"}
         </Button>
         {showSkipPassword && (

@@ -50,9 +50,11 @@ export const CodeForm: React.FC<CodeFormProps> = ({
   const rememberRef = useRef<HTMLInputElement>(null);
 
   const resolvedAutoComplete = otpAutoComplete ?? getOtpAutoComplete(manager);
+  const captchaPending = Boolean(captchaSiteKey) && !captcha;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const code = codeRef.current?.value ?? "";
@@ -106,7 +108,7 @@ export const CodeForm: React.FC<CodeFormProps> = ({
           defaultChecked={defaultRememberMeChecked}
         />
       )}
-      <Button type="submit" loading={submitting}>
+      <Button type="submit" loading={submitting} disabled={captchaPending}>
         {buttonText}
       </Button>
     </form>

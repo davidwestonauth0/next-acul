@@ -21,6 +21,10 @@ const Signup: React.FC = () => {
   const optional = manager.transaction.optionalIdentifiers ?? [];
   const has = (id: string) => required.includes(id as never) || optional.includes(id as never);
   const passwordRules = evaluatePasswordPolicy(password, manager.transaction.passwordPolicy);
+  const requiresCaptcha = Boolean(
+    manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey
+  );
+  const captchaPending = requiresCaptcha && !captcha;
 
   const submittedFormData = manager.untrustedData?.submittedFormData as
     | { email?: string; username?: string; phoneNumber?: string }
@@ -38,6 +42,7 @@ const Signup: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const payload: Record<string, string> = {};
@@ -135,10 +140,10 @@ const Signup: React.FC = () => {
           containerClassName={passwordRules.length ? "mb-3" : undefined}
         />
         <PasswordRequirements rules={passwordRules} show={pwTouched || password.length > 0} />
-        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
-          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        {requiresCaptcha && (
+          <Captcha siteKey={manager.screen.captchaSiteKey!} onVerify={setCaptcha} />
         )}
-        <Button type="submit" loading={submitting}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Create account"}
         </Button>
       </form>

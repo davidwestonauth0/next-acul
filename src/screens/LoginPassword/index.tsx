@@ -22,9 +22,14 @@ const LoginPassword: React.FC = () => {
   const inviterName = typeof data.inviter === "string" ? data.inviter : data.inviter?.name;
   const orgName = manager.organization?.displayName ?? manager.organization?.name;
   const prefilledRememberMe = getPrefilledRememberMe(manager.untrustedData?.submittedFormData);
+  const requiresCaptcha = Boolean(
+    manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey
+  );
+  const captchaPending = requiresCaptcha && !captcha;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const password = passwordRef.current?.value ?? "";
@@ -96,8 +101,8 @@ const LoginPassword: React.FC = () => {
           required
           disabled={submitting}
         />
-        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
-          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        {requiresCaptcha && (
+          <Captcha siteKey={manager.screen.captchaSiteKey!} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}
@@ -106,7 +111,7 @@ const LoginPassword: React.FC = () => {
           disabled={submitting}
           defaultChecked={prefilledRememberMe}
         />
-        <Button type="submit" loading={submitting}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Sign in"}
         </Button>
         {canSwitchToOtp && (

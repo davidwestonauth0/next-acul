@@ -25,6 +25,10 @@ const SignupId: React.FC = () => {
   const phoneOptional = optional.includes("phone" as never);
   const showOptionalPhoneField = getExperimentConfigValue("show_phone_field", true);
   const showPhone = phoneRequired || (phoneOptional && showOptionalPhoneField);
+  const requiresCaptcha = Boolean(
+    manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey
+  );
+  const captchaPending = requiresCaptcha && !captcha;
 
   const submittedFormData = manager.untrustedData?.submittedFormData as
     | { email?: string; username?: string; phone?: string }
@@ -43,6 +47,7 @@ const SignupId: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaPending) return;
     setSubmitting(true);
     try {
       const payload: Record<string, string> = {};
@@ -115,8 +120,8 @@ const SignupId: React.FC = () => {
             disabled={submitting}
           />
         )}
-        {manager.screen.isCaptchaAvailable && manager.screen.captchaSiteKey && (
-          <Captcha siteKey={manager.screen.captchaSiteKey} onVerify={setCaptcha} />
+        {requiresCaptcha && (
+          <Captcha siteKey={manager.screen.captchaSiteKey!} onVerify={setCaptcha} />
         )}
         <Checkbox
           ref={rememberRef}
@@ -125,7 +130,7 @@ const SignupId: React.FC = () => {
           disabled={submitting}
           defaultChecked={prefilledRememberMe}
         />
-        <Button type="submit" loading={submitting}>
+        <Button type="submit" loading={submitting} disabled={captchaPending}>
           {texts.buttonText ?? "Continue"}
         </Button>
       </form>
