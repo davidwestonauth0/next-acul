@@ -1,30 +1,24 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react({
-      jsxRuntime: "classic",
-    }),
-  ],
-  resolve: {
-    dedupe: ["react", "react-dom"],
-  },
+  plugins: [react()],
   build: {
     target: "esnext",
     rollupOptions: {
       output: {
-        entryFileNames: "index.js",
-        assetFileNames: "index.css",
-        inlineDynamicImports: true,
+        entryFileNames: "index.js", // Single JavaScript output file
+        assetFileNames: "index.css", // Single CSS output file
+        manualChunks: () => "index.js", // Force single chunk
       },
     },
-    cssCodeSplit: false,
+    cssCodeSplit: false, // Disable CSS code-splitting to bundle CSS in one file
   },
   css: {
     preprocessorOptions: {
       scss: {
-        quietDeps: true,
+        quietDeps: true, // Disable "Dependency is not used" warning
       },
     },
   },
